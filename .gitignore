@@ -1,0 +1,4 @@
+assets/m/
+assets/tex/
+*.zip
+__pycache__/

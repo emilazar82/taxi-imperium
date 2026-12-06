@@ -1,0 +1,2534 @@
+[
+ {
+  "id": "oma_hi_01",
+  "voice": "oma",
+  "text": "Grüß Gott! Fahren Sie mich bitte dorthin, aber schön gemütlich, ja?",
+  "en": false
+ },
+ {
+  "id": "oma_hi_02",
+  "voice": "oma",
+  "text": "Ach, wie nett, ein Taxi! Hier ist die Adresse, junger Mann.",
+  "en": false
+ },
+ {
+  "id": "oma_hi_03",
+  "voice": "oma",
+  "text": "Guten Tag. Ich hab nicht viel Zeit, aber rasen müssen Sie auch nicht.",
+  "en": false
+ },
+ {
+  "id": "oma_hi_04",
+  "voice": "oma",
+  "text": "Endlich! Ich stehe hier schon eine Ewigkeit. Bitte zu dieser Adresse.",
+  "en": false
+ },
+ {
+  "id": "oma_hi_05",
+  "voice": "oma",
+  "text": "Hallo, mein Lieber. Ich setze mich hinten hin, da ist es sicherer.",
+  "en": false
+ },
+ {
+  "id": "oma_hi_06",
+  "voice": "oma",
+  "text": "Grüß Gott. Mein Enkel hat gesagt, Taxi ist praktischer als Bus. Mal sehen.",
+  "en": false
+ },
+ {
+  "id": "oma_hi_07",
+  "voice": "oma",
+  "text": "So, die Tasche nehme ich mit nach hinten. Da drin sind Eier.",
+  "en": false
+ },
+ {
+  "id": "oma_hi_08",
+  "voice": "oma",
+  "text": "Ach, Sie sind aber jung! Haben Sie überhaupt schon einen Führerschein?",
+  "en": false
+ },
+ {
+  "id": "oma_fast_01",
+  "voice": "oma",
+  "text": "Junger Mann, das ist keine Rennbahn!",
+  "en": false
+ },
+ {
+  "id": "oma_fast_02",
+  "voice": "oma",
+  "text": "Nicht so schnell, mir wird ganz schwindelig!",
+  "en": false
+ },
+ {
+  "id": "oma_fast_03",
+  "voice": "oma",
+  "text": "Langsam! Ich will heute noch Kuchen essen!",
+  "en": false
+ },
+ {
+  "id": "oma_fast_04",
+  "voice": "oma",
+  "text": "Um Himmels willen, bremsen Sie doch mal!",
+  "en": false
+ },
+ {
+  "id": "oma_fast_05",
+  "voice": "oma",
+  "text": "So schnell ist mein Mann nicht mal gefahren, als ich die Wehen hatte!",
+  "en": false
+ },
+ {
+  "id": "oma_fast_06",
+  "voice": "oma",
+  "text": "Ich sehe die Häuser nur noch vorbeifliegen!",
+  "en": false
+ },
+ {
+  "id": "oma_brake_01",
+  "voice": "oma",
+  "text": "Huch! Mein Hut!",
+  "en": false
+ },
+ {
+  "id": "oma_brake_02",
+  "voice": "oma",
+  "text": "Ojemine, meine Eier!",
+  "en": false
+ },
+ {
+  "id": "oma_brake_03",
+  "voice": "oma",
+  "text": "Na hören Sie mal!",
+  "en": false
+ },
+ {
+  "id": "oma_brake_04",
+  "voice": "oma",
+  "text": "Mein Gebiss!",
+  "en": false
+ },
+ {
+  "id": "oma_brake_05",
+  "voice": "oma",
+  "text": "Vorsicht, ich bin aus Porzellan!",
+  "en": false
+ },
+ {
+  "id": "oma_brake_06",
+  "voice": "oma",
+  "text": "Uff! Das war knapp.",
+  "en": false
+ },
+ {
+  "id": "oma_crash_01",
+  "voice": "oma",
+  "text": "Ach du lieber Himmel!",
+  "en": false
+ },
+ {
+  "id": "oma_crash_02",
+  "voice": "oma",
+  "text": "Das erzähle ich Ihrer Mutter!",
+  "en": false
+ },
+ {
+  "id": "oma_crash_03",
+  "voice": "oma",
+  "text": "Mein Herz! Mein armes Herz!",
+  "en": false
+ },
+ {
+  "id": "oma_crash_04",
+  "voice": "oma",
+  "text": "Haben Sie das Auto nicht gesehen?",
+  "en": false
+ },
+ {
+  "id": "oma_crash_05",
+  "voice": "oma",
+  "text": "Ich steige gleich aus, das sage ich Ihnen!",
+  "en": false
+ },
+ {
+  "id": "oma_crash_06",
+  "voice": "oma",
+  "text": "Na, das gibt aber eine Beule.",
+  "en": false
+ },
+ {
+  "id": "oma_drift_01",
+  "voice": "oma",
+  "text": "Heilige Mutter Gottes!",
+  "en": false
+ },
+ {
+  "id": "oma_drift_02",
+  "voice": "oma",
+  "text": "Wir fahren ja seitwärts!",
+  "en": false
+ },
+ {
+  "id": "oma_drift_03",
+  "voice": "oma",
+  "text": "Was machen Sie denn da? Das ist doch kein Karussell!",
+  "en": false
+ },
+ {
+  "id": "oma_drift_04",
+  "voice": "oma",
+  "text": "Mir ist ganz schlecht.",
+  "en": false
+ },
+ {
+  "id": "oma_drift_05",
+  "voice": "oma",
+  "text": "Das hab ich zuletzt auf dem Volksfest erlebt.",
+  "en": false
+ },
+ {
+  "id": "oma_like_01",
+  "voice": "oma",
+  "text": "Ach, das ist mein Lied! Lauter, bitte!",
+  "en": false
+ },
+ {
+  "id": "oma_like_02",
+  "voice": "oma",
+  "text": "Herrlich, das hab ich auf meiner Hochzeit getanzt.",
+  "en": false
+ },
+ {
+  "id": "oma_like_03",
+  "voice": "oma",
+  "text": "Das ist schöne Musik. Nicht so ein Gedudel.",
+  "en": false
+ },
+ {
+  "id": "oma_like_04",
+  "voice": "oma",
+  "text": "Da wird einem gleich warm ums Herz.",
+  "en": false
+ },
+ {
+  "id": "oma_like_05",
+  "voice": "oma",
+  "text": "Lassen Sie das an, bitte.",
+  "en": false
+ },
+ {
+  "id": "oma_hate_01",
+  "voice": "oma",
+  "text": "Was ist das für ein Krach? Machen Sie das aus!",
+  "en": false
+ },
+ {
+  "id": "oma_hate_02",
+  "voice": "oma",
+  "text": "Davon kriege ich Kopfschmerzen.",
+  "en": false
+ },
+ {
+  "id": "oma_hate_03",
+  "voice": "oma",
+  "text": "Ist das Musik oder ist der Motor kaputt?",
+  "en": false
+ },
+ {
+  "id": "oma_hate_04",
+  "voice": "oma",
+  "text": "Bitte etwas anderes, das hält ja keiner aus.",
+  "en": false
+ },
+ {
+  "id": "oma_hate_05",
+  "voice": "oma",
+  "text": "Junger Mann, das ist doch keine Musik.",
+  "en": false
+ },
+ {
+  "id": "oma_happy_01",
+  "voice": "oma",
+  "text": "Sie fahren aber schön, junger Mann.",
+  "en": false
+ },
+ {
+  "id": "oma_happy_02",
+  "voice": "oma",
+  "text": "So eine angenehme Fahrt hatte ich lange nicht.",
+  "en": false
+ },
+ {
+  "id": "oma_happy_03",
+  "voice": "oma",
+  "text": "Ihre Mutter kann stolz auf Sie sein.",
+  "en": false
+ },
+ {
+  "id": "oma_happy_04",
+  "voice": "oma",
+  "text": "Sie bekommen nachher ein Bonbon.",
+  "en": false
+ },
+ {
+  "id": "oma_happy_05",
+  "voice": "oma",
+  "text": "Das ist ja wie im Fernsehsessel hier.",
+  "en": false
+ },
+ {
+  "id": "oma_happy_06",
+  "voice": "oma",
+  "text": "Sie sind viel besser als der Busfahrer.",
+  "en": false
+ },
+ {
+  "id": "oma_slow_01",
+  "voice": "oma",
+  "text": "Wir kommen schon noch an. Keine Eile.",
+  "en": false
+ },
+ {
+  "id": "oma_slow_02",
+  "voice": "oma",
+  "text": "Nanu, sind wir schon da? Nein? Na gut.",
+  "en": false
+ },
+ {
+  "id": "oma_slow_03",
+  "voice": "oma",
+  "text": "Ich hab Zeit, ich bin in Rente.",
+  "en": false
+ },
+ {
+  "id": "oma_slow_04",
+  "voice": "oma",
+  "text": "Sie fahren ja wie mein Mann. Gott hab ihn selig.",
+  "en": false
+ },
+ {
+  "id": "oma_slow_05",
+  "voice": "oma",
+  "text": "Die Uhr tickt, aber ich bin geduldig.",
+  "en": false
+ },
+ {
+  "id": "oma_slow_06",
+  "voice": "oma",
+  "text": "Hoffentlich ist der Kuchen nicht schon weg.",
+  "en": false
+ },
+ {
+  "id": "oma_bye_01",
+  "voice": "oma",
+  "text": "Hier, und der Rest ist für Sie. Kaufen Sie sich was Schönes.",
+  "en": false
+ },
+ {
+  "id": "oma_bye_02",
+  "voice": "oma",
+  "text": "Danke, mein Lieber. Passen Sie gut auf sich auf.",
+  "en": false
+ },
+ {
+  "id": "oma_bye_03",
+  "voice": "oma",
+  "text": "So, da wären wir. Grüßen Sie Ihre Mutter.",
+  "en": false
+ },
+ {
+  "id": "oma_bye_04",
+  "voice": "oma",
+  "text": "Vielen Dank! Sie waren sehr freundlich.",
+  "en": false
+ },
+ {
+  "id": "oma_bye_05",
+  "voice": "oma",
+  "text": "Stimmt so. Und essen Sie mal was Ordentliches.",
+  "en": false
+ },
+ {
+  "id": "oma_bye_06",
+  "voice": "oma",
+  "text": "Danke schön. Ich ruf Sie wieder an.",
+  "en": false
+ },
+ {
+  "id": "oma_bad_01",
+  "voice": "oma",
+  "text": "Na, das war ja eine Zumutung.",
+  "en": false
+ },
+ {
+  "id": "oma_bad_02",
+  "voice": "oma",
+  "text": "Ich fahre nächstes Mal wieder Bus.",
+  "en": false
+ },
+ {
+  "id": "oma_bad_03",
+  "voice": "oma",
+  "text": "Trinkgeld gibt es heute keins.",
+  "en": false
+ },
+ {
+  "id": "oma_bad_04",
+  "voice": "oma",
+  "text": "Ihnen sollte man den Führerschein wegnehmen.",
+  "en": false
+ },
+ {
+  "id": "oma_bad_05",
+  "voice": "oma",
+  "text": "Ich beschwere mich bei Ihrer Zentrale.",
+  "en": false
+ },
+ {
+  "id": "oma_muse_01",
+  "voice": "oma",
+  "text": "Früher war hier alles Wiese.",
+  "en": false
+ },
+ {
+  "id": "oma_muse_02",
+  "voice": "oma",
+  "text": "Mein Enkel will auch Taxifahrer werden. Oder Influencer, was immer das ist.",
+  "en": false
+ },
+ {
+  "id": "oma_muse_03",
+  "voice": "oma",
+  "text": "Haben Sie schon gegessen? Sie sehen so blass aus.",
+  "en": false
+ },
+ {
+  "id": "oma_muse_04",
+  "voice": "oma",
+  "text": "Der Bäcker an der Ecke war früher viel besser.",
+  "en": false
+ },
+ {
+  "id": "oma_muse_05",
+  "voice": "oma",
+  "text": "Ich war heute schon beim Arzt, auf dem Markt und bei der Post. Sie sind meine letzte Station.",
+  "en": false
+ },
+ {
+  "id": "oma_muse_06",
+  "voice": "oma",
+  "text": "Mein Mann ist auch Taxi gefahren. Zweiunddreißig Jahre lang.",
+  "en": false
+ },
+ {
+  "id": "oma_chat0_01",
+  "voice": "oma",
+  "text": "Ach, das Wetter ist ja wieder launisch. Mein Knie hat es schon gestern gewusst.",
+  "en": false
+ },
+ {
+  "id": "oma_chat0_02",
+  "voice": "oma",
+  "text": "Ich besuche heute meine Schwester. Wir streiten uns seit fünfzig Jahren und lieben uns trotzdem.",
+  "en": false
+ },
+ {
+  "id": "oma_chat0_03",
+  "voice": "oma",
+  "text": "Wissen Sie, das Schönste im Alter ist, dass man sagen darf, was man denkt.",
+  "en": false
+ },
+ {
+  "id": "oma_chat0_04",
+  "voice": "oma",
+  "text": "Mein Enkel schreibt mir jetzt immer mit so kleinen Bildchen. Ich verstehe kein Wort.",
+  "en": false
+ },
+ {
+  "id": "oma_chat1_01",
+  "voice": "oma",
+  "text": "Spielen Sie doch Schlager, da wird einem warm ums Herz.",
+  "en": false
+ },
+ {
+  "id": "oma_chat1_02",
+  "voice": "oma",
+  "text": "Am liebsten hab ich die alten Lieder. Die neuen sind so laut.",
+  "en": false
+ },
+ {
+  "id": "oma_chat1_03",
+  "voice": "oma",
+  "text": "Musik ist schön, aber bitte nicht so laut, ja?",
+  "en": false
+ },
+ {
+  "id": "oma_chat1_04",
+  "voice": "oma",
+  "text": "Früher haben wir noch richtig getanzt. Mit Anfassen!",
+  "en": false
+ },
+ {
+  "id": "oma_chat2_01",
+  "voice": "oma",
+  "text": "In der Altstadt gibt es die beste Bäckerei. Bäckerei Krume, merken Sie sich das!",
+  "en": false
+ },
+ {
+  "id": "oma_chat2_02",
+  "voice": "oma",
+  "text": "Gehen Sie mal ins Stadtmuseum. Da hängt ein Foto von mir als junges Mädchen.",
+  "en": false
+ },
+ {
+  "id": "oma_chat2_03",
+  "voice": "oma",
+  "text": "Am Marktplatz gibt es samstags frische Erdbeeren. Aber früh kommen!",
+  "en": false
+ },
+ {
+  "id": "oma_chat2_04",
+  "voice": "oma",
+  "text": "Der Uhrturm geht seit Jahren falsch. Keiner traut sich, ihn zu reparieren.",
+  "en": false
+ },
+ {
+  "id": "boss_hi_01",
+  "voice": "boss",
+  "text": "Zur Adresse hier. Ich habe in zwölf Minuten ein Meeting. Los!",
+  "en": false
+ },
+ {
+  "id": "boss_hi_02",
+  "voice": "boss",
+  "text": "Schnell. Geld spielt keine Rolle.",
+  "en": false
+ },
+ {
+  "id": "boss_hi_03",
+  "voice": "boss",
+  "text": "Taxi! Endlich. Fahren Sie, ich erkläre unterwegs nichts.",
+  "en": false
+ },
+ {
+  "id": "boss_hi_04",
+  "voice": "boss",
+  "text": "Guten Tag. Ich bin spät dran, also bitte keine Umwege.",
+  "en": false
+ },
+ {
+  "id": "boss_hi_05",
+  "voice": "boss",
+  "text": "Einsteigen, anschnallen, losfahren. In dieser Reihenfolge, aber zügig.",
+  "en": false
+ },
+ {
+  "id": "boss_hi_06",
+  "voice": "boss",
+  "text": "Ich zahle doppelt, wenn wir pünktlich sind.",
+  "en": false
+ },
+ {
+  "id": "boss_hi_07",
+  "voice": "boss",
+  "text": "Bitte direkt hin. Ich habe einen Termin mit dem Vorstand.",
+  "en": false
+ },
+ {
+  "id": "boss_hi_08",
+  "voice": "boss",
+  "text": "Fahren Sie einfach. Ich telefoniere.",
+  "en": false
+ },
+ {
+  "id": "boss_fast_01",
+  "voice": "boss",
+  "text": "Gut so, Gas geben!",
+  "en": false
+ },
+ {
+  "id": "boss_fast_02",
+  "voice": "boss",
+  "text": "Genau so. Zeit ist Geld.",
+  "en": false
+ },
+ {
+  "id": "boss_fast_03",
+  "voice": "boss",
+  "text": "Endlich mal jemand, der fahren kann.",
+  "en": false
+ },
+ {
+  "id": "boss_fast_04",
+  "voice": "boss",
+  "text": "Weiter so, die Ampel schaffen wir noch.",
+  "en": false
+ },
+ {
+  "id": "boss_fast_05",
+  "voice": "boss",
+  "text": "Sehr gut. Ich mag Leute, die liefern.",
+  "en": false
+ },
+ {
+  "id": "boss_fast_06",
+  "voice": "boss",
+  "text": "Ja! So fährt ein Profi.",
+  "en": false
+ },
+ {
+  "id": "boss_brake_01",
+  "voice": "boss",
+  "text": "Hey! Mein Kaffee!",
+  "en": false
+ },
+ {
+  "id": "boss_brake_02",
+  "voice": "boss",
+  "text": "Vorsicht, mein Laptop!",
+  "en": false
+ },
+ {
+  "id": "boss_brake_03",
+  "voice": "boss",
+  "text": "Was soll das denn?",
+  "en": false
+ },
+ {
+  "id": "boss_brake_04",
+  "voice": "boss",
+  "text": "Mein Hemd! Das war frisch gebügelt.",
+  "en": false
+ },
+ {
+  "id": "boss_brake_05",
+  "voice": "boss",
+  "text": "Na bravo.",
+  "en": false
+ },
+ {
+  "id": "boss_brake_06",
+  "voice": "boss",
+  "text": "Geht das auch weicher?",
+  "en": false
+ },
+ {
+  "id": "boss_crash_01",
+  "voice": "boss",
+  "text": "Wenn mein Anzug was abbekommt, verklage ich Sie!",
+  "en": false
+ },
+ {
+  "id": "boss_crash_02",
+  "voice": "boss",
+  "text": "Sind Sie wahnsinnig?",
+  "en": false
+ },
+ {
+  "id": "boss_crash_03",
+  "voice": "boss",
+  "text": "Das ist ein Firmenwagen, oder? Hoffentlich.",
+  "en": false
+ },
+ {
+  "id": "boss_crash_04",
+  "voice": "boss",
+  "text": "Ich habe gleich eine Präsentation, und jetzt das!",
+  "en": false
+ },
+ {
+  "id": "boss_crash_05",
+  "voice": "boss",
+  "text": "Das zahlt Ihre Versicherung, nicht ich.",
+  "en": false
+ },
+ {
+  "id": "boss_crash_06",
+  "voice": "boss",
+  "text": "Unglaublich. Einfach unglaublich.",
+  "en": false
+ },
+ {
+  "id": "boss_drift_01",
+  "voice": "boss",
+  "text": "Sind wir hier im Actionfilm?",
+  "en": false
+ },
+ {
+  "id": "boss_drift_02",
+  "voice": "boss",
+  "text": "Interessanter Fahrstil. Sehr riskant.",
+  "en": false
+ },
+ {
+  "id": "boss_drift_03",
+  "voice": "boss",
+  "text": "Das notiere ich mir für meine Bewertung.",
+  "en": false
+ },
+ {
+  "id": "boss_drift_04",
+  "voice": "boss",
+  "text": "Okay, das war beeindruckend. Aber lassen Sie das.",
+  "en": false
+ },
+ {
+  "id": "boss_drift_05",
+  "voice": "boss",
+  "text": "Ich habe Aktien in Reifen. Machen Sie ruhig weiter.",
+  "en": false
+ },
+ {
+  "id": "boss_like_01",
+  "voice": "boss",
+  "text": "Endlich Ruhe. Danke.",
+  "en": false
+ },
+ {
+  "id": "boss_like_02",
+  "voice": "boss",
+  "text": "Gut. So kann ich nachdenken.",
+  "en": false
+ },
+ {
+  "id": "boss_like_03",
+  "voice": "boss",
+  "text": "Perfekt, so kann ich telefonieren.",
+  "en": false
+ },
+ {
+  "id": "boss_like_04",
+  "voice": "boss",
+  "text": "Stille ist das teuerste Gut der Welt.",
+  "en": false
+ },
+ {
+  "id": "boss_like_05",
+  "voice": "boss",
+  "text": "Danke. Sie verstehen das Geschäft.",
+  "en": false
+ },
+ {
+  "id": "boss_hate_01",
+  "voice": "boss",
+  "text": "Machen Sie das bitte aus, ich muss telefonieren.",
+  "en": false
+ },
+ {
+  "id": "boss_hate_02",
+  "voice": "boss",
+  "text": "Das stört. Ausmachen.",
+  "en": false
+ },
+ {
+  "id": "boss_hate_03",
+  "voice": "boss",
+  "text": "Ich zahle nicht für Lärm.",
+  "en": false
+ },
+ {
+  "id": "boss_hate_04",
+  "voice": "boss",
+  "text": "Wer hört denn so was freiwillig?",
+  "en": false
+ },
+ {
+  "id": "boss_hate_05",
+  "voice": "boss",
+  "text": "Bitte leiser. Viel leiser. Am besten aus.",
+  "en": false
+ },
+ {
+  "id": "boss_happy_01",
+  "voice": "boss",
+  "text": "Sie sind gut. Haben Sie eine Visitenkarte?",
+  "en": false
+ },
+ {
+  "id": "boss_happy_02",
+  "voice": "boss",
+  "text": "Effizient. Das gefällt mir.",
+  "en": false
+ },
+ {
+  "id": "boss_happy_03",
+  "voice": "boss",
+  "text": "Sie würden in meiner Firma Karriere machen.",
+  "en": false
+ },
+ {
+  "id": "boss_happy_04",
+  "voice": "boss",
+  "text": "Sehr professionell. Ich empfehle Sie weiter.",
+  "en": false
+ },
+ {
+  "id": "boss_happy_05",
+  "voice": "boss",
+  "text": "So stelle ich mir Service vor.",
+  "en": false
+ },
+ {
+  "id": "boss_happy_06",
+  "voice": "boss",
+  "text": "Ich ändere meine Meinung über Taxis.",
+  "en": false
+ },
+ {
+  "id": "boss_slow_01",
+  "voice": "boss",
+  "text": "Geht das auch schneller? Zeit ist Geld!",
+  "en": false
+ },
+ {
+  "id": "boss_slow_02",
+  "voice": "boss",
+  "text": "Ich zahle nicht fürs Rumstehen!",
+  "en": false
+ },
+ {
+  "id": "boss_slow_03",
+  "voice": "boss",
+  "text": "Mein Meeting fängt ohne mich an.",
+  "en": false
+ },
+ {
+  "id": "boss_slow_04",
+  "voice": "boss",
+  "text": "Fahren Sie Ihre Oma spazieren oder mich?",
+  "en": false
+ },
+ {
+  "id": "boss_slow_05",
+  "voice": "boss",
+  "text": "Jede Minute kostet mich ein Vermögen.",
+  "en": false
+ },
+ {
+  "id": "boss_slow_06",
+  "voice": "boss",
+  "text": "Ich hätte laufen sollen.",
+  "en": false
+ },
+ {
+  "id": "boss_bye_01",
+  "voice": "boss",
+  "text": "Stimmt so. Gute Arbeit.",
+  "en": false
+ },
+ {
+  "id": "boss_bye_02",
+  "voice": "boss",
+  "text": "Hier. Die Quittung brauche ich nicht.",
+  "en": false
+ },
+ {
+  "id": "boss_bye_03",
+  "voice": "boss",
+  "text": "Danke. Pünktlich, so muss das sein.",
+  "en": false
+ },
+ {
+  "id": "boss_bye_04",
+  "voice": "boss",
+  "text": "Behalten Sie den Rest.",
+  "en": false
+ },
+ {
+  "id": "boss_bye_05",
+  "voice": "boss",
+  "text": "Gut gefahren. Bis zum nächsten Mal.",
+  "en": false
+ },
+ {
+  "id": "boss_bye_06",
+  "voice": "boss",
+  "text": "Danke. Ich muss rennen.",
+  "en": false
+ },
+ {
+  "id": "boss_bad_01",
+  "voice": "boss",
+  "text": "Unfassbar. Das gibt eine Beschwerde.",
+  "en": false
+ },
+ {
+  "id": "boss_bad_02",
+  "voice": "boss",
+  "text": "Das war das letzte Mal.",
+  "en": false
+ },
+ {
+  "id": "boss_bad_03",
+  "voice": "boss",
+  "text": "Ich buche ab jetzt nur noch Limousinen.",
+  "en": false
+ },
+ {
+  "id": "boss_bad_04",
+  "voice": "boss",
+  "text": "Ihren Namen merke ich mir.",
+  "en": false
+ },
+ {
+  "id": "boss_bad_05",
+  "voice": "boss",
+  "text": "Kein Trinkgeld. Und keine Empfehlung.",
+  "en": false
+ },
+ {
+  "id": "boss_muse_01",
+  "voice": "boss",
+  "text": "Ja, ich bin gleich da. Nein, fangen Sie nicht ohne mich an.",
+  "en": false
+ },
+ {
+  "id": "boss_muse_02",
+  "voice": "boss",
+  "text": "Die Zahlen für das dritte Quartal sind eine Katastrophe.",
+  "en": false
+ },
+ {
+  "id": "boss_muse_03",
+  "voice": "boss",
+  "text": "Wissen Sie, was ich in einer Stunde verdiene? Lieber nicht.",
+  "en": false
+ },
+ {
+  "id": "boss_muse_04",
+  "voice": "boss",
+  "text": "Ich habe seit drei Tagen nicht richtig geschlafen.",
+  "en": false
+ },
+ {
+  "id": "boss_muse_05",
+  "voice": "boss",
+  "text": "Hallo? Hallo? Das Netz hier ist eine Zumutung.",
+  "en": false
+ },
+ {
+  "id": "boss_muse_06",
+  "voice": "boss",
+  "text": "Die Neustadt gehört bald zur Hälfte meiner Firma.",
+  "en": false
+ },
+ {
+  "id": "boss_chat0_01",
+  "voice": "boss",
+  "text": "Smalltalk? Ich bezahle Sie fürs Fahren, nicht fürs Reden.",
+  "en": false
+ },
+ {
+  "id": "boss_chat0_02",
+  "voice": "boss",
+  "text": "Das Wetter ist mir egal, ich sitze den ganzen Tag im Büro.",
+  "en": false
+ },
+ {
+  "id": "boss_chat0_03",
+  "voice": "boss",
+  "text": "Wie läuft das Geschäft? Taxi ist doch ein sterbender Markt, oder?",
+  "en": false
+ },
+ {
+  "id": "boss_chat0_04",
+  "voice": "boss",
+  "text": "Kurz gesagt: viel Arbeit, wenig Urlaub, gutes Gehalt.",
+  "en": false
+ },
+ {
+  "id": "boss_chat1_01",
+  "voice": "boss",
+  "text": "Musik? Am liebsten gar keine.",
+  "en": false
+ },
+ {
+  "id": "boss_chat1_02",
+  "voice": "boss",
+  "text": "Wenn schon Musik, dann etwas Ruhiges.",
+  "en": false
+ },
+ {
+  "id": "boss_chat1_03",
+  "voice": "boss",
+  "text": "Ich höre nur Wirtschaftsnachrichten.",
+  "en": false
+ },
+ {
+  "id": "boss_chat1_04",
+  "voice": "boss",
+  "text": "Machen Sie, was Sie wollen, solange ich telefonieren kann.",
+  "en": false
+ },
+ {
+  "id": "boss_chat2_01",
+  "voice": "boss",
+  "text": "Die Sky Lounge oben im Bankenturm. Teuer, aber jeden Cent wert.",
+  "en": false
+ },
+ {
+  "id": "boss_chat2_02",
+  "voice": "boss",
+  "text": "Investieren Sie in Immobilien am Hafen. Das ist mein Tipp.",
+  "en": false
+ },
+ {
+  "id": "boss_chat2_03",
+  "voice": "boss",
+  "text": "Gehen Sie nie in die Kongresshalle, wenn dort eine Messe ist.",
+  "en": false
+ },
+ {
+  "id": "boss_chat2_04",
+  "voice": "boss",
+  "text": "Das Restaurant im Rathaus ist überbewertet. Sagen Sie es nicht weiter.",
+  "en": false
+ },
+ {
+  "id": "kev_hi_01",
+  "voice": "kev",
+  "text": "Yo! Da hin, Digga! Und gib Gas!",
+  "en": false
+ },
+ {
+  "id": "kev_hi_02",
+  "voice": "kev",
+  "text": "Ey Taxi! Da lang, aber mit Stil!",
+  "en": false
+ },
+ {
+  "id": "kev_hi_03",
+  "voice": "kev",
+  "text": "Moin, Bruder! Fahr los, ich bin spät dran!",
+  "en": false
+ },
+ {
+  "id": "kev_hi_04",
+  "voice": "kev",
+  "text": "Ey, geiles Taxi. Haste Musik? Los gehts!",
+  "en": false
+ },
+ {
+  "id": "kev_hi_05",
+  "voice": "kev",
+  "text": "Bruder, bring mich hin, aber nicht wie ein Rentner!",
+  "en": false
+ },
+ {
+  "id": "kev_hi_06",
+  "voice": "kev",
+  "text": "Yo, Chef! Volle Kanne zur Adresse, okay?",
+  "en": false
+ },
+ {
+  "id": "kev_hi_07",
+  "voice": "kev",
+  "text": "Na, alles klar? Ich zeig dir den Weg, aber du bist eh der Profi.",
+  "en": false
+ },
+ {
+  "id": "kev_hi_08",
+  "voice": "kev",
+  "text": "Taxi! Sehr gut. Mein Akku ist leer und mein Bus ist weg.",
+  "en": false
+ },
+ {
+  "id": "kev_fast_01",
+  "voice": "kev",
+  "text": "JAAA! Volle Kanne!",
+  "en": false
+ },
+ {
+  "id": "kev_fast_02",
+  "voice": "kev",
+  "text": "Schneller, Bruder, schneller!",
+  "en": false
+ },
+ {
+  "id": "kev_fast_03",
+  "voice": "kev",
+  "text": "Das ist krass! Weiter so!",
+  "en": false
+ },
+ {
+  "id": "kev_fast_04",
+  "voice": "kev",
+  "text": "Ey, wie im Videospiel!",
+  "en": false
+ },
+ {
+  "id": "kev_fast_05",
+  "voice": "kev",
+  "text": "Gib ihm! Gib ihm!",
+  "en": false
+ },
+ {
+  "id": "kev_fast_06",
+  "voice": "kev",
+  "text": "Bruder, du bist ein Tier!",
+  "en": false
+ },
+ {
+  "id": "kev_brake_01",
+  "voice": "kev",
+  "text": "Uuuh, krass!",
+  "en": false
+ },
+ {
+  "id": "kev_brake_02",
+  "voice": "kev",
+  "text": "Boah, Bremse des Todes!",
+  "en": false
+ },
+ {
+  "id": "kev_brake_03",
+  "voice": "kev",
+  "text": "Ey, mein Handy ist runtergefallen!",
+  "en": false
+ },
+ {
+  "id": "kev_brake_04",
+  "voice": "kev",
+  "text": "Whoa, Schleudertrauma!",
+  "en": false
+ },
+ {
+  "id": "kev_brake_05",
+  "voice": "kev",
+  "text": "Alter, nice!",
+  "en": false
+ },
+ {
+  "id": "kev_brake_06",
+  "voice": "kev",
+  "text": "Okay, okay!",
+  "en": false
+ },
+ {
+  "id": "kev_crash_01",
+  "voice": "kev",
+  "text": "Boah, Alter! Das war krass!",
+  "en": false
+ },
+ {
+  "id": "kev_crash_02",
+  "voice": "kev",
+  "text": "Ey, das filmt doch hoffentlich keiner!",
+  "en": false
+ },
+ {
+  "id": "kev_crash_03",
+  "voice": "kev",
+  "text": "Bruder, was war das?",
+  "en": false
+ },
+ {
+  "id": "kev_crash_04",
+  "voice": "kev",
+  "text": "Ich glaub, das gibt Ärger.",
+  "en": false
+ },
+ {
+  "id": "kev_crash_05",
+  "voice": "kev",
+  "text": "Haha, Stoßstange ade!",
+  "en": false
+ },
+ {
+  "id": "kev_crash_06",
+  "voice": "kev",
+  "text": "Uff, das hat gerummst!",
+  "en": false
+ },
+ {
+  "id": "kev_drift_01",
+  "voice": "kev",
+  "text": "Was für ein Drift! Ehrenmann!",
+  "en": false
+ },
+ {
+  "id": "kev_drift_02",
+  "voice": "kev",
+  "text": "Bruder! Das muss ich posten!",
+  "en": false
+ },
+ {
+  "id": "kev_drift_03",
+  "voice": "kev",
+  "text": "Seitwärts, Alter! Wie in Tokio!",
+  "en": false
+ },
+ {
+  "id": "kev_drift_04",
+  "voice": "kev",
+  "text": "Noch mal! Noch mal!",
+  "en": false
+ },
+ {
+  "id": "kev_drift_05",
+  "voice": "kev",
+  "text": "Du bist kein Taxifahrer, du bist ein Rennfahrer!",
+  "en": false
+ },
+ {
+  "id": "kev_like_01",
+  "voice": "kev",
+  "text": "DAS ist mein Track! Aufdrehen!",
+  "en": false
+ },
+ {
+  "id": "kev_like_02",
+  "voice": "kev",
+  "text": "Ey, lauter, Bruder!",
+  "en": false
+ },
+ {
+  "id": "kev_like_03",
+  "voice": "kev",
+  "text": "Der Beat ist krank!",
+  "en": false
+ },
+ {
+  "id": "kev_like_04",
+  "voice": "kev",
+  "text": "Ja, genau das! Lass laufen!",
+  "en": false
+ },
+ {
+  "id": "kev_like_05",
+  "voice": "kev",
+  "text": "Bruder, du hast Geschmack!",
+  "en": false
+ },
+ {
+  "id": "kev_hate_01",
+  "voice": "kev",
+  "text": "Was ist das für Opa-Musik? Mach was anderes!",
+  "en": false
+ },
+ {
+  "id": "kev_hate_02",
+  "voice": "kev",
+  "text": "Ey, bitte nicht. Echt nicht.",
+  "en": false
+ },
+ {
+  "id": "kev_hate_03",
+  "voice": "kev",
+  "text": "Bruder, damit schläft man ein.",
+  "en": false
+ },
+ {
+  "id": "kev_hate_04",
+  "voice": "kev",
+  "text": "Das ist nicht dein Ernst, oder?",
+  "en": false
+ },
+ {
+  "id": "kev_hate_05",
+  "voice": "kev",
+  "text": "Mach weg, mach weg, mach weg!",
+  "en": false
+ },
+ {
+  "id": "kev_happy_01",
+  "voice": "kev",
+  "text": "Bester Taxifahrer der Stadt, ich schwör!",
+  "en": false
+ },
+ {
+  "id": "kev_happy_02",
+  "voice": "kev",
+  "text": "Du bist ein Ehrenmann, Bruder.",
+  "en": false
+ },
+ {
+  "id": "kev_happy_03",
+  "voice": "kev",
+  "text": "Ich nehm nur noch dich!",
+  "en": false
+ },
+ {
+  "id": "kev_happy_04",
+  "voice": "kev",
+  "text": "Bruder, wir sollten zusammen ein Auto tunen.",
+  "en": false
+ },
+ {
+  "id": "kev_happy_05",
+  "voice": "kev",
+  "text": "Fünf Sterne, Digga. Mindestens.",
+  "en": false
+ },
+ {
+  "id": "kev_happy_06",
+  "voice": "kev",
+  "text": "Das ist der beste Tag seit langem.",
+  "en": false
+ },
+ {
+  "id": "kev_slow_01",
+  "voice": "kev",
+  "text": "Fährst du oder schläfst du?",
+  "en": false
+ },
+ {
+  "id": "kev_slow_02",
+  "voice": "kev",
+  "text": "Ey, meine Oma fährt schneller!",
+  "en": false
+ },
+ {
+  "id": "kev_slow_03",
+  "voice": "kev",
+  "text": "Bruder, das Gaspedal ist rechts.",
+  "en": false
+ },
+ {
+  "id": "kev_slow_04",
+  "voice": "kev",
+  "text": "Ich werd hier noch alt.",
+  "en": false
+ },
+ {
+  "id": "kev_slow_05",
+  "voice": "kev",
+  "text": "Läuft das Ding mit Batterie oder was?",
+  "en": false
+ },
+ {
+  "id": "kev_slow_06",
+  "voice": "kev",
+  "text": "Komm schon, bisschen Action!",
+  "en": false
+ },
+ {
+  "id": "kev_bye_01",
+  "voice": "kev",
+  "text": "Hier, Bruder, Rest ist für dich!",
+  "en": false
+ },
+ {
+  "id": "kev_bye_02",
+  "voice": "kev",
+  "text": "Danke, Digga! Bis zum nächsten Mal!",
+  "en": false
+ },
+ {
+  "id": "kev_bye_03",
+  "voice": "kev",
+  "text": "Ehrenmann! Stimmt so!",
+  "en": false
+ },
+ {
+  "id": "kev_bye_04",
+  "voice": "kev",
+  "text": "Bruder, du bist der Beste. Ciao!",
+  "en": false
+ },
+ {
+  "id": "kev_bye_05",
+  "voice": "kev",
+  "text": "Geile Fahrt! Ich folg dir jetzt.",
+  "en": false
+ },
+ {
+  "id": "kev_bye_06",
+  "voice": "kev",
+  "text": "Yo, danke! Wir sehen uns!",
+  "en": false
+ },
+ {
+  "id": "kev_bad_01",
+  "voice": "kev",
+  "text": "Voll lame, Digga.",
+  "en": false
+ },
+ {
+  "id": "kev_bad_02",
+  "voice": "kev",
+  "text": "Nee, Bruder. Das war nix.",
+  "en": false
+ },
+ {
+  "id": "kev_bad_03",
+  "voice": "kev",
+  "text": "Ein Stern. Und der ist geschenkt.",
+  "en": false
+ },
+ {
+  "id": "kev_bad_04",
+  "voice": "kev",
+  "text": "Nächstes Mal nehm ich den Roller.",
+  "en": false
+ },
+ {
+  "id": "kev_bad_05",
+  "voice": "kev",
+  "text": "Cringe, Alter. Richtig cringe.",
+  "en": false
+ },
+ {
+  "id": "kev_muse_01",
+  "voice": "kev",
+  "text": "Ich geh heute feiern, Club Velvet. Kommste mit?",
+  "en": false
+ },
+ {
+  "id": "kev_muse_02",
+  "voice": "kev",
+  "text": "Mein Kumpel hat ein Auto mit Unterbodenbeleuchtung. Krass, oder?",
+  "en": false
+ },
+ {
+  "id": "kev_muse_03",
+  "voice": "kev",
+  "text": "Ey, kennst du den Imbiss Zum Dicken? Beste Currywurst der Stadt.",
+  "en": false
+ },
+ {
+  "id": "kev_muse_04",
+  "voice": "kev",
+  "text": "Ich mach bald meinen Führerschein. Dann fahr ich selber.",
+  "en": false
+ },
+ {
+  "id": "kev_muse_05",
+  "voice": "kev",
+  "text": "Wie viel verdient man so als Taxifahrer? Frag für einen Freund.",
+  "en": false
+ },
+ {
+  "id": "kev_muse_06",
+  "voice": "kev",
+  "text": "Bruder, die Stadt ist nachts viel geiler.",
+  "en": false
+ },
+ {
+  "id": "kev_chat0_01",
+  "voice": "kev",
+  "text": "Läuft, Bruder! Heute ist Freitag, und ich hab Geld.",
+  "en": false
+ },
+ {
+  "id": "kev_chat0_02",
+  "voice": "kev",
+  "text": "Ich chill eigentlich nur. Und zocke. Und chill.",
+  "en": false
+ },
+ {
+  "id": "kev_chat0_03",
+  "voice": "kev",
+  "text": "Meine Ex hat mir gerade geschrieben. Ich antworte nicht. Oder doch?",
+  "en": false
+ },
+ {
+  "id": "kev_chat0_04",
+  "voice": "kev",
+  "text": "Bruder, du bist echt entspannt für einen Taxifahrer.",
+  "en": false
+ },
+ {
+  "id": "kev_chat1_01",
+  "voice": "kev",
+  "text": "Techno, Bruder! Oder Rock. Hauptsache laut!",
+  "en": false
+ },
+ {
+  "id": "kev_chat1_02",
+  "voice": "kev",
+  "text": "Alles mit Bass ist gut.",
+  "en": false
+ },
+ {
+  "id": "kev_chat1_03",
+  "voice": "kev",
+  "text": "Schlager geht gar nicht, ich schwör.",
+  "en": false
+ },
+ {
+  "id": "kev_chat1_04",
+  "voice": "kev",
+  "text": "Dreh auf, bis die Scheiben wackeln!",
+  "en": false
+ },
+ {
+  "id": "kev_chat2_01",
+  "voice": "kev",
+  "text": "Im Kiez gibts den Imbiss Zum Dicken. Beste Currywurst.",
+  "en": false
+ },
+ {
+  "id": "kev_chat2_02",
+  "voice": "kev",
+  "text": "Spielhalle Jackpot, Bruder. Da hab ich mal fünfzig Euro gewonnen.",
+  "en": false
+ },
+ {
+  "id": "kev_chat2_03",
+  "voice": "kev",
+  "text": "Club Velvet am Freitag. Danach weißt du nicht mehr, wie du heißt.",
+  "en": false
+ },
+ {
+  "id": "kev_chat2_04",
+  "voice": "kev",
+  "text": "Am Hafen kannst du nachts gut rumfahren. Keiner da.",
+  "en": false
+ },
+ {
+  "id": "tour_hi_01",
+  "voice": "tour",
+  "text": "Hello! To this address, please! Äh, bitte!",
+  "en": true
+ },
+ {
+  "id": "tour_hi_02",
+  "voice": "tour",
+  "text": "Oh, a taxi! Wonderful! This address, ja?",
+  "en": true
+ },
+ {
+  "id": "tour_hi_03",
+  "voice": "tour",
+  "text": "Good afternoon! I have the address on my phone, look!",
+  "en": true
+ },
+ {
+  "id": "tour_hi_04",
+  "voice": "tour",
+  "text": "Hello there! I hope you speak a little English?",
+  "en": true
+ },
+ {
+  "id": "tour_hi_05",
+  "voice": "tour",
+  "text": "Taxi! Lovely! My first taxi in Brückstadt!",
+  "en": true
+ },
+ {
+  "id": "tour_hi_06",
+  "voice": "tour",
+  "text": "Hi! Is this the right taxi? Yes? Brilliant!",
+  "en": true
+ },
+ {
+  "id": "tour_hi_07",
+  "voice": "tour",
+  "text": "Hello! Please take me here. Danke schön!",
+  "en": true
+ },
+ {
+  "id": "tour_hi_08",
+  "voice": "tour",
+  "text": "Oh, hello! My wife is waiting, so not too slow, please.",
+  "en": true
+ },
+ {
+  "id": "tour_fast_01",
+  "voice": "tour",
+  "text": "Oh my god, slow down, please!",
+  "en": true
+ },
+ {
+  "id": "tour_fast_02",
+  "voice": "tour",
+  "text": "Is there no speed limit here?",
+  "en": true
+ },
+ {
+  "id": "tour_fast_03",
+  "voice": "tour",
+  "text": "Goodness, this is faster than the Autobahn!",
+  "en": true
+ },
+ {
+  "id": "tour_fast_04",
+  "voice": "tour",
+  "text": "Please, I have a weak heart!",
+  "en": true
+ },
+ {
+  "id": "tour_fast_05",
+  "voice": "tour",
+  "text": "Whoa, whoa, whoa!",
+  "en": true
+ },
+ {
+  "id": "tour_fast_06",
+  "voice": "tour",
+  "text": "Is this how everyone drives in Germany?",
+  "en": true
+ },
+ {
+  "id": "tour_brake_01",
+  "voice": "tour",
+  "text": "Whoa! Easy!",
+  "en": true
+ },
+ {
+  "id": "tour_brake_02",
+  "voice": "tour",
+  "text": "Oh dear!",
+  "en": true
+ },
+ {
+  "id": "tour_brake_03",
+  "voice": "tour",
+  "text": "Blimey!",
+  "en": true
+ },
+ {
+  "id": "tour_brake_04",
+  "voice": "tour",
+  "text": "My camera!",
+  "en": true
+ },
+ {
+  "id": "tour_brake_05",
+  "voice": "tour",
+  "text": "Gosh, that was sudden!",
+  "en": true
+ },
+ {
+  "id": "tour_brake_06",
+  "voice": "tour",
+  "text": "Oops!",
+  "en": true
+ },
+ {
+  "id": "tour_crash_01",
+  "voice": "tour",
+  "text": "Bloody hell!",
+  "en": true
+ },
+ {
+  "id": "tour_crash_02",
+  "voice": "tour",
+  "text": "Was that our fault?",
+  "en": true
+ },
+ {
+  "id": "tour_crash_03",
+  "voice": "tour",
+  "text": "Oh no, oh no, oh no!",
+  "en": true
+ },
+ {
+  "id": "tour_crash_04",
+  "voice": "tour",
+  "text": "I hope my insurance covers this!",
+  "en": true
+ },
+ {
+  "id": "tour_crash_05",
+  "voice": "tour",
+  "text": "That is going on the internet!",
+  "en": true
+ },
+ {
+  "id": "tour_crash_06",
+  "voice": "tour",
+  "text": "Is everyone alright?",
+  "en": true
+ },
+ {
+  "id": "tour_drift_01",
+  "voice": "tour",
+  "text": "Is this normal in Germany?",
+  "en": true
+ },
+ {
+  "id": "tour_drift_02",
+  "voice": "tour",
+  "text": "Like in the movies!",
+  "en": true
+ },
+ {
+  "id": "tour_drift_03",
+  "voice": "tour",
+  "text": "Oh my, we are sideways!",
+  "en": true
+ },
+ {
+  "id": "tour_drift_04",
+  "voice": "tour",
+  "text": "Brilliant! Absolutely mental!",
+  "en": true
+ },
+ {
+  "id": "tour_drift_05",
+  "voice": "tour",
+  "text": "Please do not do that again!",
+  "en": true
+ },
+ {
+  "id": "tour_like_01",
+  "voice": "tour",
+  "text": "Oh, I love this! Very German!",
+  "en": true
+ },
+ {
+  "id": "tour_like_02",
+  "voice": "tour",
+  "text": "Lovely music!",
+  "en": true
+ },
+ {
+  "id": "tour_like_03",
+  "voice": "tour",
+  "text": "This is brilliant, turn it up!",
+  "en": true
+ },
+ {
+  "id": "tour_like_04",
+  "voice": "tour",
+  "text": "Ah, this reminds me of my holidays!",
+  "en": true
+ },
+ {
+  "id": "tour_like_05",
+  "voice": "tour",
+  "text": "What is this song? I must buy it!",
+  "en": true
+ },
+ {
+  "id": "tour_hate_01",
+  "voice": "tour",
+  "text": "Hmm. Interesting music.",
+  "en": true
+ },
+ {
+  "id": "tour_hate_02",
+  "voice": "tour",
+  "text": "Could we have something else, perhaps?",
+  "en": true
+ },
+ {
+  "id": "tour_hate_03",
+  "voice": "tour",
+  "text": "This is a bit loud for me.",
+  "en": true
+ },
+ {
+  "id": "tour_hate_04",
+  "voice": "tour",
+  "text": "Oh dear, is this popular here?",
+  "en": true
+ },
+ {
+  "id": "tour_hate_05",
+  "voice": "tour",
+  "text": "Not really my cup of tea.",
+  "en": true
+ },
+ {
+  "id": "tour_happy_01",
+  "voice": "tour",
+  "text": "Lovely city, lovely driver!",
+  "en": true
+ },
+ {
+  "id": "tour_happy_02",
+  "voice": "tour",
+  "text": "This is the best taxi ride of my life!",
+  "en": true
+ },
+ {
+  "id": "tour_happy_03",
+  "voice": "tour",
+  "text": "You are a very good driver, thank you!",
+  "en": true
+ },
+ {
+  "id": "tour_happy_04",
+  "voice": "tour",
+  "text": "Wonderful! I will tell all my friends!",
+  "en": true
+ },
+ {
+  "id": "tour_happy_05",
+  "voice": "tour",
+  "text": "Such a nice view from here!",
+  "en": true
+ },
+ {
+  "id": "tour_happy_06",
+  "voice": "tour",
+  "text": "Germany is fantastic!",
+  "en": true
+ },
+ {
+  "id": "tour_slow_01",
+  "voice": "tour",
+  "text": "No hurry, I enjoy the view.",
+  "en": true
+ },
+ {
+  "id": "tour_slow_02",
+  "voice": "tour",
+  "text": "Are we there yet? Just asking.",
+  "en": true
+ },
+ {
+  "id": "tour_slow_03",
+  "voice": "tour",
+  "text": "Take your time, but my wife is waiting.",
+  "en": true
+ },
+ {
+  "id": "tour_slow_04",
+  "voice": "tour",
+  "text": "Is this the scenic route?",
+  "en": true
+ },
+ {
+  "id": "tour_slow_05",
+  "voice": "tour",
+  "text": "Oh, look at that building! Very nice.",
+  "en": true
+ },
+ {
+  "id": "tour_slow_06",
+  "voice": "tour",
+  "text": "We are a bit slow, no?",
+  "en": true
+ },
+ {
+  "id": "tour_bye_01",
+  "voice": "tour",
+  "text": "Thank you so much! Danke schön!",
+  "en": true
+ },
+ {
+  "id": "tour_bye_02",
+  "voice": "tour",
+  "text": "Here you go! Keep the change!",
+  "en": true
+ },
+ {
+  "id": "tour_bye_03",
+  "voice": "tour",
+  "text": "Wonderful ride! Auf Wiedersehen!",
+  "en": true
+ },
+ {
+  "id": "tour_bye_04",
+  "voice": "tour",
+  "text": "Cheers, mate! Thank you!",
+  "en": true
+ },
+ {
+  "id": "tour_bye_05",
+  "voice": "tour",
+  "text": "Danke! Did I say that right?",
+  "en": true
+ },
+ {
+  "id": "tour_bye_06",
+  "voice": "tour",
+  "text": "Brilliant! Thank you very much!",
+  "en": true
+ },
+ {
+  "id": "tour_bad_01",
+  "voice": "tour",
+  "text": "Hmm. I will write a review.",
+  "en": true
+ },
+ {
+  "id": "tour_bad_02",
+  "voice": "tour",
+  "text": "That was not very nice.",
+  "en": true
+ },
+ {
+  "id": "tour_bad_03",
+  "voice": "tour",
+  "text": "I think I will walk next time.",
+  "en": true
+ },
+ {
+  "id": "tour_bad_04",
+  "voice": "tour",
+  "text": "Not quite what I expected.",
+  "en": true
+ },
+ {
+  "id": "tour_bad_05",
+  "voice": "tour",
+  "text": "Oh dear. One star, I am afraid.",
+  "en": true
+ },
+ {
+  "id": "tour_muse_01",
+  "voice": "tour",
+  "text": "I am from Manchester! First time in Brückstadt.",
+  "en": true
+ },
+ {
+  "id": "tour_muse_02",
+  "voice": "tour",
+  "text": "Do you know a good place for sausages? Wurst?",
+  "en": true
+ },
+ {
+  "id": "tour_muse_03",
+  "voice": "tour",
+  "text": "The buildings here are so colourful!",
+  "en": true
+ },
+ {
+  "id": "tour_muse_04",
+  "voice": "tour",
+  "text": "My wife wants to see the harbour. I want to see the beer.",
+  "en": true
+ },
+ {
+  "id": "tour_muse_05",
+  "voice": "tour",
+  "text": "How do you say thank you again? Danke? Yes!",
+  "en": true
+ },
+ {
+  "id": "tour_muse_06",
+  "voice": "tour",
+  "text": "Is it always this busy here?",
+  "en": true
+ },
+ {
+  "id": "tour_chat0_01",
+  "voice": "tour",
+  "text": "I am from Manchester! First time in Brückstadt. Very nice!",
+  "en": true
+ },
+ {
+  "id": "tour_chat0_02",
+  "voice": "tour",
+  "text": "The weather is better than at home. That is not difficult.",
+  "en": true
+ },
+ {
+  "id": "tour_chat0_03",
+  "voice": "tour",
+  "text": "My wife and I are here for our anniversary. Thirty years!",
+  "en": true
+ },
+ {
+  "id": "tour_chat0_04",
+  "voice": "tour",
+  "text": "Your English is much better than my German!",
+  "en": true
+ },
+ {
+  "id": "tour_chat1_01",
+  "voice": "tour",
+  "text": "Do you have Schlager? I love Schlager!",
+  "en": true
+ },
+ {
+  "id": "tour_chat1_02",
+  "voice": "tour",
+  "text": "I like everything. Except bagpipes.",
+  "en": true
+ },
+ {
+  "id": "tour_chat1_03",
+  "voice": "tour",
+  "text": "Play something typically German, please!",
+  "en": true
+ },
+ {
+  "id": "tour_chat1_04",
+  "voice": "tour",
+  "text": "In England we have the Beatles. What do you have?",
+  "en": true
+ },
+ {
+  "id": "tour_chat2_01",
+  "voice": "tour",
+  "text": "What should I see here? The Rathausplatz? Wonderful!",
+  "en": true
+ },
+ {
+  "id": "tour_chat2_02",
+  "voice": "tour",
+  "text": "Is the fish market good? I love fish and chips.",
+  "en": true
+ },
+ {
+  "id": "tour_chat2_03",
+  "voice": "tour",
+  "text": "Where can I buy a souvenir? Something with the bridge on it?",
+  "en": true
+ },
+ {
+  "id": "tour_chat2_04",
+  "voice": "tour",
+  "text": "Is the old theatre open tonight? We love theatre.",
+  "en": true
+ },
+ {
+  "id": "hip_hi_01",
+  "voice": "hip",
+  "text": "Hey. Da hin, bitte. Hätte auch Rad fahren können, aber egal.",
+  "en": false
+ },
+ {
+  "id": "hip_hi_02",
+  "voice": "hip",
+  "text": "Servus. Hier die Adresse, wenn das passt.",
+  "en": false
+ },
+ {
+  "id": "hip_hi_03",
+  "voice": "hip",
+  "text": "Hi. Kurze Frage: Ist das ein Elektroauto? Nein? Okay, schade.",
+  "en": false
+ },
+ {
+  "id": "hip_hi_04",
+  "voice": "hip",
+  "text": "Hallo. Ich hab heute einen Pitch, also bitte entspannt fahren.",
+  "en": false
+ },
+ {
+  "id": "hip_hi_05",
+  "voice": "hip",
+  "text": "Hey du. Fahr einfach, ich bin nicht im Stress.",
+  "en": false
+ },
+ {
+  "id": "hip_hi_06",
+  "voice": "hip",
+  "text": "Moin. Ich bin Jonas. Wir duzen uns, oder?",
+  "en": false
+ },
+ {
+  "id": "hip_hi_07",
+  "voice": "hip",
+  "text": "Servus. Kann ich das Fenster ein bisschen aufmachen?",
+  "en": false
+ },
+ {
+  "id": "hip_hi_08",
+  "voice": "hip",
+  "text": "Hey! Ich hab dich in der App gar nicht gesehen. Egal, los.",
+  "en": false
+ },
+ {
+  "id": "hip_fast_01",
+  "voice": "hip",
+  "text": "Bro, chill mal.",
+  "en": false
+ },
+ {
+  "id": "hip_fast_02",
+  "voice": "hip",
+  "text": "Ey, langsam, mein Hafer-Latte!",
+  "en": false
+ },
+ {
+  "id": "hip_fast_03",
+  "voice": "hip",
+  "text": "Puh, das ist mir zu viel Tempo gerade.",
+  "en": false
+ },
+ {
+  "id": "hip_fast_04",
+  "voice": "hip",
+  "text": "Wir müssen nicht rasen, ehrlich.",
+  "en": false
+ },
+ {
+  "id": "hip_fast_05",
+  "voice": "hip",
+  "text": "Das ist nicht so achtsam, finde ich.",
+  "en": false
+ },
+ {
+  "id": "hip_fast_06",
+  "voice": "hip",
+  "text": "Krass schnell. Bisschen too much.",
+  "en": false
+ },
+ {
+  "id": "hip_brake_01",
+  "voice": "hip",
+  "text": "Meine Hafermilch!",
+  "en": false
+ },
+ {
+  "id": "hip_brake_02",
+  "voice": "hip",
+  "text": "Oh, okay, wow.",
+  "en": false
+ },
+ {
+  "id": "hip_brake_03",
+  "voice": "hip",
+  "text": "Mein Laptop, Alter!",
+  "en": false
+ },
+ {
+  "id": "hip_brake_04",
+  "voice": "hip",
+  "text": "Uff. Das war ruckig.",
+  "en": false
+ },
+ {
+  "id": "hip_brake_05",
+  "voice": "hip",
+  "text": "Puh.",
+  "en": false
+ },
+ {
+  "id": "hip_brake_06",
+  "voice": "hip",
+  "text": "Hoppla.",
+  "en": false
+ },
+ {
+  "id": "hip_crash_01",
+  "voice": "hip",
+  "text": "Okay, das war jetzt nicht so achtsam.",
+  "en": false
+ },
+ {
+  "id": "hip_crash_02",
+  "voice": "hip",
+  "text": "Alter! Alles okay bei dir?",
+  "en": false
+ },
+ {
+  "id": "hip_crash_03",
+  "voice": "hip",
+  "text": "Das war heftig. Ich brauch kurz einen Moment.",
+  "en": false
+ },
+ {
+  "id": "hip_crash_04",
+  "voice": "hip",
+  "text": "Ich glaube, das Universum will mir was sagen.",
+  "en": false
+ },
+ {
+  "id": "hip_crash_05",
+  "voice": "hip",
+  "text": "Shit. Ist was kaputt?",
+  "en": false
+ },
+ {
+  "id": "hip_crash_06",
+  "voice": "hip",
+  "text": "Mega unentspannt gerade.",
+  "en": false
+ },
+ {
+  "id": "hip_drift_01",
+  "voice": "hip",
+  "text": "Puh. Bisschen viel Energie gerade.",
+  "en": false
+ },
+ {
+  "id": "hip_drift_02",
+  "voice": "hip",
+  "text": "Was war das denn?",
+  "en": false
+ },
+ {
+  "id": "hip_drift_03",
+  "voice": "hip",
+  "text": "Ich bin eher so Team gerade aus.",
+  "en": false
+ },
+ {
+  "id": "hip_drift_04",
+  "voice": "hip",
+  "text": "Okay, Respekt. Aber bitte nicht noch mal.",
+  "en": false
+ },
+ {
+  "id": "hip_drift_05",
+  "voice": "hip",
+  "text": "Das ist so gar nicht nachhaltig für die Reifen.",
+  "en": false
+ },
+ {
+  "id": "hip_like_01",
+  "voice": "hip",
+  "text": "Oh, schöner Sender. Sehr entspannt.",
+  "en": false
+ },
+ {
+  "id": "hip_like_02",
+  "voice": "hip",
+  "text": "Das ist genau mein Vibe.",
+  "en": false
+ },
+ {
+  "id": "hip_like_03",
+  "voice": "hip",
+  "text": "Lass das laufen, das ist gut.",
+  "en": false
+ },
+ {
+  "id": "hip_like_04",
+  "voice": "hip",
+  "text": "Sehr nice. Das hör ich beim Arbeiten.",
+  "en": false
+ },
+ {
+  "id": "hip_like_05",
+  "voice": "hip",
+  "text": "Ah, das kenn ich aus meiner Playlist.",
+  "en": false
+ },
+ {
+  "id": "hip_hate_01",
+  "voice": "hip",
+  "text": "Kannst du das bitte wechseln? Schlager geht gar nicht.",
+  "en": false
+ },
+ {
+  "id": "hip_hate_02",
+  "voice": "hip",
+  "text": "Hm, nicht so meins.",
+  "en": false
+ },
+ {
+  "id": "hip_hate_03",
+  "voice": "hip",
+  "text": "Das ist mir ein bisschen zu aggressiv.",
+  "en": false
+ },
+ {
+  "id": "hip_hate_04",
+  "voice": "hip",
+  "text": "Kannst du was Ruhigeres machen?",
+  "en": false
+ },
+ {
+  "id": "hip_hate_05",
+  "voice": "hip",
+  "text": "Ehrlich gesagt tut das ein bisschen weh.",
+  "en": false
+ },
+ {
+  "id": "hip_happy_01",
+  "voice": "hip",
+  "text": "Gute Vibes hier drin.",
+  "en": false
+ },
+ {
+  "id": "hip_happy_02",
+  "voice": "hip",
+  "text": "Du fährst echt angenehm.",
+  "en": false
+ },
+ {
+  "id": "hip_happy_03",
+  "voice": "hip",
+  "text": "Ich fühl mich voll entspannt.",
+  "en": false
+ },
+ {
+  "id": "hip_happy_04",
+  "voice": "hip",
+  "text": "Das ist die beste Fahrt seit Wochen.",
+  "en": false
+ },
+ {
+  "id": "hip_happy_05",
+  "voice": "hip",
+  "text": "Danke, dass du so ruhig fährst.",
+  "en": false
+ },
+ {
+  "id": "hip_happy_06",
+  "voice": "hip",
+  "text": "Ich geb dir fünf Sterne, versprochen.",
+  "en": false
+ },
+ {
+  "id": "hip_slow_01",
+  "voice": "hip",
+  "text": "Passt schon. Entschleunigung.",
+  "en": false
+ },
+ {
+  "id": "hip_slow_02",
+  "voice": "hip",
+  "text": "Langsam ist auch ein Lifestyle.",
+  "en": false
+ },
+ {
+  "id": "hip_slow_03",
+  "voice": "hip",
+  "text": "Ich komm schon nicht zu spät. Oder?",
+  "en": false
+ },
+ {
+  "id": "hip_slow_04",
+  "voice": "hip",
+  "text": "Mit dem Rad wär ich jetzt schon da, aber okay.",
+  "en": false
+ },
+ {
+  "id": "hip_slow_05",
+  "voice": "hip",
+  "text": "Alles gut, ich mach so lange Atemübungen.",
+  "en": false
+ },
+ {
+  "id": "hip_slow_06",
+  "voice": "hip",
+  "text": "Ist hier Stau oder fährst du einfach so?",
+  "en": false
+ },
+ {
+  "id": "hip_bye_01",
+  "voice": "hip",
+  "text": "Danke dir, Rest ist für dich.",
+  "en": false
+ },
+ {
+  "id": "hip_bye_02",
+  "voice": "hip",
+  "text": "Mach es gut, Bro.",
+  "en": false
+ },
+ {
+  "id": "hip_bye_03",
+  "voice": "hip",
+  "text": "Merci! Schönen Tag dir noch.",
+  "en": false
+ },
+ {
+  "id": "hip_bye_04",
+  "voice": "hip",
+  "text": "Danke. War voll angenehm.",
+  "en": false
+ },
+ {
+  "id": "hip_bye_05",
+  "voice": "hip",
+  "text": "Stimmt so. Bleib entspannt.",
+  "en": false
+ },
+ {
+  "id": "hip_bye_06",
+  "voice": "hip",
+  "text": "Ciao! Ich empfehl dich weiter.",
+  "en": false
+ },
+ {
+  "id": "hip_bad_01",
+  "voice": "hip",
+  "text": "Hm. Kein gutes Karma.",
+  "en": false
+ },
+ {
+  "id": "hip_bad_02",
+  "voice": "hip",
+  "text": "Das war echt stressig.",
+  "en": false
+ },
+ {
+  "id": "hip_bad_03",
+  "voice": "hip",
+  "text": "Nächstes Mal nehm ich das Lastenrad.",
+  "en": false
+ },
+ {
+  "id": "hip_bad_04",
+  "voice": "hip",
+  "text": "Ich muss das erst mal verarbeiten.",
+  "en": false
+ },
+ {
+  "id": "hip_bad_05",
+  "voice": "hip",
+  "text": "Sorry, aber das war nicht gut.",
+  "en": false
+ },
+ {
+  "id": "hip_muse_01",
+  "voice": "hip",
+  "text": "Ich mach gerade was mit Medien. So Podcast.",
+  "en": false
+ },
+ {
+  "id": "hip_muse_02",
+  "voice": "hip",
+  "text": "Kennst du das Café am Hafen? Die haben Hafermilch in drei Sorten.",
+  "en": false
+ },
+ {
+  "id": "hip_muse_03",
+  "voice": "hip",
+  "text": "Ich überleg, nach Lissabon zu ziehen. Alle ziehen nach Lissabon.",
+  "en": false
+ },
+ {
+  "id": "hip_muse_04",
+  "voice": "hip",
+  "text": "Mein Mitbewohner hat jetzt einen Sauerteig. Der heißt Kevin.",
+  "en": false
+ },
+ {
+  "id": "hip_muse_05",
+  "voice": "hip",
+  "text": "Ich trink seit einem Monat keinen Kaffee mehr. Also fast keinen.",
+  "en": false
+ },
+ {
+  "id": "hip_muse_06",
+  "voice": "hip",
+  "text": "Taxifahren ist eigentlich voll analog. Mag ich.",
+  "en": false
+ },
+ {
+  "id": "hip_chat0_01",
+  "voice": "hip",
+  "text": "Mir gehts gut. Bisschen müde vom Yoga.",
+  "en": false
+ },
+ {
+  "id": "hip_chat0_02",
+  "voice": "hip",
+  "text": "Ich mach gerade was mit Medien. So Podcast. Über Podcasts.",
+  "en": false
+ },
+ {
+  "id": "hip_chat0_03",
+  "voice": "hip",
+  "text": "Ich hab heute ein Vorstellungsgespräch. Bei einem Start-up für Hafermilch.",
+  "en": false
+ },
+ {
+  "id": "hip_chat0_04",
+  "voice": "hip",
+  "text": "Das Wetter ist perfekt für einen Spaziergang am Wasser.",
+  "en": false
+ },
+ {
+  "id": "hip_chat1_01",
+  "voice": "hip",
+  "text": "Chill Wave ist der einzige Sender, den man hören kann.",
+  "en": false
+ },
+ {
+  "id": "hip_chat1_02",
+  "voice": "hip",
+  "text": "Am liebsten Indie. Oder irgendwas mit Synthies.",
+  "en": false
+ },
+ {
+  "id": "hip_chat1_03",
+  "voice": "hip",
+  "text": "Rock geht auch, wenn er nicht zu laut ist.",
+  "en": false
+ },
+ {
+  "id": "hip_chat1_04",
+  "voice": "hip",
+  "text": "Schlager nur ironisch. Und auch dann eher nicht.",
+  "en": false
+ },
+ {
+  "id": "hip_chat2_01",
+  "voice": "hip",
+  "text": "Die alte Lagerhalle am Hafen wird bald Coworking. Wild, oder?",
+  "en": false
+ },
+ {
+  "id": "hip_chat2_02",
+  "voice": "hip",
+  "text": "Im Kiez gibt es einen veganen Imbiss. Viel besser als er klingt.",
+  "en": false
+ },
+ {
+  "id": "hip_chat2_03",
+  "voice": "hip",
+  "text": "Geh mal abends an die Palmenpromenade. Sonnenuntergang dort ist magisch.",
+  "en": false
+ },
+ {
+  "id": "hip_chat2_04",
+  "voice": "hip",
+  "text": "Der Flohmarkt am Sonntag beim Fischmarkt ist ein Geheimtipp.",
+  "en": false
+ },
+ {
+  "id": "zen_altstadt_01",
+  "voice": "zen",
+  "text": "Zentrale an Taxi eins: Kundschaft in der Altstadt. Bitte abholen.",
+  "en": false
+ },
+ {
+  "id": "zen_altstadt_02",
+  "voice": "zen",
+  "text": "Taxi eins, bitte kommen. Fahrgast wartet in der Altstadt.",
+  "en": false
+ },
+ {
+  "id": "zen_altstadt_03",
+  "voice": "zen",
+  "text": "Neuer Auftrag in der Altstadt. Der Kunde steht schon bereit.",
+  "en": false
+ },
+ {
+  "id": "zen_kiez_01",
+  "voice": "zen",
+  "text": "Zentrale an Taxi eins: Kundschaft im Kiez. Bitte abholen.",
+  "en": false
+ },
+ {
+  "id": "zen_kiez_02",
+  "voice": "zen",
+  "text": "Taxi eins, Fahrgast im Kiez. Bitte zügig.",
+  "en": false
+ },
+ {
+  "id": "zen_kiez_03",
+  "voice": "zen",
+  "text": "Neuer Auftrag im Kiez. Augen offen halten.",
+  "en": false
+ },
+ {
+  "id": "zen_downtown_01",
+  "voice": "zen",
+  "text": "Zentrale an Taxi eins: Kundschaft in Downtown. Bitte abholen.",
+  "en": false
+ },
+ {
+  "id": "zen_downtown_02",
+  "voice": "zen",
+  "text": "Taxi eins, Auftrag in Downtown. Der Kunde hat es eilig.",
+  "en": false
+ },
+ {
+  "id": "zen_downtown_03",
+  "voice": "zen",
+  "text": "Neuer Auftrag in Downtown, zwischen den Hochhäusern.",
+  "en": false
+ },
+ {
+  "id": "zen_hafen_01",
+  "voice": "zen",
+  "text": "Zentrale an Taxi eins: Kundschaft am Hafen. Bitte abholen.",
+  "en": false
+ },
+ {
+  "id": "zen_hafen_02",
+  "voice": "zen",
+  "text": "Taxi eins, Fahrgast wartet am Hafen.",
+  "en": false
+ },
+ {
+  "id": "zen_hafen_03",
+  "voice": "zen",
+  "text": "Neuer Auftrag am Hafen. Achtung, viele Lastwagen unterwegs.",
+  "en": false
+ }
+]

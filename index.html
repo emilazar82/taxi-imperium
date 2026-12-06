@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Taxi Imperium</title>
+<meta name="description" content="Taxi Imperium – Taxispiel in 3D: Fahrgäste durch die Doppelstadt Brückstadt fahren, Taximeter, Radio und Fahrgäste mit Laune.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;800&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* VOICE laut, frech, Comicheft
+   IDEA ein Comicheft, in dem man Taxi fährt
+   PICTURE die 3D-Stadt selbst, Cockpit als gezeichneter Rahmen
+   COLOUR Taxigelb, Tintenschwarz, Himmelblau, Akzent Rot
+   TYPE Bangers für Titel, Nunito für Text, VT323 für Anzeigen */
+:root{--ink:#111;--yel:#ffd23f;--red:#e94f37;--sky:#8fd3ff;--dash:#3a2f5b}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--sky);font:16px/1.35 Nunito,system-ui,sans-serif;color:var(--ink);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+.ui{position:fixed;z-index:3}
+.pn{background:#fff;border:3px solid var(--ink);border-radius:10px;box-shadow:4px 4px 0 var(--ink)}
+.lcd{font-family:VT323,monospace}
+button{font:800 15px Nunito,sans-serif;cursor:pointer;border:3px solid var(--ink);border-radius:10px;background:var(--yel);color:var(--ink);box-shadow:3px 3px 0 var(--ink);min-height:44px;padding:0 12px}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="chase">
+<canvas id="gl" aria-label="3D-Ansicht der Stadt Brückstadt"></canvas>
+
+<style>
+#pl,#pr,#tf,#dashS,#wheel{display:none}
+.hud{position:fixed;z-index:3;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.hud>*{pointer-events:auto}
+#hudTL{top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));width:124px}
+#hudTC{top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);align-items:center;width:min(440px,calc(100vw - 2*150px))}
+#hudTR{top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));align-items:flex-end}
+#hudB{left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);align-items:center;width:min(560px,calc(100vw - 20px))}
+#mm{width:124px;height:124px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.35);background:#4a4a58;display:block}
+.glass{background:rgba(18,18,28,.72);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:12px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#st{padding:7px 10px;font-size:12px;line-height:1.3}
+#st b{font:800 20px/1.1 Nunito,sans-serif;display:block;color:var(--yel);white-space:nowrap}
+#goalW{height:6px;border-radius:3px;overflow:hidden;margin:5px 0 3px;background:rgba(255,255,255,.2)}
+#goalB{height:100%;width:0;background:var(--yel)}
+#mir{position:relative;width:100%;max-width:440px;margin-top:10px}
+#mir::before{content:'';position:absolute;left:50%;top:-12px;width:26px;height:16px;margin-left:-13px;border-radius:6px 6px 3px 3px;background:linear-gradient(#3a3d46,#17181d);box-shadow:0 2px 4px rgba(0,0,0,.4)}
+#mirV{position:relative;width:100%;aspect-ratio:2.5/1;border-radius:26px/48%;border:7px solid #1b1c22;box-shadow:0 0 0 2px #4a4d57,0 8px 22px rgba(0,0,0,.45),inset 0 0 18px rgba(0,0,0,.55);overflow:hidden}
+#mirV::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.05) 28%,rgba(255,255,255,0) 45%,rgba(255,255,255,.07) 70%,rgba(255,255,255,0) 82%);pointer-events:none}
+#mirS{display:flex;align-items:center;gap:8px;margin:5px auto 0;width:max-content;max-width:100%;padding:3px 10px;border-radius:999px;background:rgba(18,18,28,.72);color:#fff;font:800 12px Nunito,sans-serif;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#mword{font-weight:700;color:#cfd3dc;white-space:nowrap}
+#moodW{width:56px;height:6px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden;flex:none}
+#moodB{height:100%;width:0;background:#5ccf5c;transition:width .3s,background .3s}
+#pname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#nav{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 7px;max-width:100%;white-space:nowrap}
+#nav svg{width:26px;height:26px;flex:none;transition:transform .1s linear}
+#navT{font-weight:800;font-size:13px;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#navD{font:20px VT323,monospace;flex:none;color:var(--yel)}
+.ib{width:44px;height:44px;min-height:44px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:12px;background:rgba(18,18,28,.72);border:1px solid rgba(255,255,255,.18);box-shadow:0 4px 14px rgba(0,0,0,.3);color:#fff}
+.ib svg{width:22px;height:22px}
+.ib[aria-pressed=false]{opacity:.55}
+#bub{display:none;max-width:100%;padding:9px 14px;font-size:14px;text-align:center}
+#bub b{display:block;font-size:12px;letter-spacing:.3px;color:var(--yel);text-transform:none}
+#bub.on{display:block;animation:pop .25s ease-out}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+#talk{display:none;gap:6px;flex-wrap:wrap;justify-content:center}
+#talk.on{display:flex}
+#talk button{min-height:36px;padding:0 12px;font-size:13px;border-radius:18px;background:rgba(255,255,255,.92);border:0;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+#talk button[disabled]{opacity:.4}
+#hint{position:fixed;left:50%;top:44%;transform:translateX(-50%);z-index:3;padding:8px 16px;display:none;font-weight:800;font-size:14px;text-align:center;max-width:80vw;background:var(--yel);color:#111;border-radius:22px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#hint.on{display:block}
+#toast{position:fixed;left:50%;top:28%;transform:translateX(-50%);z-index:4;padding:12px 20px;display:none;text-align:center;min-width:220px}
+#toast.on{display:block;animation:pop .3s ease-out}
+#toast b{font:900 34px/1 Nunito,sans-serif;color:#5ce08a;display:block}
+#toast .stars{font-size:22px;color:var(--yel);letter-spacing:3px;margin-top:4px}
+#cl{display:flex;gap:8px;align-items:stretch}
+.ins{padding:6px 10px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+#spd b{font:900 30px/1 Nunito,sans-serif;color:#fff;display:block;min-width:52px}
+#spd span{font-size:11px;opacity:.7}
+#rad{flex-direction:row;align-items:center;gap:4px;padding:4px}
+#rad button{min-height:36px;width:34px;padding:0;background:transparent;color:#fff;border:0;box-shadow:none;font-size:20px}
+#radN{font:20px/1 VT323,monospace;color:#7cfc00;min-width:108px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rides{white-space:nowrap}
+#met{min-width:116px;border-color:rgba(255,210,63,.6)}
+#lamp{font:800 10px Nunito,sans-serif;padding:1px 8px;border-radius:6px;background:#1f9d4c;display:inline-block;align-self:center}
+#lamp.busy{background:var(--red)}
+#fare{font:28px/1 VT323,monospace;color:#ff5d5d;display:block;white-space:nowrap}
+#tc{display:none}
+body.touch #tc{display:block}
+.tb{position:fixed;z-index:4;width:70px;height:70px;border-radius:50%;font:800 15px Nunito,sans-serif;display:flex;align-items:center;justify-content:center;padding:0;background:rgba(18,18,28,.6);color:#fff;border:2px solid rgba(255,255,255,.35);box-shadow:none}
+#sPad{position:fixed;z-index:4;left:14px;bottom:16px;width:170px;height:70px;border-radius:35px;background:rgba(18,18,28,.6);border:2px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:rgba(255,255,255,.55);font:800 26px Nunito,sans-serif;touch-action:none}
+#sKnob{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#ffd23f;border:3px solid #111;box-shadow:0 2px 0 #111;transition:transform .12s ease-out}#sPad.act #sKnob{transition:none}
+#tG{right:14px;bottom:16px;width:80px;height:80px;background:rgba(40,160,80,.75)}
+#tB{right:104px;bottom:16px;background:rgba(200,60,60,.7)}
+#tH{right:22px;bottom:108px;width:56px;height:56px;font-size:13px}
+@media (max-width:700px){#hudTL{width:100px}#mm{width:100px;height:100px}#st b{font-size:17px}#hudTC{width:calc(100vw - 2*118px)}#radN{min-width:84px;font-size:17px}#spd b{font-size:24px}#fare{font-size:23px}#met{min-width:96px}.ins{padding:5px 7px}}
+@media (max-width:700px){body.touch #hudB{bottom:104px}#radN{min-width:0;max-width:92px;font-size:16px}#rad button{width:26px}#cl{gap:6px}#tH{left:170px;right:auto;bottom:30px;width:46px;height:46px;font-size:12px}#sPad{left:10px;width:152px;padding:0 10px}#tB{right:98px}#tG{right:10px}}
+@media (max-width:700px) and (orientation:portrait){#hudTC{left:max(10px,env(safe-area-inset-left));transform:none;width:calc(100vw - 86px)}#hudTL{top:calc(max(10px,env(safe-area-inset-top)) + (100vw - 86px)/2.5 + 112px)}#mirV{border-width:5px}}
+@media (max-height:480px){#hudTL{width:92px}#mm{width:92px;height:92px}#goalW,#goalT{display:none}#tH{bottom:100px}}
+@media (max-height:480px) and (min-width:701px){#hudTC{width:min(260px,calc(100vw - 2*150px))}}
+</style>
+<div id="pl"></div><div id="pr"></div><div id="tf"></div><svg id="dashS"></svg><svg id="wheel"></svg>
+<div class="hud" id="hudTL">
+ <canvas id="mm" width="248" height="248" aria-label="Minikarte"></canvas>
+ <div class="glass" id="st"><span>Kasse</span><b id="cash">0,00 €</b><span id="rides">0 Fahrten · –</span><div id="goalW"><div id="goalB"></div></div><span id="goalT">Ziel: zweites Taxi (250 €)</span></div>
+</div>
+<div class="hud" id="hudTC">
+ <div id="mir" aria-label="Rückspiegel mit Fahrgast"><div id="mirV"></div><div id="mirS"><span id="pname">Rückbank frei</span><span id="mword"></span><div id="moodW"><div id="moodB"></div></div></div></div>
+ <div class="glass" id="nav"><svg id="arr" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 L35 34 L20 26 L5 34 Z" fill="#ffd23f" stroke="#111" stroke-width="3" stroke-linejoin="round"/></svg><span id="navT">Zentrale funkt…</span><span id="navD"></span></div>
+</div>
+<div class="hud" id="hudTR">
+ <button class="ib" id="bCam" style="display:none" aria-label="Kamera wechseln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="4"/></svg></button>
+ <button class="ib" id="bVoice" aria-label="Stimmen an oder aus" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></button>
+ <button class="ib" id="bTime" aria-label="Tageszeit wechseln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+ <button class="ib" id="bGfx" aria-label="Grafikqualität umschalten" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg></button>
+</div>
+<div class="hud" id="hudB">
+ <div class="glass" id="bub" role="status" aria-live="polite"><b id="bubN"></b><span id="bubT"></span></div>
+ <div id="talk"><button data-t="0">Smalltalk</button><button data-t="1">Musik okay?</button><button data-t="2">Tipp für die Stadt?</button></div>
+ <div id="cl">
+  <div class="ins glass" id="spd"><b id="spdV">0</b><span>km/h</span></div>
+  <div class="ins glass" id="rad"><button id="rPrev" aria-label="Vorheriger Sender">‹</button><span id="radN">Rock FM</span><button id="rNext" aria-label="Nächster Sender">›</button></div>
+  <div class="ins glass" id="met"><span id="lamp">FREI</span><span id="fare">0,00 €</span></div>
+ </div>
+</div>
+<div id="hint"></div>
+<div class="glass" id="toast" role="status"></div>
+<div id="tc"><div id="sPad" aria-label="Lenken: nach links oder rechts wischen"><span class="ar">‹</span><i id="sKnob"></i><span class="ar">›</span></div><button class="tb" id="tB" data-k="B" aria-label="Bremsen">Bremse</button><button class="tb" id="tG" data-k="G" aria-label="Gas geben">Gas</button><button class="tb" id="tH" data-k="H" aria-label="Handbremse">HB</button></div>
+
+<style>
+#start{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(17,17,17,.25)}
+#sp{max-width:460px;width:100%;padding:22px 22px 18px;background:#fff;transform:rotate(-1.2deg)}
+#sp h1{font:clamp(44px,11vw,64px)/.95 Bangers,cursive;margin:0 0 4px;letter-spacing:1.5px;color:var(--yel);-webkit-text-stroke:2.5px var(--ink);text-shadow:4px 4px 0 var(--ink)}
+#sp p{margin:6px 0}
+#sp ul{margin:8px 0 14px;padding-left:18px;font-size:14px}
+#go{font:28px Bangers,cursive;letter-spacing:1px;width:100%;min-height:56px}
+#sp small{display:block;margin-top:10px;color:#555;font-size:13px}
+</style>
+<div id="start"><div class="pn" id="sp">
+ <h1>Taxi Imperium</h1>
+ <p><b>Schicht 1 in Brückstadt.</b> Altstadt und Kiez im Westen, Downtown und Hafen im Osten, dazwischen die Bucht mit zwei Brücken.</p>
+ <ul>
+  <li>Fahrgäste mit grüner Säule abholen: ranfahren und anhalten.</li>
+  <li>Zum gelben Ziel fahren. Fahrweise und Radio bestimmen das Trinkgeld.</li>
+  <li>Tastatur: WASD oder Pfeile, Leertaste Handbremse, C Kamera, R Radio, H Hupe, 1–3 reden.</li>
+ </ul>
+ <button id="go">Lade Stadt…</button>
+ <small>Prototyp Stufe 1 · 3D-Modelle: Synty POLYGON City · Stimmen über die Sprachausgabe deines Browsers</small>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/BufferGeometryUtils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/FXAAShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script>
+{
+window.__NAMES__=["SK_Character_BusinessMan_Shirt", "SK_Character_BusinessMan_Suit", "SK_Character_BusinessWoman", "SK_Character_Female_Coat", "SK_Character_Female_Jacket", "SK_Character_Female_Police", "SK_Character_Male_Hoodie", "SK_Character_Male_Jacket", "SK_Character_Male_Police", "SM_Bld_Apartment_01", "SM_Bld_Apartment_02", "SM_Bld_Apartment_03", "SM_Bld_Apartment_Corner_01", "SM_Bld_Apartment_Corner_02", "SM_Bld_Apartment_Corner_03", "SM_Bld_Apartment_Door_01", "SM_Bld_Apartment_Door_02", "SM_Bld_Apartment_Door_Corner_01", "SM_Bld_Apartment_Door_Corner_02", "SM_Bld_Apartment_Roof_01", "SM_Bld_Apartment_Roof_02", "SM_Bld_Apartment_Roof_03", "SM_Bld_Apartment_Roof_Corner_01", "SM_Bld_Apartment_Roof_Corner_02", "SM_Bld_Apartment_Roof_Corner_03", "SM_Bld_Apartment_Stack_01", "SM_Bld_Apartment_Stack_02", "SM_Bld_Apartment_Stack_03", "SM_Bld_CityHall_01", "SM_Bld_FireEscape_01", "SM_Bld_FireEscape_02", "SM_Bld_FireEscape_03", "SM_Bld_OfficeOctagon_Base_01", "SM_Bld_OfficeOctagon_Base_01_Glass", "SM_Bld_OfficeOctagon_Floor_01", "SM_Bld_OfficeOctagon_Roof_01", "SM_Bld_OfficeOld_Large_02", "SM_Bld_OfficeOld_Large_Base_01", "SM_Bld_OfficeOld_Large_Floor_01", "SM_Bld_OfficeOld_Large_Roof_01", "SM_Bld_OfficeOld_Small_02", "SM_Bld_OfficeOld_Small_Base_01", "SM_Bld_OfficeOld_Small_Floor_01", "SM_Bld_OfficeOld_Small_Roof_01", "SM_Bld_OfficeRound_01", "SM_Bld_OfficeRound_03", "SM_Bld_Roof_Access_01", "SM_Bld_Shop_01", "SM_Bld_Shop_01_Glass", "SM_Bld_Shop_02", "SM_Bld_Shop_02_Glass", "SM_Bld_Shop_03", "SM_Bld_Shop_03_Glass", "SM_Bld_Shop_04", "SM_Bld_Shop_04_Glass", "SM_Bld_Shop_05", "SM_Bld_Shop_05_Glass", "SM_Bld_Shop_06", "SM_Bld_Shop_Corner_01", "SM_Bld_Shop_Corner_01_Glass", "SM_Bld_Shop_Corner_02", "SM_Bld_Shop_Corner_02_Glass", "SM_Bld_Spire_01", "SM_Bld_Station_02", "SM_Bld_Station_03", "SM_Env_Bridge_Support_01", "SM_Env_PalmTree_01", "SM_Env_PalmTree_02", "SM_Env_Road_01", "SM_Env_Road_Bare_01", "SM_Env_Road_Crossing_01", "SM_Env_Road_ParkingLines_01", "SM_Env_Road_YellowLines_01", "SM_Env_Sidewalk_01", "SM_Env_Sidewalk_Corner_01", "SM_Env_Sidewalk_Straight_01", "SM_Env_Skyline_01", "SM_Env_Skyline_02", "SM_Env_Skyline_03", "SM_Env_Skyline_04", "SM_Env_Tree_01", "SM_Env_Tree_02", "SM_Env_Tree_03", "SM_Env_WaterEdge_Straight_03", "SM_Prop_Billboard_01", "SM_Prop_Billboard_Pole_01", "SM_Prop_Billboard_Roof_01", "SM_Prop_Billboard_Sign_01", "SM_Prop_Billboard_Sign_02", "SM_Prop_Billboard_Sign_03", "SM_Prop_Billboard_Sign_04", "SM_Prop_Billboard_Sign_05", "SM_Prop_Billboard_Sign_06", "SM_Prop_Billboard_Sign_07", "SM_Prop_BusStop_01", "SM_Prop_BusStop_01_Glass", "SM_Prop_Cone_01", "SM_Prop_HotdogStand_01", "SM_Prop_Hydrant_01", "SM_Prop_LargeSign_Beer_01", "SM_Prop_LargeSign_Bottle_01", "SM_Prop_LargeSign_BowlingBall_01", "SM_Prop_LargeSign_BowlingPin_01", "SM_Prop_LargeSign_Burger_01", "SM_Prop_LargeSign_Coffee_01", "SM_Prop_LargeSign_Donut_01", "SM_Prop_LargeSign_Guitar_01", "SM_Prop_LargeSign_Hotdog_01", "SM_Prop_LargeSign_Icecream_01", "SM_Prop_LargeSign_Lollypop_01", "SM_Prop_LargeSign_Milkshake_01", "SM_Prop_LargeSign_Noodles_01", "SM_Prop_LargeSign_Pizza_01", "SM_Prop_LargeSign_Popcorn_01", "SM_Prop_LargeSign_Soda_01", "SM_Prop_LargeSign_Taco_01", "SM_Prop_LightPole_Base_01", "SM_Prop_LightPole_Lights_01", "SM_Prop_Mailbox_01", "SM_Prop_ParkBench_01", "SM_Prop_Phones_01", "SM_Prop_PicnicTable_01", "SM_Prop_Planter_01", "SM_Prop_Planter_02", "SM_Prop_Roof_Aircon_01", "SM_Prop_Roof_Aircon_02", "SM_Prop_Roof_Aircon_03", "SM_Prop_SatDish_01", "SM_Veh_Car_Ambo_01", "SM_Veh_Car_Medium_01", "SM_Veh_Car_Muscle_01", "SM_Veh_Car_Police_01", "SM_Veh_Car_Sedan_01", "SM_Veh_Car_Small_01", "SM_Veh_Car_Taxi_01", "SM_Veh_Car_Van_01"];
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=rng(1907);
+const pickR=a=>a[Math.floor(R()*a.length)];
+const lin=h=>new THREE.Color(h).convertSRGBToLinear();
+if('ontouchstart' in window||navigator.maxTouchPoints>0)document.body.classList.add('touch');
+const TOUCH=document.body.classList.contains('touch');
+
+/* ---------- Renderer, Licht, Himmel ---------- */
+const renderer=new THREE.WebGLRenderer({canvas:$('gl'),antialias:false,powerPreference:'high-performance'});
+let PR=Math.min(devicePixelRatio,TOUCH?1.5:1.75);renderer.setPixelRatio(PR);
+renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();
+scene.fog=new THREE.Fog(0xe9a98a,140,520);
+const camera=new THREE.PerspectiveCamera(72,1,0.1,2400);
+const hemi=new THREE.HemisphereLight(0x9db8ff,0x5a4a40,0.6);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffb070,1.7);sun.castShadow=true;
+sun.shadow.mapSize.set(TOUCH?2048:4096,TOUCH?2048:4096);Object.assign(sun.shadow.camera,{left:-75,right:75,top:75,bottom:-75,near:1,far:500});sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.04;sun.shadow.radius=3;
+scene.add(sun,sun.target);
+const sunDir=new THREE.Vector3(-0.6,0.35,0.7).normalize();
+const toon=o=>new THREE.MeshStandardMaterial(Object.assign({roughness:.92,metalness:0},o));
+/* Himmel als Kuppel mit Verlauf und Sonnenglanz */
+const skyU={top:{value:new THREE.Color()},mid:{value:new THREE.Color()},bot:{value:new THREE.Color()},sunC:{value:new THREE.Color()},sunD:{value:sunDir},glow:{value:1}};
+const sky=new THREE.Mesh(new THREE.SphereGeometry(1800,32,16),new THREE.ShaderMaterial({uniforms:skyU,side:THREE.BackSide,depthWrite:false,fog:false,
+ vertexShader:'varying vec3 vD;void main(){vD=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:`uniform vec3 top,mid,bot,sunC,sunD;uniform float glow;varying vec3 vD;
+ void main(){float h=vD.y;vec3 c=h>0.?mix(mid,top,pow(clamp(h*1.6,0.,1.),.7)):mix(mid,bot,clamp(-h*4.,0.,1.));
+  float s=max(dot(normalize(vD),normalize(sunD)),0.);c+=sunC*(pow(s,600.)*6.+pow(s,24.)*.5*glow+pow(s,4.)*.18*glow);
+  gl_FragColor=vec4(c,1.);}`}));
+sky.renderOrder=-1;scene.add(sky);
+/* Umgebung fuer Spiegelungen */
+const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(new THREE.RoomEnvironment(),0.04).texture;
+
+/* ---------- Nachbearbeitung: Bloom, Farblook, Vignette, Kantenglättung ---------- */
+let HQ=true;
+const isGL2=renderer.capabilities.isWebGL2;
+const crt=new THREE.WebGLRenderTarget(4,4,{type:isGL2?THREE.HalfFloatType:THREE.UnsignedByteType});crt.depthTexture=new THREE.DepthTexture();crt.depthTexture.type=THREE.UnsignedIntType;
+const composer=new THREE.EffectComposer(renderer,crt);composer.renderTarget2.depthTexture=new THREE.DepthTexture();composer.renderTarget2.depthTexture.type=THREE.UnsignedIntType;
+composer.addPass(new THREE.RenderPass(scene,camera));
+const bloom=new THREE.UnrealBloomPass(new THREE.Vector2(256,256),0.55,0.6,0.92);composer.addPass(bloom);
+const grade=new THREE.ShaderPass({uniforms:{tDiffuse:{value:null},warm:{value:new THREE.Vector3(1.04,1.0,.95)},sat:{value:1.12},vig:{value:.35},con:{value:1.06},lift:{value:0},tilt:{value:0},fy:{value:.42},ht:{value:0},neon:{value:0},res:{value:new THREE.Vector2(1,1)}},
+ vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:`uniform sampler2D tDiffuse;uniform vec3 warm;uniform float sat,vig,con,lift,tilt,fy,ht,neon;uniform vec2 res;varying vec2 vUv;
+ vec3 toS(vec3 c){c=max(c,0.);return mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));}
+ void main(){vec3 c=texture2D(tDiffuse,vUv).rgb;
+  if(tilt>0.){float r=smoothstep(.08,.4,abs(vUv.y-fy))*tilt;if(r>.05){vec3 a=c;for(int i=0;i<16;i++){float t=float(i)*2.39996;float q=sqrt((float(i)+.5)/16.);a+=texture2D(tDiffuse,vUv+vec2(cos(t),sin(t))*q*r*res).rgb;}c=a/17.;}}
+  c*=warm;float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,sat);
+  c=toS(c);
+  if(neon>0.){float L=clamp(dot(c,vec3(.299,.587,.114)),0.,1.);c=mix(c,c*vec3(.7,.92,1.3)+vec3(.0,.015,.05),neon*(1.-L));c=mix(c,c*vec3(1.18,.9,1.08),neon*L*.7);}
+  c=(c-.5)*con+.5;c=c*(1.-lift)+lift*vec3(1.,.95,.92);
+  if(ht>0.){float L=dot(c,vec3(.299,.587,.114));vec2 p=gl_FragCoord.xy/ht;p=vec2(p.x-p.y,p.x+p.y)*.7071;float d=length(fract(p)-.5);
+   float rad=.55*sqrt(clamp((.3-L)/.3,0.,1.));c*=1.-.28*(1.-smoothstep(rad-.07,rad+.07,d))*step(.001,rad);}
+  vec2 d=vUv-.5;c*=1.-vig*dot(d,d)*1.6;gl_FragColor=vec4(c,1.);}`});
+composer.addPass(grade);
+const fxaa=new THREE.ShaderPass(THREE.FXAAShader);composer.addPass(fxaa);
+/* ---------- Stil-Varianten: ?stil=comic | mini | neon ---------- */
+const STIL=(new URLSearchParams(location.search).get('stil')||'std').toLowerCase();
+const outl=new THREE.ShaderPass({uniforms:{tDiffuse:{value:null},tDepth:{value:null},cn:{value:.1},cf:{value:2400},px:{value:new THREE.Vector2()},ink:{value:new THREE.Color(.006,.004,.01)},str:{value:.92},thr:{value:.012},fadeF:{value:280}},
+ vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:`uniform sampler2D tDiffuse,tDepth;uniform float cn,cf,str,thr,fadeF;uniform vec2 px;uniform vec3 ink;varying vec2 vUv;
+ float iz(vec2 u){float z=texture2D(tDepth,u).x*2.-1.;return (cf+cn-z*(cf-cn))/(2.*cn*cf);}
+ void main(){vec4 col=texture2D(tDiffuse,vUv);float c=iz(vUv);
+  float lap=abs(iz(vUv-vec2(px.x,0.))+iz(vUv+vec2(px.x,0.))+iz(vUv-vec2(0.,px.y))+iz(vUv+vec2(0.,px.y))-4.*c)/c;
+  float e=smoothstep(thr,thr*2.2,lap)*(1.-smoothstep(fadeF*.35,fadeF,1./c));
+  col.rgb=mix(col.rgb,ink,e*str);gl_FragColor=col;}`});
+outl.material.depthTest=false;outl.material.depthWrite=false;
+outl.render=function(r,w,rd,dt,m){this.uniforms.tDepth.value=rd.depthTexture;this.uniforms.cn.value=camera.near;this.uniforms.cf.value=camera.far;THREE.ShaderPass.prototype.render.call(this,r,w,rd,dt,m);};
+outl.enabled=STIL==="comic";composer.insertPass(outl,1);window.__outl=outl;window.__grade=grade;
+let styleTOD=()=>{};
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+ composer.setPixelRatio(PR);composer.setSize(w,h);fxaa.material.uniforms.resolution.value.set(1/(w*PR),1/(h*PR));bloom.setSize(w*PR/2,h*PR/2);const th=Math.max(1.5,PR*1.3);outl.uniforms.px.value.set(th/(w*PR),th/(h*PR));grade.uniforms.res.value.set(1/(w*PR),1/(h*PR));}
+addEventListener('resize',resize);resize();
+const hideInNormal=[];
+renderer.shadowMap.autoUpdate=false;
+function render(){sky.position.copy(camera.position);renderer.shadowMap.needsUpdate=true;if(HQ)composer.render();else renderer.render(scene,camera);try{drawMirror();}catch(e){}}
+/* ---------- Rückspiegel: echte Ansicht der Rückbank und der Straße dahinter, gespiegelt ---------- */
+const mirCam=new THREE.PerspectiveCamera(50,2.5,0.05,700);
+const MIR={eye:[0,1.32,0.72],look:[0,1.16,-0.9],fov:32,exp:.82};
+const mirRT=new THREE.WebGLRenderTarget(16,16,{type:isGL2?THREE.HalfFloatType:THREE.UnsignedByteType});
+const mirQS=new THREE.Scene(),mirQC=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+const mirQM=new THREE.ShaderMaterial({uniforms:{t:{value:mirRT.texture},asp:{value:2.5}},depthTest:false,depthWrite:false,
+ vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
+ fragmentShader:`uniform sampler2D t;uniform float asp;varying vec2 vUv;
+ vec3 toS(vec3 c){c=max(c,0.);return mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));}
+ void main(){vec2 u=vec2(1.-vUv.x,vUv.y);vec3 c=toS(texture2D(t,u).rgb);
+  vec2 d=(vUv-.5)*vec2(asp,1.);c*=1.-.28*dot(d,d);c=mix(c,c*vec3(.96,.99,1.04),.6);gl_FragColor=vec4(c,1.);}`});
+mirQS.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),mirQM));
+const _vis=[];const _mp=new THREE.Vector3(),_ml=new THREE.Vector3();
+/* Eigener Innenraum nur für den Spiegel: Rückbank, Dachhimmel, Heckscheibe mit Blick auf die Straße */
+let cabinG=null;const isCab=o=>{for(let p=o;p;p=p.parent){if(p===cabinG||p===cab.m)return true;}return false;};
+function rrect(w,h,r){const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s;}
+function softBox(w,h,d,r){const g=new THREE.ExtrudeGeometry(rrect(w,h,r),{depth:d,bevelEnabled:true,bevelThickness:r*.6,bevelSize:r*.6,bevelSegments:3,curveSegments:6});g.translate(0,0,-d/2);g.computeVertexNormals();return g;}
+const mirKey=new THREE.DirectionalLight(0xfff0e0,0),mirRim=new THREE.DirectionalLight(0xffffff,0);
+function buildCabin(){cabinG=new THREE.Group();cabinG.visible=false;
+ const tk=new THREE.Object3D();tk.position.set(0,1.1,-.7);taxi.add(tk);mirKey.position.set(.7,1.55,.6);mirKey.target=tk;mirRim.position.set(-.3,1.6,-2);mirRim.target=tk;taxi.add(mirKey,mirRim);
+ const leather=new THREE.MeshStandardMaterial({color:lin('#2a211d'),roughness:.42,metalness:0,envMapIntensity:.9});
+ const fabric=new THREE.MeshStandardMaterial({color:lin('#57524c'),roughness:.95});
+ const trim=new THREE.MeshStandardMaterial({color:lin('#23242a'),roughness:.7});
+ const back=new THREE.Mesh(softBox(1.42,.66,.16,.07),leather);back.position.set(0,.86,-.9);back.rotation.x=-.12;cabinG.add(back);
+ for(const x of[-.47,0,.47]){const p=new THREE.Mesh(softBox(.44,.6,.04,.05),leather);p.position.set(x,.88,-.8);p.rotation.x=-.12;cabinG.add(p);}
+ const cush=new THREE.Mesh(softBox(1.42,.5,.14,.06),leather);cush.rotation.x=-Math.PI/2+.05;cush.position.set(0,.5,-.55);cabinG.add(cush);
+ for(const x of[-.5,.5]){const hr=new THREE.Mesh(softBox(.28,.18,.1,.06),leather);hr.position.set(x,1.25,-.98);cabinG.add(hr);}
+ const sh=rrect(3.2,1.8,.05);sh.holes.push(rrect(1.5,.58,.2));const fr=new THREE.Mesh(new THREE.ShapeGeometry(sh,12),trim);fr.position.set(0,1.3,-1.3);cabinG.add(fr);
+ const shelf=new THREE.Mesh(new THREE.BoxGeometry(1.6,.04,.5),trim);shelf.position.set(0,1.02,-1.15);cabinG.add(shelf);
+ const roof=new THREE.Mesh(new THREE.PlaneGeometry(2.2,2.4),fabric);roof.rotation.x=Math.PI/2;roof.position.set(0,1.56,-.2);cabinG.add(roof);
+ for(const sx of[-1,1]){const pil=new THREE.Mesh(new THREE.BoxGeometry(.25,1.1,1.3),fabric);pil.position.set(sx*.84,1.15,-.75);cabinG.add(pil);
+  const belt=new THREE.Mesh(new THREE.BoxGeometry(.05,.7,.01),trim);belt.position.set(sx*.62,1.05,-.82);belt.rotation.z=sx*.35;cabinG.add(belt);}
+ const lamp=new THREE.Mesh(softBox(.26,.08,.02,.03),new THREE.MeshBasicMaterial({color:0xfff2d8}));lamp.rotation.x=Math.PI/2;lamp.position.set(0,1.545,-.35);cabinG.add(lamp);
+ cabinG.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false;}});taxi.add(cabinG);}
+function drawMirror(){if(!taxi||!running)return;const el=$('mirV'),r=el.getBoundingClientRect(),bw=parseFloat(getComputedStyle(el).borderTopWidth)||0;
+ const x=r.left+bw,y=r.top+bw,w=r.width-2*bw,h=r.height-2*bw;if(w<20||h<10)return;
+ const rw=Math.min(720,Math.round(w*PR)),rh=Math.round(rw*h/w);if(mirRT.width!==rw||mirRT.height!==rh)mirRT.setSize(rw,rh);
+ taxi.updateMatrixWorld(true);_mp.set(...MIR.eye).applyMatrix4(taxi.matrixWorld);_ml.set(...MIR.look).applyMatrix4(taxi.matrixWorld);
+ mirCam.position.copy(_mp);mirCam.up.set(0,1,0);mirCam.lookAt(_ml);mirCam.fov=MIR.fov;mirCam.aspect=w/h;mirCam.updateProjectionMatrix();mirCam.updateMatrixWorld();
+ for(let i=0;i<chunks.length;i++){_vis[i]=chunks[i].visible;if(!chunks[i].visible&&chunks[i].userData.box.distanceToPoint(_mp)<260)chunks[i].visible=true;}
+ const ex=renderer.toneMappingExposure;renderer.toneMappingExposure=ex*MIR.exp;const mm=P?P.mood:(cab.fm||60);mirKey.intensity=.9;mirRim.intensity=cab.m?1.2:0;mirRim.color.set(0xffe2b8);sky.position.copy(_mp);
+ if(!cabinG)buildCabin();const tg=[];taxi.traverse(o=>{if(o.isMesh&&o.visible&&!isCab(o)){o.visible=false;tg.push(o);}});cabinG.visible=true;
+ renderer.setRenderTarget(mirRT);renderer.clear();renderer.render(scene,mirCam);renderer.setRenderTarget(null);
+ for(const o of tg)o.visible=true;cabinG.visible=false;mirKey.intensity=0;mirRim.intensity=0;renderer.toneMappingExposure=ex;for(let i=0;i<chunks.length;i++)chunks[i].visible=_vis[i];sky.position.copy(camera.position);
+ mirQM.uniforms.asp.value=w/h;const H=innerHeight;renderer.autoClear=false;renderer.setScissorTest(true);renderer.setScissor(x,H-y-h,w,h);renderer.setViewport(x,H-y-h,w,h);
+ renderer.render(mirQS,mirQC);renderer.setScissorTest(false);renderer.setViewport(0,0,innerWidth,innerHeight);renderer.autoClear=true;}
+
+/* ---------- Tageszeiten ---------- */
+const TOD=[
+ {name:'Tag',sun:'#fff3e0',si:1.6,el:.75,az:-.6,hs:'#bcd6ff',hg:'#6b6a60',hi:.75,top:'#2f6fd0',mid:'#9cc9f0',bot:'#d9e9f5',fog:'#c8def0',fn:180,ff:620,em:0,exp:1.0,glow:0,sunC:'#ffe9c0',warm:[1.0,1.0,.98]},
+ {name:'Abend',sun:'#ffa65c',si:1.9,el:.22,az:-.6,hs:'#a7b4ff',hg:'#5a4638',hi:.55,top:'#2c3c7a',mid:'#f0956a',bot:'#ffd1a0',fog:'#e7a585',fn:130,ff:520,em:.55,exp:1.08,glow:1,sunC:'#ff9a50',warm:[1.06,1.0,.93]},
+ {name:'Nacht',sun:'#8aa2ff',si:.35,el:.6,az:.4,hs:'#3a4a80',hg:'#141418',hi:.35,top:'#03060f',mid:'#141c3a',bot:'#22284a',fog:'#141a30',fn:60,ff:380,em:2.0,exp:1.25,glow:.15,sunC:'#6f86ff',warm:[.95,1.0,1.08]}];
+let tod=1;const glowMats=[];const emMats=[];
+function applyTOD(){const T=TOD[tod];sun.color.set(T.sun);sun.intensity=T.si;hemi.color.set(T.hs);hemi.groundColor.set(T.hg);hemi.intensity=T.hi;
+ sunDir.set(Math.sin(T.az)*Math.cos(T.el),Math.sin(T.el),Math.cos(T.az)*Math.cos(T.el)).normalize();
+ skyU.top.value.set(T.top);skyU.mid.value.set(T.mid);skyU.bot.value.set(T.bot);skyU.sunC.value.set(T.sunC);skyU.glow.value=T.glow;
+ scene.fog.color.set(T.fog);scene.fog.near=T.fn;scene.fog.far=T.ff;renderer.toneMappingExposure=T.exp;grade.uniforms.warm.value.set(...T.warm);
+ for(const m of emMats){m.emissiveIntensity=T.em*(m.userData.emk||1);if(m===MAT.city)m.emissive.set(tod===2?'#ffe2b0':'#ffbe78');}for(const m of glowMats)m.opacity=Math.min(1,T.em)*(m.userData.go||1);
+ if(typeof headL!=='undefined'){headL.visible=T.em>0;}
+ bloom.strength=tod===0?.25:.6;styleTOD();}
+
+/* ---------- Modelle laden (Synty POLYGON City) ---------- */
+const MOD={};let TEX,TEXB,TEXS,TEXE;
+const MAT={};
+function baseMats(){
+ MAT.city=new THREE.MeshStandardMaterial({map:TEX,emissiveMap:TEXE,emissive:0xffffff,roughness:.85,metalness:0,envMapIntensity:.35});
+ MAT.city.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying float vLit;').replace('#include <begin_vertex>',`#include <begin_vertex>
+ #ifdef USE_INSTANCING
+  vec3 ip=floor(instanceMatrix[3].xyz*.5);float fl=floor(position.y/3.0);
+  vLit=step(.45,fract(sin(dot(ip+vec3(fl*7.0,fl,0.0),vec3(12.9898,78.233,37.719)))*43758.5453));
+ #else
+  vLit=1.0;
+ #endif`);
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vLit;').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n totalEmissiveRadiance*=vLit;');};
+ MAT.car=new THREE.MeshStandardMaterial({map:TEX,emissiveMap:TEXE,emissive:0xffffff,roughness:.32,metalness:.25,envMapIntensity:1.1});
+ MAT.glass=new THREE.MeshStandardMaterial({color:0x1a2633,roughness:.04,metalness:.9,transparent:true,opacity:.62,envMapIntensity:1.6,depthWrite:false});
+ MAT.bill=new THREE.MeshStandardMaterial({map:TEXB,emissiveMap:TEXB,emissive:0xffffff,roughness:.5,metalness:0});MAT.bill.userData.emk=.6;
+ MAT.sky=new THREE.MeshBasicMaterial({map:TEXS,transparent:true,fog:false,color:0x9aa3c0});
+ MAT.road=new THREE.MeshStandardMaterial({map:TEX,roughness:.85,metalness:0,envMapIntensity:.35});
+ MAT.car.emissiveIntensity=0;emMats.push(MAT.city,MAT.bill);}
+function loadTex(u){return new Promise(res=>new THREE.TextureLoader().load(u,t=>{t.flipY=false;t.encoding=THREE.sRGBEncoding;t.anisotropy=4;res(t);}));}
+function bake(gl,scale){const op=[],gs=[];gl.scene.updateMatrixWorld(true);
+ gl.scene.traverse(o=>{if(!o.isMesh||o.isSkinnedMesh)return;let g=o.geometry.clone();g.applyMatrix4(o.matrixWorld);if(scale!==1)g.scale(scale,scale,scale);if(g.index)g=g.toNonIndexed();
+  for(const k of Object.keys(g.attributes))if(!['position','normal','uv'].includes(k))g.deleteAttribute(k);
+  if(!g.attributes.uv)g.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count*2),2));
+  if(!g.attributes.normal)g.computeVertexNormals();g.morphAttributes={};g.clearGroups();
+  const mn=((Array.isArray(o.material)?o.material[0]:o.material)||{}).name||'';(/glass/i.test(mn)?gs:op).push(g);});
+ const m=a=>{if(!a.length)return null;const g=THREE.BufferGeometryUtils.mergeBufferGeometries(a);g.computeBoundingBox();g.computeBoundingSphere();return g;};
+ const r={geo:m(op),glass:m(gs)};const bb=(r.geo||r.glass).boundingBox;r.min=bb.min;r.max=bb.max;r.size=bb.getSize(new THREE.Vector3());return r;}
+const NAMES=window.__NAMES__;
+/* Synty-Modelle kommen aus einem gepackten Datenpaket (assets/pack.bin), nicht als Einzeldateien */
+const PACK={};
+async function loadPack(onp){const r=await fetch('assets/pack.bin');if(!r.ok)return;const tot=+r.headers.get('content-length')||4.4e6;
+ const rd=r.body.getReader(),parts=[];let got=0;for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;onp(Math.min(got/tot,1)*.5,1);}
+ const u=new Uint8Array(got);let o=0;for(const p of parts){u.set(p,o);o+=p.length;}
+ let st=0x5A17C3E9;for(let i=0;i<u.length;i+=4){st=(Math.imul(st,1664525)+1013904223)>>>0;for(let k=0;k<4&&i+k<u.length;k++)u[i+k]^=(st>>>(8*k))&255;}
+ const raw=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+ const n=new DataView(raw.buffer).getUint32(0,true),idx=JSON.parse(new TextDecoder().decode(raw.subarray(4,4+n))),base=4+n;
+ for(const k in idx){const[a,l]=idx[k];PACK[k]=URL.createObjectURL(new Blob([raw.subarray(base+a,base+a+l)],{type:k.endsWith('.png')?'image/png':'model/gltf-binary'}));}
+ THREE.DefaultLoadingManager.setURLModifier(url=>PACK[url]||url);}
+function loadAll(onp){return loadPack(onp).catch(e=>console.warn('Paket',e)).then(()=>loadAll0((d,t)=>onp(.5+.5*d/t,1)));}
+function loadAll0(onp){const L=new THREE.GLTFLoader();let done=0;const total=NAMES.length+3;
+ const tick=()=>onp(++done,total);
+ const jobs=[loadTex('assets/tex/PolygonCity_Texture_01_A.png').then(t=>{TEX=t;tick();}),loadTex('assets/tex/Emissive_01.png').then(t=>{TEXE=t;}),loadTex('assets/tex/BillboardAds.png').then(t=>{TEXB=t;tick();}),loadTex('assets/tex/Skyline.png').then(t=>{TEXS=t;tick();})];
+ for(const n of NAMES)jobs.push(new Promise((res,rej)=>L.load('assets/m/'+n+'.json',gl=>{
+  if(n.startsWith('SK_'))MOD[n]={gl};
+  else if(n.startsWith('SM_Veh')){MOD[n]=bake(gl,1);MOD[n].gl=gl;}
+  else MOD[n]=bake(gl,100);
+  tick();res();},undefined,rej)));
+ return Promise.all(jobs);}
+
+/* ---------- Stadt Brückstadt ---------- */
+const PITCH=70,NK=6,J0=-6,J1=5,BLK=25,LANE=2.5,WATER=60,BJ=3,BZ=BJ*PITCH,WX=PITCH*(NK+1),WZ=PITCH*(J1+1);
+const WORLDX=WX+3,WORLDZ=WZ+3;
+const DIST={alt:{name:'Altstadt'},rot:{name:'Kiez'},neu:{name:'Downtown'},ind:{name:'Hafen'}};
+const POI={alt:['Rathausplatz','Domgasse','Altes Theater','Marktplatz','Uhrturm','Bäckerei Krume','Stadtmuseum'],rot:['Club Velvet','Kiezbar Anker','Spielhalle Jackpot','Hotel Rosa','Tattoostudio Nadel','Imbiss Zum Dicken'],neu:['Bankenturm','Konzernzentrale Nexa','Rathaus','Hauptbahnhof','Kongresszentrum','Sky Lounge'],ind:['Busbahnhof','Fischmarkt','Hafenparkplatz','Werft Nord','Burger am Kai','Palmenpromenade']};
+const dkAt=(x,z)=>x<0?(z<0?'alt':'rot'):(z<0?'neu':'ind');
+const CH=6,CMIN=-WX-90,CHS=(2*(WX+90))/CH,chunks=[];
+for(let i=0;i<CH*CH;i++){const g=new THREE.Group(),cx=i%CH,cz=Math.floor(i/CH);g.userData.box=new THREE.Box3(new THREE.Vector3(CMIN+cx*CHS-30,-10,CMIN+cz*CHS-30),new THREE.Vector3(CMIN+(cx+1)*CHS+30,90,CMIN+(cz+1)*CHS+30));scene.add(g);chunks.push(g);}
+const chunkOf=(x,z)=>clamp(Math.floor((x-CMIN)/CHS),0,CH-1)+CH*clamp(Math.floor((z-CMIN)/CHS),0,CH-1);
+const INST={};
+function put(key,x,y,z,ry,tint,mat,noShadow,s){if(!MOD[key]){return;}const ch=chunkOf(x,z),k=key+'|'+(mat||'')+'|'+ch;(INST[k]||(INST[k]={key,mat,ch,ns:noShadow,list:[]})).list.push([x,y,z,ry||0,tint,s||1]);}
+const dmy=new THREE.Object3D();const WHITE=new THREE.Color(1,1,1);
+function flush(){for(const k in INST){const e=INST[k],M=MOD[e.key];
+ for(const part of['geo','glass']){if(!M[part])continue;const base=part==='glass'?MAT.glass:(MAT[e.mat]||MAT.city);const im=new THREE.InstancedMesh(M[part],base,e.list.length);
+  e.list.forEach((t,i)=>{dmy.position.set(t[0],t[1],t[2]);dmy.rotation.set(0,t[3],0);dmy.scale.setScalar(t[5]);dmy.updateMatrix();im.setMatrixAt(i,dmy.matrix);im.setColorAt(i,t[4]?lin(t[4]):WHITE);});
+  im.castShadow=!e.ns&&part==='geo';im.receiveShadow=true;im.frustumCulled=false;if(part==='glass')hideInNormal.push(im);chunks[e.ch].add(im);}}}
+/* Rahmen einer Blockseite: k=0..3, lokale x entlang der Seite, lokale z nach außen */
+function frame(cx,cz,k,half){const th=k*Math.PI/2,c=Math.cos(th),s=Math.sin(th),tx=c,tz=-s,nx=s,nz=c;
+ return{th,P:(lx,lz)=>[cx+nx*half-tx*half+tx*lx+nx*lz,cz+nz*half-tz*half+tz*lx+nz*lz]};}
+function tile(key,cx,cz,th,y,mat){const c=Math.cos(th),s=Math.sin(th),ox=2.5*c+(-2.5)*s,oz=-2.5*s+(-2.5)*c;put(key,cx-ox,y||0,cz-oz,th,null,mat||(key.startsWith('SM_Env_Road')?'road':undefined),true);}
+let water;const blocks=[],ringBlocks=[],lamps=[];let GLOWTEX;
+const WARM=['#ffffff','#fff2e6','#f4ecff','#eef8ff','#fff8e0','#ffe9e9'];
+function aptBlock(cx,cz,kiez){
+ const SHOPS=['SM_Bld_Shop_01','SM_Bld_Shop_02','SM_Bld_Shop_04','SM_Bld_Shop_05','SM_Bld_Shop_06'];
+ const SIGNS=Object.keys(MOD).filter(n=>n.startsWith('SM_Prop_LargeSign_'));
+ for(let k=0;k<4;k++){const F=frame(cx,cz,k,BLK);let s=0;
+  while(s<9){const len=Math.min(9-s,2+Math.floor(R()*3)),v=1+Math.floor(R()*3),st=kiez?1+(R()<.3?1:0):1+(R()<.45?1:0),tint=pickR(WARM);
+   const top=3+st*9;
+   for(let m=s;m<s+len;m++){const[x,z]=F.P(m*5,0),corner=m===0;
+    if(corner){
+     if(kiez){const sc='SM_Bld_Shop_Corner_0'+(1+Math.floor(R()*2));put(sc,x,0,z,F.th,tint);put(sc+'_Glass',x,0,z,F.th);}
+     else put(R()<.4&&v<3?'SM_Bld_Apartment_Door_Corner_0'+v:'SM_Bld_Apartment_Corner_0'+v,x,0,z,F.th,tint);
+     for(let f=0;f<st*3;f++)put('SM_Bld_Apartment_Corner_0'+v,x,3+f*3,z,F.th,tint);
+     put('SM_Bld_Apartment_Roof_Corner_0'+v,x,top,z,F.th,tint);}
+    else{
+     if(kiez){const sh=pickR(SHOPS);put(sh,x,0,z,F.th,tint);put(sh+'_Glass',x,0,z,F.th);}
+     else put(R()<.22&&v<3?'SM_Bld_Apartment_Door_0'+v:'SM_Bld_Apartment_0'+v,x,0,z,F.th,tint);
+     for(let f=0;f<st;f++)put('SM_Bld_Apartment_Stack_0'+v,x,3+f*9,z,F.th,tint);
+     put('SM_Bld_Apartment_Roof_0'+v,x,top,z,F.th,tint);
+     const[rx,rz]=F.P(m*5+2.5,-2.5);
+     if(R()<.12)put(pickR(['SM_Prop_Roof_Aircon_01','SM_Prop_Roof_Aircon_02','SM_Prop_Roof_Aircon_03','SM_Prop_SatDish_01']),rx,top+.4,rz,F.th);
+     if(kiez&&m===s+1&&R()<.5){const sg=pickR(SIGNS);put(sg,rx,top+2.6,rz,F.th+Math.PI/4,null,null,false,1.4);}}}
+   s+=len;}}
+}
+function officeBlock(cx,cz,b){
+ if(b.hall){put('SM_Bld_CityHall_01',cx,0,cz,0,null);for(const[ox,oz]of[[-18,-18],[18,-18],[-18,18],[18,18],[0,-20],[0,20]])put('SM_Env_Tree_0'+(1+Math.floor(R()*3)),cx+ox,0.07,cz+oz,R()*6,null,null,false,1.5);return;}
+ const LG=[0,1,2,3].map(()=>R()<.6);
+ for(let k=0;k<4;k++){const F=frame(cx,cz,k,BLK),large=LG[k],P=large?'Large':'Small',[x,z]=F.P(0,0),tint=pickR(['#ffffff','#eef4ff','#fff6ea','#e9fff6']);
+  if(R()<.25){put('SM_Bld_OfficeOld_'+P+'_02',x,0,z,F.th,tint);}
+  else{put('SM_Bld_OfficeOld_'+P+'_Base_01',x,0,z,F.th,tint);const n=(large?6:4)+Math.floor(R()*(large?9:7));for(let f=0;f<n;f++)put('SM_Bld_OfficeOld_'+P+'_Floor_01',x,6+f*3.19,z,F.th,tint);put('SM_Bld_OfficeOld_'+P+'_Roof_01',x,6+n*3.19,z,F.th,tint);}
+  const w=large?15.5:10.5,w2=LG[(k+1)%4]?15.5:10.5;for(let m=Math.ceil(w/5);m<Math.floor((50-w2)/5);m++){const[sx,sz]=F.P(m*5,0),sh='SM_Bld_Shop_0'+pickR([1,2,4,5]);put(sh,sx,0,sz,F.th);put(sh+'_Glass',sx,0,sz,F.th);put('SM_Bld_Apartment_Roof_01',sx,3.05,sz,F.th);}}
+ const r=R();
+ if(r<.5){put(R()<.5?'SM_Bld_OfficeRound_01':'SM_Bld_OfficeRound_03',cx,0,cz,0,pickR(['#ffffff','#e8f2ff']));}
+ else{put('SM_Bld_OfficeOctagon_Base_01',cx,0,cz,0);put('SM_Bld_OfficeOctagon_Base_01_Glass',cx,0,cz,0);const n=4+Math.floor(R()*10);for(let f=0;f<n;f++)put('SM_Bld_OfficeOctagon_Floor_01',cx,3.9+f*3,cz,0);put('SM_Bld_OfficeOctagon_Roof_01',cx,3.9+n*3,cz,0);}
+}
+const parked=[];
+function harborBlock(cx,cz){
+ const r=R();
+ if(r<.45){for(let k=0;k<4;k++){const F=frame(cx,cz,k,BLK);for(let m=0;m<10;m++){const[x,z]=F.P(m*5,0),tint=pickR(WARM);
+   if(m>8)continue;if(m===0){const sc='SM_Bld_Shop_Corner_0'+(1+Math.floor(R()*2));put(sc,x,0,z,F.th,tint);put(sc+'_Glass',x,0,z,F.th);continue;}
+   const sh='SM_Bld_Shop_0'+pickR([1,2,4,5,6]);put(sh,x,0,z,F.th,tint);put(sh+'_Glass',x,0,z,F.th);put('SM_Bld_Apartment_Roof_0'+(1+Math.floor(R()*3)),x,3.05,z,F.th);}}
+  const sg=pickR(Object.keys(MOD).filter(n=>n.startsWith('SM_Prop_LargeSign_')));put(sg,cx,6,cz,R()*6,null,null,false,2.6);
+  for(const[ox,oz]of[[-10,-10],[10,10],[-10,10],[10,-10]])put('SM_Env_PalmTree_0'+(1+Math.floor(R()*2)),cx+ox,0.07,cz+oz,R()*6);}
+ else if(r<.8){for(let i=0;i<8;i++)for(const side of[-1,1]){const x=cx-17.5+i*5,z=cz+side*12;if(R()<.6)parked.push([x,z,side>0?Math.PI:0]);}
+  for(const[ox,oz]of[[-22,0],[22,0],[0,0]])put('SM_Env_PalmTree_0'+(1+Math.floor(R()*2)),cx+ox,0.07,cz+oz,R()*6);
+  put('SM_Prop_Billboard_Pole_01',cx+20,0,cz-22,0,null,null,false,1.6);put('SM_Prop_Billboard_01',cx+20,6.9*1.6-1,cz-22,0,null,null,false,1.6);put('SM_Prop_Billboard_Sign_0'+(1+Math.floor(R()*7)),cx+20,6.9*1.6-1,cz-22,0,null,'bill',true,1.6);}
+ else{put(R()<.5?'SM_Bld_Station_02':'SM_Bld_Station_03',cx,0,cz,Math.PI*Math.floor(R()*4)/2);put('SM_Prop_HotdogStand_01',cx+14,0.07,cz+14,R()*6);put('SM_Prop_BusStop_01',cx-14,0.07,cz+22,0);put('SM_Prop_BusStop_01_Glass',cx-14,0.07,cz+22,0);
+  for(let i=0;i<6;i++)put('SM_Env_PalmTree_0'+(1+Math.floor(R()*2)),cx-20+i*8,0.07,cz-20,R()*6);}
+}
+function parkBlock(cx,cz){for(let i=0;i<14;i++)put(R()<.3?'SM_Env_PalmTree_01':'SM_Env_Tree_0'+(1+Math.floor(R()*3)),cx+(R()-.5)*44,0.07,cz+(R()-.5)*44,R()*6,null,null,false,1.3+R()*.6);
+ for(let i=0;i<4;i++)put(R()<.5?'SM_Prop_ParkBench_01':'SM_Prop_PicnicTable_01',cx+(R()-.5)*30,0.07,cz+(R()-.5)*30,R()*6);put('SM_Prop_HotdogStand_01',cx,0.07,cz,R()*6);}
+function buildCity(){
+ let hall=false;
+ for(const s of[-1,1])for(let k=1;k<=NK+1;k++)for(let j=J0-1;j<=J1+1;j++){
+  const ring=k>NK||j<J0||j>J1;
+  const cx=s*(PITCH*k+35),cz=PITCH*j+35,dk=dkAt(cx,cz),park=!ring&&R()<.08,b={cx,cz,dk,park,ring};
+  if(dk==='neu'&&!hall&&k===2&&j===-2){b.hall=true;hall=true;}
+  (ring?ringBlocks:blocks).push(b);
+  /* Gehweg-Ring */
+  for(let q=0;q<4;q++){const F=frame(cx,cz,q,BLK);for(let m=0;m<10;m++){const[x,z]=F.P(m*5+2.5,2.5);tile('SM_Env_Sidewalk_Straight_01',x,z,F.th);}
+   const[x,z]=F.P(-2.5,2.5);tile('SM_Env_Sidewalk_Corner_01',x,z,F.th);
+   for(const u of[12.5,37.5]){const[lx,lz]=F.P(u,3.9);put('SM_Prop_LightPole_Base_01',lx,0.07,lz,F.th);lamps.push([lx+Math.sin(F.th)*2.1,6.1,lz+Math.cos(F.th)*2.1]);}
+   if(R()<.3){const[hx,hz]=F.P(25,4.2);put(pickR(['SM_Prop_Hydrant_01','SM_Prop_Mailbox_01','SM_Prop_ParkBench_01','SM_Prop_Planter_01']),hx,0.07,hz,F.th);}
+   if(dk==='alt'&&!park&&R()<.6){const[tx,tz]=F.P(7.5+Math.floor(R()*7)*5,3.6);put('SM_Env_Tree_0'+(1+Math.floor(R()*3)),tx,0.07,tz,R()*6,null,null,false,1.2);}
+   if(dk==='ind'&&R()<.5){const[tx,tz]=F.P(25,3.6);put('SM_Env_PalmTree_0'+(1+Math.floor(R()*2)),tx,0.07,tz,R()*6);}}
+  if(park){parkBlock(cx,cz);continue;}
+  if(dk==='alt')aptBlock(cx,cz,false);else if(dk==='rot')aptBlock(cx,cz,true);else if(dk==='neu')officeBlock(cx,cz,b);else harborBlock(cx,cz);}
+ /* Straßen */
+ const RD='SM_Env_Road_01',CR='SM_Env_Road_Crossing_01';
+ const lanesZ=(X,z0,z1)=>{for(let z=z0;z<z1;z+=5){const cr=z===z0||z+5>=z1;tile(cr?CR:RD,X-2.5,z+2.5,0);tile(cr?CR:RD,X+2.5,z+2.5,Math.PI);}};
+ const lanesX=(Z,x0,x1,br)=>{for(let x=x0;x<x1;x+=5){const cr=!br&&(x===x0||x+5>=x1);tile(cr?CR:RD,x+2.5,Z+2.5,Math.PI/2);tile(cr?CR:RD,x+2.5,Z-2.5,-Math.PI/2);}};
+ for(const s of[-1,1])for(let a=1;a<=NK+2;a++)for(let j=J0-1;j<=J1+2;j++){const X=s*a*PITCH,Z=j*PITCH;
+  for(const[ox,oz]of[[-2.5,-2.5],[2.5,-2.5],[-2.5,2.5],[2.5,2.5]])tile('SM_Env_Road_Bare_01',X+ox,Z+oz,0);
+  if(j<=J1+1)lanesZ(X,Z+5,Z+PITCH-5);
+  if(a<=NK+1){const x0=s>0?X+5:X-PITCH+5;lanesX(Z,x0,x0+PITCH-10,false);}
+  if(a===1){const wx=s*(WATER+2.5);
+   if(j<=J1)for(let z=Z+5;z<Z+PITCH-5;z+=5)tile('SM_Env_Sidewalk_Straight_01',wx,z+2.5,s>0?Math.PI/2:-Math.PI/2);
+   if(Math.abs(j)!==BJ)for(let z=Z-5;z<Z+5;z+=5)tile('SM_Env_Sidewalk_Straight_01',wx,z+2.5,s>0?Math.PI/2:-Math.PI/2);}}
+ for(const bz of[-BZ,BZ])lanesX(bz,-PITCH+5,PITCH-5,true);
+ flush();
+ /* Boden, Wasser, Kaimauern, Brücken */
+ const und=toon({color:lin('#55565e')});for(const s of[-1,1]){const u=new THREE.Mesh(new THREE.PlaneGeometry(WX+80-WATER,2*(WZ+80)),und);u.rotation.x=-Math.PI/2;u.position.set(s*(WATER+(WX+80-WATER)/2),-0.03,0);u.receiveShadow=true;scene.add(u);}
+ const yard=toon({color:lin('#b9b3a6')}),park=toon({color:lin('#7fc56a')}),yg=new THREE.PlaneGeometry(50,50);
+ {const all=blocks.concat(ringBlocks);for(const[mat,f]of[[yard,b=>!b.park],[park,b=>b.park]]){const L=all.filter(f);const im=new THREE.InstancedMesh(yg,mat,L.length);L.forEach((b,i)=>{dmy.position.set(b.cx,0.02,b.cz);dmy.rotation.set(-Math.PI/2,0,0);dmy.scale.setScalar(1);dmy.updateMatrix();im.setMatrixAt(i,dmy.matrix);});im.receiveShadow=true;im.frustumCulled=false;scene.add(im);}}
+ const grass=toon({color:lin('#86c46e')});for(const s of[-1,1]){const g=new THREE.Mesh(new THREE.PlaneGeometry(4000,4000),grass);g.rotation.x=-Math.PI/2;g.position.set(s*(WATER+2000),-0.1,0);scene.add(g);}
+ water=new THREE.Mesh(new THREE.PlaneGeometry(WATER*2,6000),new THREE.MeshStandardMaterial({color:0x1b6a94,roughness:.12,metalness:.35,envMapIntensity:1.4}));water.rotation.x=-Math.PI/2;water.position.y=-1.6;scene.add(water);
+ const qm=toon({color:lin('#a89f90')});for(const s of[-1,1])for(const[z0,z1]of[[-3000,-BZ-5],[-BZ+5,BZ-5],[BZ+5,3000]]){const q=new THREE.Mesh(new THREE.BoxGeometry(1,1.7,z1-z0),qm);q.position.set(s*(WATER+.5),-0.8,(z0+z1)/2);q.receiveShadow=true;scene.add(q);
+  const r=new THREE.Mesh(new THREE.BoxGeometry(0.3,1,z1-z0),toon({color:lin('#3b3d46')}));r.position.set(s*(WATER+.2),0.5,(z0+z1)/2);scene.add(r);}
+ const rail=toon({color:lin('#e94f37')});for(const bz of[-BZ,BZ]){for(const sd of[-1,1]){const r=new THREE.Mesh(new THREE.BoxGeometry(2*WATER,1.1,0.4),rail);r.position.set(0,0.55,bz+sd*5.2);r.castShadow=true;scene.add(r);}
+  const deck=new THREE.Mesh(new THREE.BoxGeometry(2*WATER,1.2,10.6),toon({color:lin('#6b6d76')}));deck.position.set(0,-0.62,bz);scene.add(deck);
+  for(let x=-45;x<=45;x+=30){const p=new THREE.Mesh(new THREE.BoxGeometry(3,4,8),qm);p.position.set(x,-3,bz);scene.add(p);}
+  for(const tx of[-30,30]){for(const sd of[-1,1]){const t=new THREE.Mesh(new THREE.BoxGeometry(1.4,22,1.4),rail);t.position.set(tx,11,bz+sd*5.6);t.castShadow=true;scene.add(t);}const cb=new THREE.Mesh(new THREE.BoxGeometry(1.4,1.4,12.6),rail);cb.position.set(tx,21.3,bz);scene.add(cb);}}
+ /* Laternenlicht */
+ const gc=document.createElement('canvas');gc.width=gc.height=64;{const g=gc.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.25,'rgba(255,230,180,.7)');r.addColorStop(1,'rgba(255,200,120,0)');g.fillStyle=r;g.fillRect(0,0,64,64);}
+ GLOWTEX=new THREE.CanvasTexture(gc);
+ const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.Float32BufferAttribute(lamps.flat(),3));
+ const pm=new THREE.PointsMaterial({map:GLOWTEX,size:3.2,color:0xffd9a0,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});glowMats.push(pm);scene.add(new THREE.Points(pg,pm));
+ const poolM=new THREE.MeshBasicMaterial({map:GLOWTEX,color:0xff9a50,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:true});poolM.userData.go=.55;glowMats.push(poolM);
+ const pool=new THREE.InstancedMesh(new THREE.PlaneGeometry(13,13),poolM,lamps.length);lamps.forEach((l,i)=>{dmy.position.set(l[0],0.12,l[2]);dmy.rotation.set(-Math.PI/2,0,0);dmy.scale.setScalar(1);dmy.updateMatrix();pool.setMatrixAt(i,dmy.matrix);});pool.frustumCulled=false;scene.add(pool);
+ /* Skyline am Horizont */
+ for(const[i,r,sc]of[[2,0,3.3],[4,1.3,3.9]]){const m=new THREE.Mesh(MOD['SM_Env_Skyline_0'+i].geo,MAT.sky);m.position.set(0,-2,0);m.rotation.y=r;m.scale.setScalar(sc);scene.add(m);}
+ /* Wolken */
+ const cm=toon({color:0xffffff}),cg=new THREE.IcosahedronGeometry(1,1);for(let i=0;i<16;i++){const x=(Math.random()-.5)*1400,z=(Math.random()-.5)*1400,y=140+Math.random()*50;for(let k=0;k<3;k++){const s=12+Math.random()*12,c=new THREE.Mesh(cg,cm);c.position.set(x+(k-1)*s*1.1,y,z+(Math.random()-.5)*8);c.scale.set(s,s*.5,s*.8);scene.add(c);}}
+}
+let frus=new THREE.Frustum(),pm=new THREE.Matrix4();
+function cullChunks(){pm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);frus.setFromProjectionMatrix(pm);
+ for(const g of chunks){const b=g.userData.box,d=b.distanceToPoint(camera.position);g.visible=frus.intersectsBox(b)&&d<500;}}
+
+
+/* ---------- Autos ---------- */
+const GY=0;
+let taxi=null,taxiParts={},headL,headP,tailP;
+const AIN=34,AIM=['SM_Veh_Car_Sedan_01','SM_Veh_Car_Medium_01','SM_Veh_Car_Small_01','SM_Veh_Car_Van_01','SM_Veh_Car_Muscle_01','SM_Veh_Car_Police_01','SM_Veh_Car_Sedan_01','SM_Veh_Car_Medium_01','SM_Veh_Car_Small_01','SM_Veh_Car_Ambo_01','SM_Veh_Car_Taxi_01'];
+const CARCOL=['#ffffff','#ff9a8a','#9ad0ff','#b8ffb0','#ffe08a','#d9b3ff','#cfcfcf','#7a8cff'];
+const ais=[],aiMesh={};
+const NI=NK+1,NJ0=J0,NJ1=J1+1;
+function nbrs(i,j){const r=[],s=Math.sign(i),a=Math.abs(i);if(a<NI)r.push([s*(a+1),j]);if(a>1)r.push([s*(a-1),j]);if(a===1&&(j===BJ||j===-BJ))r.push([-i,j]);if(j<NJ1)r.push([i,j+1]);if(j>NJ0)r.push([i,j-1]);return r;}
+function buildCars(){
+ const gl=MOD['SM_Veh_Car_Taxi_01'].gl;taxi=gl.scene;
+ taxi.traverse(o=>{if(o.isMesh){const g=/glass/i.test(o.material.name);if(!MAT.taxi){MAT.taxi=MAT.car.clone();MAT.taxi.roughness=.6;MAT.taxi.metalness=.05;MAT.taxi.envMapIntensity=.5;}o.material=g?MAT.glass:MAT.taxi;o.castShadow=!g;o.receiveShadow=true;if(g)hideInNormal.push(o);
+  if(/^Wheel_/.test(o.name))taxiParts[o.name]=o;if(o.name==='SteeringW')taxiParts.wheel=o;}});
+ for(const k in taxiParts)taxiParts[k].userData.q0=taxiParts[k].quaternion.clone();
+ scene.add(taxi);
+ headL=new THREE.SpotLight(0xfff0d0,2.2,70,0.55,0.6,1.2);headL.position.set(0,0.7,2.8);taxi.add(headL);headL.target.position.set(0,0,22);taxi.add(headL.target);
+ const hg=new THREE.BufferGeometry();hg.setAttribute('position',new THREE.Float32BufferAttribute(new Float32Array((AIN+1)*6),3));const tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.Float32BufferAttribute(new Float32Array((AIN+1)*6),3));
+ const hm=new THREE.PointsMaterial({map:GLOWTEX,size:1.6,color:0xfff2d0,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}),tm=new THREE.PointsMaterial({map:GLOWTEX,size:1.0,color:0xff2a1a,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});glowMats.push(hm,tm);
+ headP=new THREE.Points(hg,hm);tailP=new THREE.Points(tg,tm);headP.frustumCulled=tailP.frustumCulled=false;scene.add(headP,tailP);
+ const cnt={};for(let n=0;n<AIN;n++){const m=AIM[n%AIM.length];cnt[m]=(cnt[m]||0)+1;}
+ for(const p of parked){p.m=pick(['SM_Veh_Car_Sedan_01','SM_Veh_Car_Medium_01','SM_Veh_Car_Small_01','SM_Veh_Car_Van_01','SM_Veh_Car_Muscle_01']);cnt[p.m]=(cnt[p.m]||0)+1;}
+ for(const m in cnt){const M=MOD[m],o={n:0};
+  o.im=new THREE.InstancedMesh(M.geo,MAT.car,cnt[m]);o.im.castShadow=true;o.im.receiveShadow=true;
+  o.gl=new THREE.InstancedMesh(M.glass,MAT.glass,cnt[m]);hideInNormal.push(o.gl);
+  for(const im of[o.im,o.gl]){im.frustumCulled=false;for(let i=0;i<cnt[m];i++)im.setColorAt(i,WHITE);scene.add(im);}aiMesh[m]=o;}
+ const tintable=m=>/Sedan|Medium|Small|Van|Muscle/.test(m);
+ for(let n=0;n<AIN;n++){let i,j;do{i=(Math.random()<.5?-1:1)*(1+Math.floor(Math.random()*NI));j=NJ0+Math.floor(Math.random()*(NJ1-NJ0+1));}while(i===-2&&Math.abs(j*PITCH+100)<160);
+  const m=AIM[n%AIM.length],slot=aiMesh[m].n++;if(tintable(m))aiMesh[m].im.setColorAt(slot,lin(pick(CARCOL)));
+  ais.push({a:[i,j],b:pick(nbrs(i,j)),t:Math.random(),spd:10,cruise:9+Math.random()*5,x:i*PITCH,z:j*PITCH,h:0,m,slot});}
+ for(const p of parked){const o=aiMesh[p.m],slot=o.n++;if(tintable(p.m))o.im.setColorAt(slot,lin(pick(CARCOL)));dmy.position.set(p[0],0,p[1]);dmy.rotation.set(0,p[2],0);dmy.scale.setScalar(1);dmy.updateMatrix();o.im.setMatrixAt(slot,dmy.matrix);o.gl.setMatrixAt(slot,dmy.matrix);}
+ for(const m in aiMesh)aiMesh[m].im.instanceColor.needsUpdate=true;}
+function lerpAng(a,b,t){let d=((b-a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;return a+d*t;}
+function updAI(dt,first){
+ for(let n=0;n<AIN;n++){const A=ais[n],ax=A.a[0]*PITCH,az=A.a[1]*PITCH,bx=A.b[0]*PITCH,bz=A.b[1]*PITCH,dx=bx-ax,dz=bz-az,len=Math.hypot(dx,dz),fx=dx/len,fz=dz/len,rx=-fz,rz=fx;
+  let tg=A.cruise;
+  const chk=(ox,oz)=>{const px=ox-A.x,pz=oz-A.z,ah=px*fx+pz*fz,lat=Math.abs(px*rx+pz*rz);if(ah>0&&ah<16&&lat<2.4)tg=Math.min(tg,Math.max(0,(ah-7)*1.6));};
+  chk(car.x,car.z);for(let m=0;m<AIN;m++)if(m!==n)chk(ais[m].x,ais[m].z);
+  if((1-A.t)*len<10)tg=Math.min(tg,6.5);
+  A.spd+=clamp(tg-A.spd,-14*dt,4*dt);A.t+=A.spd*dt/len;
+  if(A.t>=1){const st=[A.b[0]+(A.b[0]-A.a[0]),A.b[1]+(A.b[1]-A.a[1])];let c=nbrs(A.b[0],A.b[1]).filter(p=>!(p[0]===A.a[0]&&p[1]===A.a[1]));if(!c.length)c=[A.a];const s=c.find(p=>p[0]===st[0]&&p[1]===st[1]);A.a=A.b;A.b=(s&&Math.random()<.55)?s:pick(c);A.t=0;}
+  const tx=ax+dx*Math.min(A.t,1)+rx*LANE,tz=az+dz*Math.min(A.t,1)+rz*LANE,k=first?1:Math.min(1,dt*7);
+  A.x+=(tx-A.x)*k;A.z+=(tz-A.z)*k;A.h=first?Math.atan2(fx,fz):lerpAng(A.h,Math.atan2(fx,fz),Math.min(1,dt*6));
+  {const sh=Math.sin(A.h),ch=Math.cos(A.h);setLights(n,A.x,A.z,sh,ch);}
+  dmy.position.set(A.x,GY,A.z);dmy.rotation.set(0,A.h,0);dmy.scale.setScalar(1);dmy.updateMatrix();const o=aiMesh[A.m];o.im.setMatrixAt(A.slot,dmy.matrix);o.gl.setMatrixAt(A.slot,dmy.matrix);}
+ for(const m in aiMesh){aiMesh[m].im.instanceMatrix.needsUpdate=true;aiMesh[m].gl.instanceMatrix.needsUpdate=true;}
+ if(cock)setLights(AIN,0,-9999,0,1);else setLights(AIN,car.x,car.z,Math.sin(car.h),Math.cos(car.h));headP.geometry.attributes.position.needsUpdate=true;tailP.geometry.attributes.position.needsUpdate=true;}
+function setLights(n,x,z,sh,ch){const H=headP.geometry.attributes.position.array,T=tailP.geometry.attributes.position.array;for(const[k,sx]of[[0,.72],[1,-.72]]){const i=(n*2+k)*3;H[i]=x+sx*ch+2.55*sh;H[i+1]=.78;H[i+2]=z-sx*sh+2.55*ch;T[i]=x+sx*ch-2.4*sh;T[i+1]=.85;T[i+2]=z-sx*sh-2.4*ch;}}
+
+/* ---------- Figuren mit Bewegung ---------- */
+const CHR=['SK_Character_BusinessMan_Shirt','SK_Character_BusinessMan_Suit','SK_Character_BusinessWoman','SK_Character_Female_Coat','SK_Character_Female_Jacket','SK_Character_Male_Hoodie','SK_Character_Male_Jacket','SK_Character_Female_Police','SK_Character_Male_Police'];
+let chrMat;
+function makeChar(name){const c=THREE.SkeletonUtils.clone(MOD[name].gl.scene);const b={};
+ c.traverse(o=>{if(o.isSkinnedMesh){o.material=chrMat;o.castShadow=true;o.frustumCulled=false;hideInNormal.push(o);}if(o.isBone){b[o.name]=o;o.userData.rest=o.quaternion.clone();}});
+ c.userData.b=b;c.userData.ph=Math.random()*10;return c;}
+const _V=new THREE.Vector3(),_Q=new THREE.Quaternion(),_Q2=new THREE.Quaternion(),AX=new THREE.Vector3(1,0,0),AZ=new THREE.Vector3(0,0,1);
+function rotB(root,bone,axis,ang){if(!bone||!ang)return;bone.parent.getWorldQuaternion(_Q);root.getWorldQuaternion(_Q2);_V.copy(axis).applyQuaternion(_Q2).applyQuaternion(_Q.invert());_Q2.setFromAxisAngle(_V,ang);bone.quaternion.premultiply(_Q2);}
+function pose(c,t,mode,amt){const b=c.userData.b;for(const k in b)b[k].quaternion.copy(b[k].userData.rest);
+ const w=Math.sin(t*7)*(amt===undefined?1:amt),D=Math.PI/180;
+ rotB(c,b.UpperArm_L,AZ,-75*D);
+ if(mode==='wave'){rotB(c,b.UpperArm_R,AZ,-60*D);rotB(c,b.lowerarm_r,AZ,(-20+Math.sin(t*9)*25)*D);}else rotB(c,b.UpperArm_R,AZ,75*D);
+ if(mode==='walk'){rotB(c,b.Thigh_L,AX,w*.5);rotB(c,b.Thigh_R,AX,-w*.5);rotB(c,b.calf_l,AX,-Math.max(0,-w)*.8);rotB(c,b.calf_r,AX,-Math.max(0,w)*.8);
+  rotB(c,b.UpperArm_L,AX,-w*.35);rotB(c,b.UpperArm_R,AX,w*.35);rotB(c,b.spine_01,AZ,w*.05);}
+ else{rotB(c,b.spine_02,AX,Math.sin(t*1.6)*.03);rotB(c,b.head,AZ,Math.sin(t*.7)*.12);}}
+/* ---------- Fahrgast auf der Rückbank: Sitzhaltung, Fliehkraft, Stimmung, Sprechen ---------- */
+const ARM={u:[72,-35],f:-90,fz:-70},ARMS={u:[75,-40],f:-100,fz:-45};const SIT={x:0,y:-0.3,z:-0.62,th:-88,ca:88,sp:-6};const cab={m:null,t:0,blink:2,talk:0,crash:-9,look:0,lookT:0};
+function seatPassenger(m){cab.m=m;m.position.set(SIT.x,SIT.y,SIT.z);m.rotation.set(0,0,0);m.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false;}});taxi.add(m);}
+function cabinPose(dt){const c=cab.m;if(!c)return;const b=c.userData.b,D=Math.PI/180;cab.t+=dt;const t=cab.t;
+ for(const k in b){b[k].quaternion.copy(b[k].userData.rest);if(b[k].userData.rp)b[k].position.copy(b[k].userData.rp);if(b[k].userData.rs)b[k].scale.copy(b[k].userData.rs);}
+ c.position.set(SIT.x,SIT.y,SIT.z);
+ /* Sitzen */
+ rotB(c,b.Thigh_L,AX,SIT.th*D);rotB(c,b.Thigh_R,AX,SIT.th*D);rotB(c,b.calf_l,AX,SIT.ca*D);rotB(c,b.calf_r,AX,SIT.ca*D);
+ rotB(c,b.Thigh_L,AZ,-6*D);rotB(c,b.Thigh_R,AZ,6*D);rotB(c,b.spine_01,AX,SIT.sp*D);
+ const m=P?P.mood:(cab.fm||60),kmh=Math.abs(car.vF)*3.6,hit=time-cab.crash<1.4;
+ /* Arme: Grundhaltung im Schoß */
+ const angry=m<30,happy=m>72,scared=cab.fs||(P&&P.t.fan===0&&kmh>P.t.vmax+10);
+ const A=(scared||hit)?ARMS:ARM;let aL=[-A.u[0],A.u[1]],aR=[A.u[0],A.u[1]],fL=A.f,fR=A.f;
+
+ rotB(c,b.UpperArm_L,AZ,aL[0]*D);rotB(c,b.UpperArm_R,AZ,aR[0]*D);rotB(c,b.UpperArm_L,AX,aL[1]*D);rotB(c,b.UpperArm_R,AX,aR[1]*D);
+ rotB(c,b.lowerarm_l,AX,fL*D);rotB(c,b.lowerarm_r,AX,fR*D);rotB(c,b.lowerarm_l,AZ,-A.fz*D);rotB(c,b.lowerarm_r,AZ,A.fz*D);
+ /* Fliehkraft: bremsen nach vorn, Kurven zur Seite */
+ const lat=clamp(-car.yr*car.vF*.022,-.35,.35),lon=clamp(-aF*.02,-.25,.3);cab.lat=(cab.lat||0)+(lat-(cab.lat||0))*Math.min(1,dt*6);cab.lon=(cab.lon||0)+(lon-(cab.lon||0))*Math.min(1,dt*6);
+ rotB(c,b.spine_02,AZ,cab.lat);rotB(c,b.clavicle_l,AX,(scared||hit)?-.25:0);rotB(c,b.clavicle_r,AX,(scared||hit)?-.25:0);rotB(c,b.spine_02,AX,cab.lon+((scared)?-.12:0)+(hit?Math.sin((time-cab.crash)*14)*.25*Math.max(0,1.4-(time-cab.crash)):0));
+ /* Kopf: aus dem Fenster schauen, im Takt nicken, beim Reden gestikulieren */
+ if((cab.lookT-=dt)<0){cab.lookT=2+Math.random()*4;cab.lookTo=Math.random()<.55?0:(Math.random()<.5?-1:1)*(.35+Math.random()*.4);}
+ cab.look+=((cab.lookTo||0)-cab.look)*Math.min(1,dt*3);
+ const talking=vSrc&&time-(P?P.last:-9)<6,likes=P&&(P.t.radio[ST[stI].id]||0)>=1&&radioEl&&!radioEl.paused;
+ let hy=cab.look,hx=Math.sin(t*1.3)*.03,hz=0;
+ if(talking){hy*=.3;hx+=Math.sin(t*9)*.07;hz+=Math.sin(t*4.3)*.06;rotB(c,b.lowerarm_r,AX,(Math.sin(t*5)*.22-.35));}
+ if(likes&&happy){hx+=Math.sin(t*Math.PI*2*2)*.09;hz+=Math.sin(t*Math.PI*2)*.05;}
+ if(angry)hy+=Math.sin(t*2.2)*.12*(Math.sin(t*.5)>.6?1:0);
+ if(scared){hy=Math.sin(t*3)*.18;hx-=.12;}if(happy&&!talking&&!likes)hz+=Math.sin(t*.9)*.05;
+ rotB(c,b.neck_01,AY,hy*.5);rotB(c,b.head,AY,hy*.5);rotB(c,b.head,AX,hx);rotB(c,b.head,AZ,hz);
+ /* Augenbrauen und Blinzeln */
+ const eb=b.eyebrows;if(eb){if(!eb.userData.rp)eb.userData.rp=eb.position.clone();eb.position.copy(eb.userData.rp);eb.position.addScaledVector(BRW,angry?-1:(scared||hit)?1.6:happy?.6:0);}
+ const ey=b.eyes;if(ey){if(!ey.userData.rs)ey.userData.rs=ey.scale.clone();if((cab.blink-=dt)<0)cab.blink=2.5+Math.random()*3;ey.scale.copy(ey.userData.rs);if(cab.blink<.12)ey.scale.multiply(EYS);}}
+const AY=new THREE.Vector3(0,1,0),BRW=new THREE.Vector3(0,1.3,0),EYS=new THREE.Vector3(1,.15,1);
+const walkers=[];
+function buildPeople(){chrMat=new THREE.MeshStandardMaterial({map:TEX,skinning:true,roughness:.8});
+ const cand=blocks.filter(b=>!b.park);for(let i=0;i<70;i++){const b=pick(cand),c=makeChar(pick(CHR));scene.add(c);
+  walkers.push({c,b,p:Math.random()*240,v:(1.1+Math.random()*.5)*(Math.random()<.5?1:-1),t:Math.random()*10});}}
+function ringPos(b,p){p=((p%240)+240)%240;const side=Math.floor(p/60),u=p%60-30,o=27.6;const pts=[[u,o,0],[o,-u,1],[-u,-o,2],[-o,u,3]][side];return[b.cx+pts[0],b.cz+pts[1],side];}
+function updPeople(dt){const cx=camera.position.x,cz=camera.position.z;
+ for(const w of walkers){const d=Math.hypot(w.b.cx-cx,w.b.cz-cz);w.c.visible=d<170;if(!w.c.visible)continue;
+  w.p+=w.v*dt;w.t+=dt;const[x,z]=ringPos(w.b,w.p),[x2,z2]=ringPos(w.b,w.p+Math.sign(w.v)*.5);w.c.position.set(x,0.07,z);w.c.rotation.y=Math.atan2(x2-x,z2-z);
+  if(d<90)pose(w.c,w.t,'walk');}}
+
+/* ---------- Abholpunkte ---------- */
+function personMesh(t){const c=makeChar(t.model);return c;}
+function beam(col){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.2,60,12,1,true),new THREE.MeshBasicMaterial({color:lin(col),transparent:true,opacity:.3,depthWrite:false,side:THREE.DoubleSide}));b.position.y=30;g.add(b);hideInNormal.push(b);
+ const cone=new THREE.Mesh(new THREE.ConeGeometry(0.7,1.4,4),toon({color:lin(col)}));cone.rotation.x=Math.PI;cone.position.y=3;g.add(cone);g.userData.cone=[cone];return g;}
+const ringGeo=new THREE.TorusGeometry(4,0.35,6,28);
+function blockOK(x,z){const k=Math.floor(Math.abs(x)/PITCH),j=Math.floor(z/PITCH);if(k<1||k>NK||j<J0||j>J1)return false;const lx=Math.abs(x)-PITCH*k-35,lz=z-PITCH*j-35;return Math.abs(lx)<30&&Math.abs(lz)<30;}
+function spot(cx,cz,dmin,dmax){
+ for(let tries=0;tries<400;tries++){const i=(Math.random()<.5?-1:1)*(1+Math.floor(Math.random()*NI)),j=NJ0+Math.floor(Math.random()*(NJ1-NJ0+1)),nb=pick(nbrs(i,j));if(Math.abs(nb[0])===Math.abs(i)&&nb[0]!==i)continue;
+  const ax=i*PITCH,az=j*PITCH,bx=nb[0]*PITCH,bz=nb[1]*PITCH,t=.25+Math.random()*.5,x=ax+(bx-ax)*t,z=az+(bz-az)*t,len=Math.hypot(bx-ax,bz-az),rx=-(bz-az)/len,rz=(bx-ax)/len,sd=Math.random()<.5?-1:1;
+  const px=x+rx*sd*7.2,pz=z+rz*sd*7.2,d=Math.hypot(px-cx,pz-cz);if(!blockOK(px,pz)||d<dmin||d>dmax)continue;
+  return{x:px,z:pz,rx:x+rx*sd*LANE,rz:z+rz*sd*LANE,dk:dkAt(px,pz)};}
+ return null;}
+
+/* ---------- Minikarte ---------- */
+const mapC=document.createElement('canvas');mapC.width=mapC.height=560;
+const MS=v=>(v+560)/2;
+function drawMapBase(){const g=mapC.getContext('2d');g.fillStyle='#86c46e';g.fillRect(0,0,560,560);g.fillStyle='#4a4a58';g.fillRect(MS(-WX-5),MS(-WZ-5),MS(-WATER)-MS(-WX-5),MS(WZ+5)-MS(-WZ-5));g.fillRect(MS(WATER),MS(-WZ-5),MS(WX+5)-MS(WATER),MS(WZ+5)-MS(-WZ-5));
+ g.fillStyle='#2a8fd0';g.fillRect(MS(-WATER),0,MS(WATER)-MS(-WATER),560);g.fillStyle='#4a4a58';for(const bz of[-BZ,BZ])g.fillRect(MS(-WATER),MS(bz-5),MS(WATER)-MS(-WATER),5);
+ const mc={alt:'#e8b48a',rot:'#e39ad9',neu:'#a9c6f2',ind:'#e9d9a8'};
+ for(const b of blocks.concat(ringBlocks)){g.fillStyle=b.park?'#7fcf6a':mc[b.dk];g.fillRect(MS(b.cx-30),MS(b.cz-30),30,30);}}
+
+const TYPES=[
+{id:'oma',model:'SK_Character_Female_Coat',name:'Oma Hilde',skin:'#f3cfae',shirt:'#9b7ec8',hair:'#dddddd',pitch:1.5,rate:.85,vmax:45,fan:0,brake:-12,drift:-14,crash:-22,talk:7,pat:1.4,
+ radio:{schlager:2,chill:.6,off:.5,rock:-1.5,techno:-2.5},
+ hairSvg:'<circle cx="80" cy="21" r="7" fill="#ddd" stroke="#111" stroke-width="2.5"/><path d="M64 38 Q66 22 80 23 Q94 22 96 38 Q88 30 80 30 Q72 30 64 38Z" fill="#ddd" stroke="#111" stroke-width="2.5"/>',
+ after:'<circle cx="74" cy="39" r="5.5" fill="none" stroke="#111" stroke-width="2"/><circle cx="86" cy="39" r="5.5" fill="none" stroke="#111" stroke-width="2"/>',
+ L:{hi:['Grüß Gott! Zum {d}, bitte. Aber schön gemütlich, ja?','Ach, wie nett. Bringen Sie mich bitte zum {d}.'],fast:['Junger Mann, das ist keine Rennbahn!','Nicht so schnell, mir wird ganz schwindelig!'],brake:['Huch! Mein Hut!','Ojemine, meine Eier in der Tasche!'],crash:['Ach du lieber Himmel!','Das erzähle ich Ihrer Mutter!'],drift:['Heilige Mutter Gottes!'],like:['Ach, das ist mein Lied! Lauter, bitte!'],hate:['Was ist das für ein Krach? Machen Sie das aus!'],happy:['Sie fahren aber schön, junger Mann.'],slow:['Wir kommen schon noch an. Keine Eile.'],bye:['Hier, und der Rest ist für Sie. Kaufen Sie sich was Schönes.'],bad:['Das war das letzte Mal, dass ich mit Ihnen fahre!']},
+ chat:[['Mein Enkel will auch Taxifahrer werden. Oder Influencer.','Früher war hier alles Wiese. Und der Hafen war noch ein Hafen.'],['Spielen Sie doch Schlager, da wird einem warm ums Herz.'],['In der Altstadt gibt es die beste Bäckerei. Bäckerei Krume, merken Sie sich das!']]},
+{id:'boss',model:'SK_Character_BusinessMan_Suit',name:'Herr Krawczyk',skin:'#f0c39a',shirt:'#2f3e5c',pitch:.8,rate:1.15,vmax:75,fan:.6,brake:-5,drift:-8,crash:-16,talk:-4,pat:2.2,
+ radio:{off:1.2,chill:.4,rock:-.5,schlager:-1.5,techno:-1.5},
+ hairSvg:'<path d="M64 36 Q64 21 80 21 Q96 21 96 34 Q86 26 70 30Z" fill="#2b2b2b" stroke="#111" stroke-width="2.5"/>',
+ after:'<path d="M77 56 L83 56 L81.5 68 L78.5 68Z" fill="#e94f37" stroke="#111" stroke-width="2"/>',
+ L:{hi:['Zum {d}. Ich hab in zwölf Minuten ein Meeting. Los!','{d}. Schnell. Geld spielt keine Rolle.'],fast:['Gut so, Gas geben!'],brake:['Hey! Mein Kaffee!'],crash:['Wenn mein Anzug was abbekommt, verklage ich Sie!'],drift:['Sind wir hier im Actionfilm?'],like:['Endlich Ruhe. Danke.'],hate:['Machen Sie das bitte aus, ich muss telefonieren.'],happy:['Sie sind gut. Haben Sie eine Visitenkarte?'],slow:['Geht das auch schneller? Zeit ist Geld!','Ich zahle nicht fürs Rumstehen!'],bye:['Stimmt so. Gute Arbeit.'],bad:['Unfassbar. Das gibt eine Beschwerde.']},
+ chat:[['Smalltalk? Ich bezahle Sie fürs Fahren, nicht fürs Reden.'],['Musik? Am liebsten gar keine.'],['Die Neustadt gehört bald zur Hälfte meiner Firma.']]},
+{id:'kev',model:'SK_Character_Male_Hoodie',name:'Kevin',skin:'#e8b48a',shirt:'#24c6dc',pitch:1.1,rate:1.2,vmax:999,fan:1.4,brake:4,drift:10,crash:-3,talk:3,pat:1,
+ radio:{techno:2,rock:1.2,chill:-.3,off:-1.5,schlager:-2},
+ hairSvg:'<path d="M63 34 Q64 20 80 20 Q96 20 97 34Z" fill="#e94f37" stroke="#111" stroke-width="2.5"/><rect x="57" y="29" width="10" height="5" rx="2" fill="#e94f37" stroke="#111" stroke-width="2"/>',
+ L:{hi:['Yo! {d}, Digga! Und gib Gas!','Ey Taxi! Zum {d}, aber mit Stil!'],fast:['JAAA! Volle Kanne!','Schneller, Bruder, schneller!'],brake:['Uuuh, krass!'],crash:['Boah, Alter! Das war krass!'],drift:['Was für ein Drift! Ehrenmann!'],like:['DAS ist mein Track! Aufdrehen!'],hate:['Was ist das für Opa-Musik? Mach was anderes!'],happy:['Bester Taxifahrer der Stadt, ich schwör!'],slow:['Fährst du oder schläfst du?','Ey, meine Oma fährt schneller!'],bye:['Hier, Bruder, Rest ist für dich!'],bad:['Voll lame, Digga.']},
+ chat:[['Ich geh heute feiern, Club Velvet. Kommste mit?'],['Techno, Bruder! Oder Rock. Hauptsache laut!'],['Im Rotlicht gibts den Imbiss Zum Dicken. Beste Currywurst.']]},
+{id:'tour',model:'SK_Character_BusinessMan_Shirt',name:'Mr. Henderson',en:true,skin:'#f6d5c0',shirt:'#ff8f3d',pitch:1,rate:.95,vmax:55,fan:0,brake:-6,drift:-8,crash:-14,talk:9,pat:.8,
+ radio:{schlager:1.2,chill:1,rock:.3,techno:-.6,off:-.3},
+ hairSvg:'<ellipse cx="80" cy="27" rx="25" ry="5" fill="#f5deb3" stroke="#111" stroke-width="2.5"/><path d="M68 27 Q68 13 80 13 Q92 13 92 27Z" fill="#f5deb3" stroke="#111" stroke-width="2.5"/>',
+ after:'<rect x="67" y="35" width="11" height="7" rx="2" fill="#111"/><rect x="82" y="35" width="11" height="7" rx="2" fill="#111"/><path d="M78 38 L82 38" stroke="#111" stroke-width="2"/>',
+ L:{hi:['Hello! To the {d}, please! Äh, bitte!','Oh, a taxi! Wonderful! {d}, ja?'],fast:['Oh my god, slow down, please!'],brake:['Whoa! Easy!'],crash:['Bloody hell!'],drift:['Is this normal in Germany?'],like:['Oh, I love this! Very German!'],hate:['Hmm. Interesting music.'],happy:['Lovely city, lovely driver!'],slow:['No hurry, I enjoy the view.'],bye:['Thank you so much! Danke schön!'],bad:['Hmm. I will write a review.']},
+ chat:[['I am from Manchester! First time in Brückstadt. Very nice!'],['Do you have Schlager? I love Schlager!'],['What should I see here? The Rathausplatz? Wonderful!']]},
+{id:'hip',model:'SK_Character_Male_Jacket',name:'Jonas',skin:'#f1c7a0',shirt:'#c9a66b',pitch:.95,rate:1,vmax:60,fan:0,brake:-5,drift:-4,crash:-12,talk:2,pat:1,
+ radio:{chill:2,rock:.8,off:0,techno:-.3,schlager:-2},
+ hairSvg:'<path d="M64 33 Q64 17 80 17 Q96 17 96 33Z" fill="#3d8b6e" stroke="#111" stroke-width="2.5"/>',
+ before:'<path d="M65 43 Q67 61 80 61 Q93 61 95 43 Q89 54 80 54 Q71 54 65 43Z" fill="#7a4b2a" stroke="#111" stroke-width="2"/>',
+ L:{hi:['Hey. Zum {d}, bitte. Hätte auch Rad fahren können, aber egal.','Servus. {d}, wenn das passt.'],fast:['Bro, chill mal.'],brake:['Meine Hafermilch!'],crash:['Okay, das war jetzt nicht so achtsam.'],drift:['Puh. Bisschen viel Energie gerade.'],like:['Oh, schöner Sender. Sehr entspannt.'],hate:['Kannst du das bitte wechseln? Schlager geht gar nicht.'],happy:['Gute Vibes hier drin.'],slow:['Passt schon. Entschleunigung.'],bye:['Danke dir, Rest ist für dich.'],bad:['Hm. Kein gutes Karma.']},
+ chat:[['Ich mach gerade was mit Medien. So Podcast.'],['Chill Wave ist der einzige Sender, den man hören kann.'],['Die alte Lagerhalle am Hafen wird bald Coworking. Wild, oder?']]}
+];
+/* Sprechtexte: IDs passen zu den ElevenLabs-Dateien in assets/voice/<id>.mp3 */
+const LINES={"oma": {"hi": [["oma_hi_01", "Grüß Gott! Fahren Sie mich bitte dorthin, aber schön gemütlich, ja?"], ["oma_hi_02", "Ach, wie nett, ein Taxi! Hier ist die Adresse, junger Mann."], ["oma_hi_03", "Guten Tag. Ich hab nicht viel Zeit, aber rasen müssen Sie auch nicht."], ["oma_hi_04", "Endlich! Ich stehe hier schon eine Ewigkeit. Bitte zu dieser Adresse."], ["oma_hi_05", "Hallo, mein Lieber. Ich setze mich hinten hin, da ist es sicherer."], ["oma_hi_06", "Grüß Gott. Mein Enkel hat gesagt, Taxi ist praktischer als Bus. Mal sehen."], ["oma_hi_07", "So, die Tasche nehme ich mit nach hinten. Da drin sind Eier."], ["oma_hi_08", "Ach, Sie sind aber jung! Haben Sie überhaupt schon einen Führerschein?"]], "fast": [["oma_fast_01", "Junger Mann, das ist keine Rennbahn!"], ["oma_fast_02", "Nicht so schnell, mir wird ganz schwindelig!"], ["oma_fast_03", "Langsam! Ich will heute noch Kuchen essen!"], ["oma_fast_04", "Um Himmels willen, bremsen Sie doch mal!"], ["oma_fast_05", "So schnell ist mein Mann nicht mal gefahren, als ich die Wehen hatte!"], ["oma_fast_06", "Ich sehe die Häuser nur noch vorbeifliegen!"]], "brake": [["oma_brake_01", "Huch! Mein Hut!"], ["oma_brake_02", "Ojemine, meine Eier!"], ["oma_brake_03", "Na hören Sie mal!"], ["oma_brake_04", "Mein Gebiss!"], ["oma_brake_05", "Vorsicht, ich bin aus Porzellan!"], ["oma_brake_06", "Uff! Das war knapp."]], "crash": [["oma_crash_01", "Ach du lieber Himmel!"], ["oma_crash_02", "Das erzähle ich Ihrer Mutter!"], ["oma_crash_03", "Mein Herz! Mein armes Herz!"], ["oma_crash_04", "Haben Sie das Auto nicht gesehen?"], ["oma_crash_05", "Ich steige gleich aus, das sage ich Ihnen!"], ["oma_crash_06", "Na, das gibt aber eine Beule."]], "drift": [["oma_drift_01", "Heilige Mutter Gottes!"], ["oma_drift_02", "Wir fahren ja seitwärts!"], ["oma_drift_03", "Was machen Sie denn da? Das ist doch kein Karussell!"], ["oma_drift_04", "Mir ist ganz schlecht."], ["oma_drift_05", "Das hab ich zuletzt auf dem Volksfest erlebt."]], "like": [["oma_like_01", "Ach, das ist mein Lied! Lauter, bitte!"], ["oma_like_02", "Herrlich, das hab ich auf meiner Hochzeit getanzt."], ["oma_like_03", "Das ist schöne Musik. Nicht so ein Gedudel."], ["oma_like_04", "Da wird einem gleich warm ums Herz."], ["oma_like_05", "Lassen Sie das an, bitte."]], "hate": [["oma_hate_01", "Was ist das für ein Krach? Machen Sie das aus!"], ["oma_hate_02", "Davon kriege ich Kopfschmerzen."], ["oma_hate_03", "Ist das Musik oder ist der Motor kaputt?"], ["oma_hate_04", "Bitte etwas anderes, das hält ja keiner aus."], ["oma_hate_05", "Junger Mann, das ist doch keine Musik."]], "happy": [["oma_happy_01", "Sie fahren aber schön, junger Mann."], ["oma_happy_02", "So eine angenehme Fahrt hatte ich lange nicht."], ["oma_happy_03", "Ihre Mutter kann stolz auf Sie sein."], ["oma_happy_04", "Sie bekommen nachher ein Bonbon."], ["oma_happy_05", "Das ist ja wie im Fernsehsessel hier."], ["oma_happy_06", "Sie sind viel besser als der Busfahrer."]], "slow": [["oma_slow_01", "Wir kommen schon noch an. Keine Eile."], ["oma_slow_02", "Nanu, sind wir schon da? Nein? Na gut."], ["oma_slow_03", "Ich hab Zeit, ich bin in Rente."], ["oma_slow_04", "Sie fahren ja wie mein Mann. Gott hab ihn selig."], ["oma_slow_05", "Die Uhr tickt, aber ich bin geduldig."], ["oma_slow_06", "Hoffentlich ist der Kuchen nicht schon weg."]], "bye": [["oma_bye_01", "Hier, und der Rest ist für Sie. Kaufen Sie sich was Schönes."], ["oma_bye_02", "Danke, mein Lieber. Passen Sie gut auf sich auf."], ["oma_bye_03", "So, da wären wir. Grüßen Sie Ihre Mutter."], ["oma_bye_04", "Vielen Dank! Sie waren sehr freundlich."], ["oma_bye_05", "Stimmt so. Und essen Sie mal was Ordentliches."], ["oma_bye_06", "Danke schön. Ich ruf Sie wieder an."]], "bad": [["oma_bad_01", "Na, das war ja eine Zumutung."], ["oma_bad_02", "Ich fahre nächstes Mal wieder Bus."], ["oma_bad_03", "Trinkgeld gibt es heute keins."], ["oma_bad_04", "Ihnen sollte man den Führerschein wegnehmen."], ["oma_bad_05", "Ich beschwere mich bei Ihrer Zentrale."]], "muse": [["oma_muse_01", "Früher war hier alles Wiese."], ["oma_muse_02", "Mein Enkel will auch Taxifahrer werden. Oder Influencer, was immer das ist."], ["oma_muse_03", "Haben Sie schon gegessen? Sie sehen so blass aus."], ["oma_muse_04", "Der Bäcker an der Ecke war früher viel besser."], ["oma_muse_05", "Ich war heute schon beim Arzt, auf dem Markt und bei der Post. Sie sind meine letzte Station."], ["oma_muse_06", "Mein Mann ist auch Taxi gefahren. Zweiunddreißig Jahre lang."]], "chat0": [["oma_chat0_01", "Ach, das Wetter ist ja wieder launisch. Mein Knie hat es schon gestern gewusst."], ["oma_chat0_02", "Ich besuche heute meine Schwester. Wir streiten uns seit fünfzig Jahren und lieben uns trotzdem."], ["oma_chat0_03", "Wissen Sie, das Schönste im Alter ist, dass man sagen darf, was man denkt."], ["oma_chat0_04", "Mein Enkel schreibt mir jetzt immer mit so kleinen Bildchen. Ich verstehe kein Wort."]], "chat1": [["oma_chat1_01", "Spielen Sie doch Schlager, da wird einem warm ums Herz."], ["oma_chat1_02", "Am liebsten hab ich die alten Lieder. Die neuen sind so laut."], ["oma_chat1_03", "Musik ist schön, aber bitte nicht so laut, ja?"], ["oma_chat1_04", "Früher haben wir noch richtig getanzt. Mit Anfassen!"]], "chat2": [["oma_chat2_01", "In der Altstadt gibt es die beste Bäckerei. Bäckerei Krume, merken Sie sich das!"], ["oma_chat2_02", "Gehen Sie mal ins Stadtmuseum. Da hängt ein Foto von mir als junges Mädchen."], ["oma_chat2_03", "Am Marktplatz gibt es samstags frische Erdbeeren. Aber früh kommen!"], ["oma_chat2_04", "Der Uhrturm geht seit Jahren falsch. Keiner traut sich, ihn zu reparieren."]]}, "boss": {"hi": [["boss_hi_01", "Zur Adresse hier. Ich habe in zwölf Minuten ein Meeting. Los!"], ["boss_hi_02", "Schnell. Geld spielt keine Rolle."], ["boss_hi_03", "Taxi! Endlich. Fahren Sie, ich erkläre unterwegs nichts."], ["boss_hi_04", "Guten Tag. Ich bin spät dran, also bitte keine Umwege."], ["boss_hi_05", "Einsteigen, anschnallen, losfahren. In dieser Reihenfolge, aber zügig."], ["boss_hi_06", "Ich zahle doppelt, wenn wir pünktlich sind."], ["boss_hi_07", "Bitte direkt hin. Ich habe einen Termin mit dem Vorstand."], ["boss_hi_08", "Fahren Sie einfach. Ich telefoniere."]], "fast": [["boss_fast_01", "Gut so, Gas geben!"], ["boss_fast_02", "Genau so. Zeit ist Geld."], ["boss_fast_03", "Endlich mal jemand, der fahren kann."], ["boss_fast_04", "Weiter so, die Ampel schaffen wir noch."], ["boss_fast_05", "Sehr gut. Ich mag Leute, die liefern."], ["boss_fast_06", "Ja! So fährt ein Profi."]], "brake": [["boss_brake_01", "Hey! Mein Kaffee!"], ["boss_brake_02", "Vorsicht, mein Laptop!"], ["boss_brake_03", "Was soll das denn?"], ["boss_brake_04", "Mein Hemd! Das war frisch gebügelt."], ["boss_brake_05", "Na bravo."], ["boss_brake_06", "Geht das auch weicher?"]], "crash": [["boss_crash_01", "Wenn mein Anzug was abbekommt, verklage ich Sie!"], ["boss_crash_02", "Sind Sie wahnsinnig?"], ["boss_crash_03", "Das ist ein Firmenwagen, oder? Hoffentlich."], ["boss_crash_04", "Ich habe gleich eine Präsentation, und jetzt das!"], ["boss_crash_05", "Das zahlt Ihre Versicherung, nicht ich."], ["boss_crash_06", "Unglaublich. Einfach unglaublich."]], "drift": [["boss_drift_01", "Sind wir hier im Actionfilm?"], ["boss_drift_02", "Interessanter Fahrstil. Sehr riskant."], ["boss_drift_03", "Das notiere ich mir für meine Bewertung."], ["boss_drift_04", "Okay, das war beeindruckend. Aber lassen Sie das."], ["boss_drift_05", "Ich habe Aktien in Reifen. Machen Sie ruhig weiter."]], "like": [["boss_like_01", "Endlich Ruhe. Danke."], ["boss_like_02", "Gut. So kann ich nachdenken."], ["boss_like_03", "Perfekt, so kann ich telefonieren."], ["boss_like_04", "Stille ist das teuerste Gut der Welt."], ["boss_like_05", "Danke. Sie verstehen das Geschäft."]], "hate": [["boss_hate_01", "Machen Sie das bitte aus, ich muss telefonieren."], ["boss_hate_02", "Das stört. Ausmachen."], ["boss_hate_03", "Ich zahle nicht für Lärm."], ["boss_hate_04", "Wer hört denn so was freiwillig?"], ["boss_hate_05", "Bitte leiser. Viel leiser. Am besten aus."]], "happy": [["boss_happy_01", "Sie sind gut. Haben Sie eine Visitenkarte?"], ["boss_happy_02", "Effizient. Das gefällt mir."], ["boss_happy_03", "Sie würden in meiner Firma Karriere machen."], ["boss_happy_04", "Sehr professionell. Ich empfehle Sie weiter."], ["boss_happy_05", "So stelle ich mir Service vor."], ["boss_happy_06", "Ich ändere meine Meinung über Taxis."]], "slow": [["boss_slow_01", "Geht das auch schneller? Zeit ist Geld!"], ["boss_slow_02", "Ich zahle nicht fürs Rumstehen!"], ["boss_slow_03", "Mein Meeting fängt ohne mich an."], ["boss_slow_04", "Fahren Sie Ihre Oma spazieren oder mich?"], ["boss_slow_05", "Jede Minute kostet mich ein Vermögen."], ["boss_slow_06", "Ich hätte laufen sollen."]], "bye": [["boss_bye_01", "Stimmt so. Gute Arbeit."], ["boss_bye_02", "Hier. Die Quittung brauche ich nicht."], ["boss_bye_03", "Danke. Pünktlich, so muss das sein."], ["boss_bye_04", "Behalten Sie den Rest."], ["boss_bye_05", "Gut gefahren. Bis zum nächsten Mal."], ["boss_bye_06", "Danke. Ich muss rennen."]], "bad": [["boss_bad_01", "Unfassbar. Das gibt eine Beschwerde."], ["boss_bad_02", "Das war das letzte Mal."], ["boss_bad_03", "Ich buche ab jetzt nur noch Limousinen."], ["boss_bad_04", "Ihren Namen merke ich mir."], ["boss_bad_05", "Kein Trinkgeld. Und keine Empfehlung."]], "muse": [["boss_muse_01", "Ja, ich bin gleich da. Nein, fangen Sie nicht ohne mich an."], ["boss_muse_02", "Die Zahlen für das dritte Quartal sind eine Katastrophe."], ["boss_muse_03", "Wissen Sie, was ich in einer Stunde verdiene? Lieber nicht."], ["boss_muse_04", "Ich habe seit drei Tagen nicht richtig geschlafen."], ["boss_muse_05", "Hallo? Hallo? Das Netz hier ist eine Zumutung."], ["boss_muse_06", "Die Neustadt gehört bald zur Hälfte meiner Firma."]], "chat0": [["boss_chat0_01", "Smalltalk? Ich bezahle Sie fürs Fahren, nicht fürs Reden."], ["boss_chat0_02", "Das Wetter ist mir egal, ich sitze den ganzen Tag im Büro."], ["boss_chat0_03", "Wie läuft das Geschäft? Taxi ist doch ein sterbender Markt, oder?"], ["boss_chat0_04", "Kurz gesagt: viel Arbeit, wenig Urlaub, gutes Gehalt."]], "chat1": [["boss_chat1_01", "Musik? Am liebsten gar keine."], ["boss_chat1_02", "Wenn schon Musik, dann etwas Ruhiges."], ["boss_chat1_03", "Ich höre nur Wirtschaftsnachrichten."], ["boss_chat1_04", "Machen Sie, was Sie wollen, solange ich telefonieren kann."]], "chat2": [["boss_chat2_01", "Die Sky Lounge oben im Bankenturm. Teuer, aber jeden Cent wert."], ["boss_chat2_02", "Investieren Sie in Immobilien am Hafen. Das ist mein Tipp."], ["boss_chat2_03", "Gehen Sie nie in die Kongresshalle, wenn dort eine Messe ist."], ["boss_chat2_04", "Das Restaurant im Rathaus ist überbewertet. Sagen Sie es nicht weiter."]]}, "kev": {"hi": [["kev_hi_01", "Yo! Da hin, Digga! Und gib Gas!"], ["kev_hi_02", "Ey Taxi! Da lang, aber mit Stil!"], ["kev_hi_03", "Moin, Bruder! Fahr los, ich bin spät dran!"], ["kev_hi_04", "Ey, geiles Taxi. Haste Musik? Los gehts!"], ["kev_hi_05", "Bruder, bring mich hin, aber nicht wie ein Rentner!"], ["kev_hi_06", "Yo, Chef! Volle Kanne zur Adresse, okay?"], ["kev_hi_07", "Na, alles klar? Ich zeig dir den Weg, aber du bist eh der Profi."], ["kev_hi_08", "Taxi! Sehr gut. Mein Akku ist leer und mein Bus ist weg."]], "fast": [["kev_fast_01", "JAAA! Volle Kanne!"], ["kev_fast_02", "Schneller, Bruder, schneller!"], ["kev_fast_03", "Das ist krass! Weiter so!"], ["kev_fast_04", "Ey, wie im Videospiel!"], ["kev_fast_05", "Gib ihm! Gib ihm!"], ["kev_fast_06", "Bruder, du bist ein Tier!"]], "brake": [["kev_brake_01", "Uuuh, krass!"], ["kev_brake_02", "Boah, Bremse des Todes!"], ["kev_brake_03", "Ey, mein Handy ist runtergefallen!"], ["kev_brake_04", "Whoa, Schleudertrauma!"], ["kev_brake_05", "Alter, nice!"], ["kev_brake_06", "Okay, okay!"]], "crash": [["kev_crash_01", "Boah, Alter! Das war krass!"], ["kev_crash_02", "Ey, das filmt doch hoffentlich keiner!"], ["kev_crash_03", "Bruder, was war das?"], ["kev_crash_04", "Ich glaub, das gibt Ärger."], ["kev_crash_05", "Haha, Stoßstange ade!"], ["kev_crash_06", "Uff, das hat gerummst!"]], "drift": [["kev_drift_01", "Was für ein Drift! Ehrenmann!"], ["kev_drift_02", "Bruder! Das muss ich posten!"], ["kev_drift_03", "Seitwärts, Alter! Wie in Tokio!"], ["kev_drift_04", "Noch mal! Noch mal!"], ["kev_drift_05", "Du bist kein Taxifahrer, du bist ein Rennfahrer!"]], "like": [["kev_like_01", "DAS ist mein Track! Aufdrehen!"], ["kev_like_02", "Ey, lauter, Bruder!"], ["kev_like_03", "Der Beat ist krank!"], ["kev_like_04", "Ja, genau das! Lass laufen!"], ["kev_like_05", "Bruder, du hast Geschmack!"]], "hate": [["kev_hate_01", "Was ist das für Opa-Musik? Mach was anderes!"], ["kev_hate_02", "Ey, bitte nicht. Echt nicht."], ["kev_hate_03", "Bruder, damit schläft man ein."], ["kev_hate_04", "Das ist nicht dein Ernst, oder?"], ["kev_hate_05", "Mach weg, mach weg, mach weg!"]], "happy": [["kev_happy_01", "Bester Taxifahrer der Stadt, ich schwör!"], ["kev_happy_02", "Du bist ein Ehrenmann, Bruder."], ["kev_happy_03", "Ich nehm nur noch dich!"], ["kev_happy_04", "Bruder, wir sollten zusammen ein Auto tunen."], ["kev_happy_05", "Fünf Sterne, Digga. Mindestens."], ["kev_happy_06", "Das ist der beste Tag seit langem."]], "slow": [["kev_slow_01", "Fährst du oder schläfst du?"], ["kev_slow_02", "Ey, meine Oma fährt schneller!"], ["kev_slow_03", "Bruder, das Gaspedal ist rechts."], ["kev_slow_04", "Ich werd hier noch alt."], ["kev_slow_05", "Läuft das Ding mit Batterie oder was?"], ["kev_slow_06", "Komm schon, bisschen Action!"]], "bye": [["kev_bye_01", "Hier, Bruder, Rest ist für dich!"], ["kev_bye_02", "Danke, Digga! Bis zum nächsten Mal!"], ["kev_bye_03", "Ehrenmann! Stimmt so!"], ["kev_bye_04", "Bruder, du bist der Beste. Ciao!"], ["kev_bye_05", "Geile Fahrt! Ich folg dir jetzt."], ["kev_bye_06", "Yo, danke! Wir sehen uns!"]], "bad": [["kev_bad_01", "Voll lame, Digga."], ["kev_bad_02", "Nee, Bruder. Das war nix."], ["kev_bad_03", "Ein Stern. Und der ist geschenkt."], ["kev_bad_04", "Nächstes Mal nehm ich den Roller."], ["kev_bad_05", "Cringe, Alter. Richtig cringe."]], "muse": [["kev_muse_01", "Ich geh heute feiern, Club Velvet. Kommste mit?"], ["kev_muse_02", "Mein Kumpel hat ein Auto mit Unterbodenbeleuchtung. Krass, oder?"], ["kev_muse_03", "Ey, kennst du den Imbiss Zum Dicken? Beste Currywurst der Stadt."], ["kev_muse_04", "Ich mach bald meinen Führerschein. Dann fahr ich selber."], ["kev_muse_05", "Wie viel verdient man so als Taxifahrer? Frag für einen Freund."], ["kev_muse_06", "Bruder, die Stadt ist nachts viel geiler."]], "chat0": [["kev_chat0_01", "Läuft, Bruder! Heute ist Freitag, und ich hab Geld."], ["kev_chat0_02", "Ich chill eigentlich nur. Und zocke. Und chill."], ["kev_chat0_03", "Meine Ex hat mir gerade geschrieben. Ich antworte nicht. Oder doch?"], ["kev_chat0_04", "Bruder, du bist echt entspannt für einen Taxifahrer."]], "chat1": [["kev_chat1_01", "Techno, Bruder! Oder Rock. Hauptsache laut!"], ["kev_chat1_02", "Alles mit Bass ist gut."], ["kev_chat1_03", "Schlager geht gar nicht, ich schwör."], ["kev_chat1_04", "Dreh auf, bis die Scheiben wackeln!"]], "chat2": [["kev_chat2_01", "Im Kiez gibts den Imbiss Zum Dicken. Beste Currywurst."], ["kev_chat2_02", "Spielhalle Jackpot, Bruder. Da hab ich mal fünfzig Euro gewonnen."], ["kev_chat2_03", "Club Velvet am Freitag. Danach weißt du nicht mehr, wie du heißt."], ["kev_chat2_04", "Am Hafen kannst du nachts gut rumfahren. Keiner da."]]}, "tour": {"hi": [["tour_hi_01", "Hello! To this address, please! Äh, bitte!"], ["tour_hi_02", "Oh, a taxi! Wonderful! This address, ja?"], ["tour_hi_03", "Good afternoon! I have the address on my phone, look!"], ["tour_hi_04", "Hello there! I hope you speak a little English?"], ["tour_hi_05", "Taxi! Lovely! My first taxi in Brückstadt!"], ["tour_hi_06", "Hi! Is this the right taxi? Yes? Brilliant!"], ["tour_hi_07", "Hello! Please take me here. Danke schön!"], ["tour_hi_08", "Oh, hello! My wife is waiting, so not too slow, please."]], "fast": [["tour_fast_01", "Oh my god, slow down, please!"], ["tour_fast_02", "Is there no speed limit here?"], ["tour_fast_03", "Goodness, this is faster than the Autobahn!"], ["tour_fast_04", "Please, I have a weak heart!"], ["tour_fast_05", "Whoa, whoa, whoa!"], ["tour_fast_06", "Is this how everyone drives in Germany?"]], "brake": [["tour_brake_01", "Whoa! Easy!"], ["tour_brake_02", "Oh dear!"], ["tour_brake_03", "Blimey!"], ["tour_brake_04", "My camera!"], ["tour_brake_05", "Gosh, that was sudden!"], ["tour_brake_06", "Oops!"]], "crash": [["tour_crash_01", "Bloody hell!"], ["tour_crash_02", "Was that our fault?"], ["tour_crash_03", "Oh no, oh no, oh no!"], ["tour_crash_04", "I hope my insurance covers this!"], ["tour_crash_05", "That is going on the internet!"], ["tour_crash_06", "Is everyone alright?"]], "drift": [["tour_drift_01", "Is this normal in Germany?"], ["tour_drift_02", "Like in the movies!"], ["tour_drift_03", "Oh my, we are sideways!"], ["tour_drift_04", "Brilliant! Absolutely mental!"], ["tour_drift_05", "Please do not do that again!"]], "like": [["tour_like_01", "Oh, I love this! Very German!"], ["tour_like_02", "Lovely music!"], ["tour_like_03", "This is brilliant, turn it up!"], ["tour_like_04", "Ah, this reminds me of my holidays!"], ["tour_like_05", "What is this song? I must buy it!"]], "hate": [["tour_hate_01", "Hmm. Interesting music."], ["tour_hate_02", "Could we have something else, perhaps?"], ["tour_hate_03", "This is a bit loud for me."], ["tour_hate_04", "Oh dear, is this popular here?"], ["tour_hate_05", "Not really my cup of tea."]], "happy": [["tour_happy_01", "Lovely city, lovely driver!"], ["tour_happy_02", "This is the best taxi ride of my life!"], ["tour_happy_03", "You are a very good driver, thank you!"], ["tour_happy_04", "Wonderful! I will tell all my friends!"], ["tour_happy_05", "Such a nice view from here!"], ["tour_happy_06", "Germany is fantastic!"]], "slow": [["tour_slow_01", "No hurry, I enjoy the view."], ["tour_slow_02", "Are we there yet? Just asking."], ["tour_slow_03", "Take your time, but my wife is waiting."], ["tour_slow_04", "Is this the scenic route?"], ["tour_slow_05", "Oh, look at that building! Very nice."], ["tour_slow_06", "We are a bit slow, no?"]], "bye": [["tour_bye_01", "Thank you so much! Danke schön!"], ["tour_bye_02", "Here you go! Keep the change!"], ["tour_bye_03", "Wonderful ride! Auf Wiedersehen!"], ["tour_bye_04", "Cheers, mate! Thank you!"], ["tour_bye_05", "Danke! Did I say that right?"], ["tour_bye_06", "Brilliant! Thank you very much!"]], "bad": [["tour_bad_01", "Hmm. I will write a review."], ["tour_bad_02", "That was not very nice."], ["tour_bad_03", "I think I will walk next time."], ["tour_bad_04", "Not quite what I expected."], ["tour_bad_05", "Oh dear. One star, I am afraid."]], "muse": [["tour_muse_01", "I am from Manchester! First time in Brückstadt."], ["tour_muse_02", "Do you know a good place for sausages? Wurst?"], ["tour_muse_03", "The buildings here are so colourful!"], ["tour_muse_04", "My wife wants to see the harbour. I want to see the beer."], ["tour_muse_05", "How do you say thank you again? Danke? Yes!"], ["tour_muse_06", "Is it always this busy here?"]], "chat0": [["tour_chat0_01", "I am from Manchester! First time in Brückstadt. Very nice!"], ["tour_chat0_02", "The weather is better than at home. That is not difficult."], ["tour_chat0_03", "My wife and I are here for our anniversary. Thirty years!"], ["tour_chat0_04", "Your English is much better than my German!"]], "chat1": [["tour_chat1_01", "Do you have Schlager? I love Schlager!"], ["tour_chat1_02", "I like everything. Except bagpipes."], ["tour_chat1_03", "Play something typically German, please!"], ["tour_chat1_04", "In England we have the Beatles. What do you have?"]], "chat2": [["tour_chat2_01", "What should I see here? The Rathausplatz? Wonderful!"], ["tour_chat2_02", "Is the fish market good? I love fish and chips."], ["tour_chat2_03", "Where can I buy a souvenir? Something with the bridge on it?"], ["tour_chat2_04", "Is the old theatre open tonight? We love theatre."]]}, "hip": {"hi": [["hip_hi_01", "Hey. Da hin, bitte. Hätte auch Rad fahren können, aber egal."], ["hip_hi_02", "Servus. Hier die Adresse, wenn das passt."], ["hip_hi_03", "Hi. Kurze Frage: Ist das ein Elektroauto? Nein? Okay, schade."], ["hip_hi_04", "Hallo. Ich hab heute einen Pitch, also bitte entspannt fahren."], ["hip_hi_05", "Hey du. Fahr einfach, ich bin nicht im Stress."], ["hip_hi_06", "Moin. Ich bin Jonas. Wir duzen uns, oder?"], ["hip_hi_07", "Servus. Kann ich das Fenster ein bisschen aufmachen?"], ["hip_hi_08", "Hey! Ich hab dich in der App gar nicht gesehen. Egal, los."]], "fast": [["hip_fast_01", "Bro, chill mal."], ["hip_fast_02", "Ey, langsam, mein Hafer-Latte!"], ["hip_fast_03", "Puh, das ist mir zu viel Tempo gerade."], ["hip_fast_04", "Wir müssen nicht rasen, ehrlich."], ["hip_fast_05", "Das ist nicht so achtsam, finde ich."], ["hip_fast_06", "Krass schnell. Bisschen too much."]], "brake": [["hip_brake_01", "Meine Hafermilch!"], ["hip_brake_02", "Oh, okay, wow."], ["hip_brake_03", "Mein Laptop, Alter!"], ["hip_brake_04", "Uff. Das war ruckig."], ["hip_brake_05", "Puh."], ["hip_brake_06", "Hoppla."]], "crash": [["hip_crash_01", "Okay, das war jetzt nicht so achtsam."], ["hip_crash_02", "Alter! Alles okay bei dir?"], ["hip_crash_03", "Das war heftig. Ich brauch kurz einen Moment."], ["hip_crash_04", "Ich glaube, das Universum will mir was sagen."], ["hip_crash_05", "Shit. Ist was kaputt?"], ["hip_crash_06", "Mega unentspannt gerade."]], "drift": [["hip_drift_01", "Puh. Bisschen viel Energie gerade."], ["hip_drift_02", "Was war das denn?"], ["hip_drift_03", "Ich bin eher so Team gerade aus."], ["hip_drift_04", "Okay, Respekt. Aber bitte nicht noch mal."], ["hip_drift_05", "Das ist so gar nicht nachhaltig für die Reifen."]], "like": [["hip_like_01", "Oh, schöner Sender. Sehr entspannt."], ["hip_like_02", "Das ist genau mein Vibe."], ["hip_like_03", "Lass das laufen, das ist gut."], ["hip_like_04", "Sehr nice. Das hör ich beim Arbeiten."], ["hip_like_05", "Ah, das kenn ich aus meiner Playlist."]], "hate": [["hip_hate_01", "Kannst du das bitte wechseln? Schlager geht gar nicht."], ["hip_hate_02", "Hm, nicht so meins."], ["hip_hate_03", "Das ist mir ein bisschen zu aggressiv."], ["hip_hate_04", "Kannst du was Ruhigeres machen?"], ["hip_hate_05", "Ehrlich gesagt tut das ein bisschen weh."]], "happy": [["hip_happy_01", "Gute Vibes hier drin."], ["hip_happy_02", "Du fährst echt angenehm."], ["hip_happy_03", "Ich fühl mich voll entspannt."], ["hip_happy_04", "Das ist die beste Fahrt seit Wochen."], ["hip_happy_05", "Danke, dass du so ruhig fährst."], ["hip_happy_06", "Ich geb dir fünf Sterne, versprochen."]], "slow": [["hip_slow_01", "Passt schon. Entschleunigung."], ["hip_slow_02", "Langsam ist auch ein Lifestyle."], ["hip_slow_03", "Ich komm schon nicht zu spät. Oder?"], ["hip_slow_04", "Mit dem Rad wär ich jetzt schon da, aber okay."], ["hip_slow_05", "Alles gut, ich mach so lange Atemübungen."], ["hip_slow_06", "Ist hier Stau oder fährst du einfach so?"]], "bye": [["hip_bye_01", "Danke dir, Rest ist für dich."], ["hip_bye_02", "Mach es gut, Bro."], ["hip_bye_03", "Merci! Schönen Tag dir noch."], ["hip_bye_04", "Danke. War voll angenehm."], ["hip_bye_05", "Stimmt so. Bleib entspannt."], ["hip_bye_06", "Ciao! Ich empfehl dich weiter."]], "bad": [["hip_bad_01", "Hm. Kein gutes Karma."], ["hip_bad_02", "Das war echt stressig."], ["hip_bad_03", "Nächstes Mal nehm ich das Lastenrad."], ["hip_bad_04", "Ich muss das erst mal verarbeiten."], ["hip_bad_05", "Sorry, aber das war nicht gut."]], "muse": [["hip_muse_01", "Ich mach gerade was mit Medien. So Podcast."], ["hip_muse_02", "Kennst du das Café am Hafen? Die haben Hafermilch in drei Sorten."], ["hip_muse_03", "Ich überleg, nach Lissabon zu ziehen. Alle ziehen nach Lissabon."], ["hip_muse_04", "Mein Mitbewohner hat jetzt einen Sauerteig. Der heißt Kevin."], ["hip_muse_05", "Ich trink seit einem Monat keinen Kaffee mehr. Also fast keinen."], ["hip_muse_06", "Taxifahren ist eigentlich voll analog. Mag ich."]], "chat0": [["hip_chat0_01", "Mir gehts gut. Bisschen müde vom Yoga."], ["hip_chat0_02", "Ich mach gerade was mit Medien. So Podcast. Über Podcasts."], ["hip_chat0_03", "Ich hab heute ein Vorstellungsgespräch. Bei einem Start-up für Hafermilch."], ["hip_chat0_04", "Das Wetter ist perfekt für einen Spaziergang am Wasser."]], "chat1": [["hip_chat1_01", "Chill Wave ist der einzige Sender, den man hören kann."], ["hip_chat1_02", "Am liebsten Indie. Oder irgendwas mit Synthies."], ["hip_chat1_03", "Rock geht auch, wenn er nicht zu laut ist."], ["hip_chat1_04", "Schlager nur ironisch. Und auch dann eher nicht."]], "chat2": [["hip_chat2_01", "Die alte Lagerhalle am Hafen wird bald Coworking. Wild, oder?"], ["hip_chat2_02", "Im Kiez gibt es einen veganen Imbiss. Viel besser als er klingt."], ["hip_chat2_03", "Geh mal abends an die Palmenpromenade. Sonnenuntergang dort ist magisch."], ["hip_chat2_04", "Der Flohmarkt am Sonntag beim Fischmarkt ist ein Geheimtipp."]]}, "zen": {"dispatch_Altstadt": [["zen_altstadt_01", "Zentrale an Taxi eins: Kundschaft in der Altstadt. Bitte abholen."], ["zen_altstadt_02", "Taxi eins, bitte kommen. Fahrgast wartet in der Altstadt."], ["zen_altstadt_03", "Neuer Auftrag in der Altstadt. Der Kunde steht schon bereit."]], "dispatch_Kiez": [["zen_kiez_01", "Zentrale an Taxi eins: Kundschaft im Kiez. Bitte abholen."], ["zen_kiez_02", "Taxi eins, Fahrgast im Kiez. Bitte zügig."], ["zen_kiez_03", "Neuer Auftrag im Kiez. Augen offen halten."]], "dispatch_Downtown": [["zen_downtown_01", "Zentrale an Taxi eins: Kundschaft in Downtown. Bitte abholen."], ["zen_downtown_02", "Taxi eins, Auftrag in Downtown. Der Kunde hat es eilig."], ["zen_downtown_03", "Neuer Auftrag in Downtown, zwischen den Hochhäusern."]], "dispatch_Hafen": [["zen_hafen_01", "Zentrale an Taxi eins: Kundschaft am Hafen. Bitte abholen."], ["zen_hafen_02", "Taxi eins, Fahrgast wartet am Hafen."], ["zen_hafen_03", "Neuer Auftrag am Hafen. Achtung, viele Lastwagen unterwegs."]]}};
+for(const t of TYPES){const G=LINES[t.id];t.L={};for(const k in G)if(!k.startsWith('chat'))t.L[k]=G[k];t.chat=[G.chat0,G.chat1,G.chat2];}
+const bags={};function draw(key,arr){let b=bags[key];if(!b||!b.length){b=bags[key]=arr.map((_,i)=>i);for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}if(b.length>1&&b[b.length-1]===bags[key+'#'])b.unshift(b.pop());}const i=b.pop();bags[key+'#']=i;return arr[i];}
+function faceSVG(t,m){
+ if(!t)return'<rect x="38" y="32" width="84" height="34" rx="10" fill="#7a5c48" stroke="#111" stroke-width="3"/><rect x="48" y="18" width="64" height="22" rx="8" fill="#8d6b55" stroke="#111" stroke-width="3"/>';
+ const mouth=m>66?'M70 49 Q80 59 90 49':m>33?'M71 52 L89 52':'M70 56 Q80 46 90 56';
+ const brow=m<33?'<path d="M65 31 L76 35 M95 31 L84 35" stroke="#111" stroke-width="3" stroke-linecap="round"/>':'';
+ return`<rect x="54" y="54" width="52" height="16" rx="7" fill="${t.shirt}" stroke="#111" stroke-width="3"/><circle cx="80" cy="40" r="16" fill="${t.skin}" stroke="#111" stroke-width="3"/>${t.hairSvg}${t.before||''}<circle cx="74" cy="39" r="2.5" fill="#111"/><circle cx="86" cy="39" r="2.5" fill="#111"/>${brow}<path d="${mouth}" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/>${t.after||''}`;}
+
+
+/* ---------- Audio und Radio ---------- */
+let AC=null,radioG,sfxG,dist,noise,engO,engO2,engG,engF;
+/* Live-Radio: echte Internetsender, gefunden über das offene Verzeichnis radio-browser.info */
+const ST=[{id:'rock',name:'Rock FM',q:['name=ROCK ANTENNE&name_exact=true','name=Rock Antenne','tag=rock&countrycode=DE']},
+ {id:'schlager',name:'Schlager',q:['name=Schlager Radio','tag=schlager&countrycode=DE']},
+ {id:'techno',name:'Club 909',q:['name=sunshine live','tag=techno&countrycode=DE','tag=dance&countrycode=DE']},
+ {id:'chill',name:'Chill Wave',q:['name=ANTENNE BAYERN Chillout','tag=chillout&countrycode=DE','tag=chillout']},
+ {id:'off',name:'Radio aus'}];
+const RB=['https://de1.api.radio-browser.info','https://de2.api.radio-browser.info','https://nl1.api.radio-browser.info','https://at1.api.radio-browser.info','https://all.api.radio-browser.info'];
+async function rbGet(q){for(const h of RB){try{const c=new AbortController();const tm=setTimeout(()=>c.abort(),5000);const r=await fetch(h+'/json/stations/search?'+q,{signal:c.signal});clearTimeout(tm);if(r.ok)return await r.json();}catch(e){}}return[];}
+async function findStreams(st){if(st.urls||!st.q)return st.urls||[];let L=[];
+ for(const q of st.q){const r=await rbGet(encodeURI(q)+'&hidebroken=true&order=votes&reverse=true&limit=20');
+  L=L.concat(r.filter(x=>x.lastcheckok!==0&&/^https:/.test(x.url_resolved||'')&&/mp3|aac/i.test(x.codec||'')));if(L.length>=3)break;}
+ const seen=new Set();st.list=L.filter(x=>!seen.has(x.url_resolved)&&seen.add(x.url_resolved)).slice(0,6);st.urls=st.list.map(x=>x.url_resolved);return st.urls;}
+ST.forEach(st=>{st.ready=findStreams(st);});
+const radioEl=new Audio();radioEl.preload='none';let radVol=.6,stTry=0;
+radioEl.addEventListener('error',()=>{const st=ST[stI];if(st.urls&&stTry<st.urls.length-1){stTry++;playStream(st);}else if(st.id!=='off')toast('<b style="color:#fff">Sender gerade nicht erreichbar</b>');});
+function playStream(st){const u=st.urls[stTry];radioEl.src=u;radioEl.volume=radVol;const pr=radioEl.play();if(pr&&pr.catch)pr.catch(()=>{});
+ const real=st.list&&st.list[stTry]?st.list[stTry].name.trim():'';if(real)toast(`<b style="font-size:16px;color:#fff">📻 ${real.replace(/[<>&]/g,'')}</b>`);}
+let stI=0,seqT=0,step=0,bar=0,mel=74;
+const mtf=m=>440*Math.pow(2,(m-69)/12);
+function initAudio(){
+ AC=new(window.AudioContext||window.webkitAudioContext)();const master=AC.createGain();master.gain.value=.9;master.connect(AC.destination);
+ const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5200;lp.connect(master);radioG=AC.createGain();radioG.gain.value=.32;radioG.connect(lp);
+ sfxG=AC.createGain();sfxG.gain.value=.8;sfxG.connect(master);
+ dist=AC.createWaveShaper();const cu=new Float32Array(256);for(let i=0;i<256;i++){const x=i/128-1;cu[i]=Math.tanh(x*6);}dist.curve=cu;dist.connect(radioG);
+ noise=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const nd=noise.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+ engO=AC.createOscillator();engO.type='sawtooth';engO2=AC.createOscillator();engO2.type='square';engF=AC.createBiquadFilter();engF.type='lowpass';engF.frequency.value=380;engG=AC.createGain();engG.gain.value=.03;
+ engO.connect(engF);engO2.connect(engF);engF.connect(engG);engG.connect(sfxG);engO.start();engO2.start();
+ }
+function note(t,f,dur,type,vol,fc,dest){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ o.connect(g);let out=g;if(fc){const fl=AC.createBiquadFilter();fl.type='lowpass';fl.frequency.value=fc;g.connect(fl);out=fl;}out.connect(dest||radioG);o.start(t);o.stop(t+dur+.05);}
+function nz(t,vol,dur,hp,dest,lpF){const s=AC.createBufferSource();s.buffer=noise;const f=AC.createBiquadFilter();f.type=lpF?'lowpass':'highpass';f.frequency.value=lpF||hp;const g=AC.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(dest||radioG);s.start(t,Math.random()*.5);s.stop(t+dur+.02);}
+function kick(t){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.0001,t+.28);o.connect(g);g.connect(radioG);o.start(t);o.stop(t+.3);}
+function setStation(i){stI=(i+ST.length)%ST.length;const st=ST[stI];$('radN').textContent=st.name;if(AC)nz(AC.currentTime,.18,.3,500,sfxG);
+ stTry=0;if(st.id==='off'){radioEl.pause();radioEl.removeAttribute('src');}
+ else if(st.urls&&st.urls.length)playStream(st);
+ else{radioEl.pause();const my=stI;st.ready.then(u=>{if(stI!==my)return;if(u.length)playStream(st);else if(!window.__radioMsg){window.__radioMsg=1;toast('<b style="color:#fff;font-size:17px">Live-Radio nicht erreichbar</b><br><span style="color:#ddd;font-size:13px">Läuft nur auf der eigenen Webseite</span>');}});}
+ if(P){const v=P.t.radio[st.id]||0;setTimeout(()=>{if(!P)return;if(v>=1)line('like',true);else if(v<=-1)line('hate',true);},1600);}}
+function sfx(kind){if(!AC)return;const t=AC.currentTime;
+ if(kind==='crash'){nz(t,.9,.45,0,sfxG,700);note(t,70,.3,'sine',.6,null,sfxG);}
+ if(kind==='ding'){note(t,1320,.25,'sine',.25,null,sfxG);note(t+.12,1760,.35,'sine',.22,null,sfxG);}
+ if(kind==='coin'){[1568,2093,2637].forEach((f,i)=>note(t+i*.08,f,.25,'square',.06,4000,sfxG));}
+ if(kind==='horn'){note(t,392,.45,'square',.09,1500,sfxG);note(t,494,.45,'square',.08,1500,sfxG);}}
+
+let voiceOn=true,deV=null,enV=null;
+function pickV(){if(!window.speechSynthesis)return;const v=speechSynthesis.getVoices();deV=v.find(x=>/^de/i.test(x.lang))||null;enV=v.find(x=>/^en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;}
+if(window.speechSynthesis){pickV();speechSynthesis.onvoiceschanged=pickV;}
+function say(text,t){if(!voiceOn||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text),en=t&&t.en;u.lang=en?'en-GB':'de-DE';const v=en?enV:deV;if(v)u.voice=v;u.pitch=t?t.pitch:1;u.rate=t?t.rate:1.05;speechSynthesis.speak(u);}catch(e){}}
+
+/* ---------- HUD ---------- */
+let bubT=0;
+function bubble(name,text){$('bubN').textContent=name;$('bubT').textContent=text;const b=$('bub');b.classList.remove('on');void b.offsetWidth;b.classList.add('on');bubT=4.5;}
+/* Fahrgast-Stimmen (ElevenLabs, einmalig erzeugt): je Rolle eine Sammeldatei, Abschnitte laut voice.json */
+let VMAP=null;const VBUF={},vLoad={};let vSrc=null;
+fetch('assets/voice/voice.json').then(r=>r.ok?r.json():null).then(j=>{VMAP=j;}).catch(()=>{});
+function loadVoices(){if(!AC||!VMAP)return;const roles=[...new Set(Object.values(VMAP).map(v=>v[0]))].sort((a,b)=>(a==='zen'?-1:0)-(b==='zen'?-1:0));
+ roles.reduce((p,r)=>p.then(()=>vLoad[r]||(vLoad[r]=fetch('assets/voice/'+r+'.mp3').then(x=>x.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))).then(buf=>{VBUF[r]=buf;}).catch(()=>{}))),Promise.resolve());}
+const vEl={pause(){try{if(vSrc)vSrc.stop();}catch(e){}vSrc=null;}};
+function playVoice(id,zen){const v=VMAP&&VMAP[id];if(!v||!AC||!VBUF[v[0]])return false;vEl.pause();
+ const s=AC.createBufferSource();s.buffer=VBUF[v[0]];let out=s;
+ if(zen){const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=1600;f.Q.value=.7;s.connect(f);out=f;}
+ const g=AC.createGain();g.gain.value=zen?1.6:1.15;out.connect(g);g.connect(AC.destination);
+ radioEl.volume=radVol*.3;s.onended=()=>{if(vSrc===s){vSrc=null;radioEl.volume=radVol;}};vSrc=s;s.start(0,v[1],v[2]+.05);return true;}
+function speak(t,text,id){bubble(t?t.name:'Zentrale',text);if(!voiceOn)return;
+ if(id){try{if(playVoice(id,!t)){if(window.speechSynthesis)speechSynthesis.cancel();return;}}catch(e){}}
+ say(text,t);}
+let toastT=0;
+function toast(html){const e=$('toast');e.innerHTML=html;e.classList.remove('on');void e.offsetWidth;e.classList.add('on');toastT=4;}
+let save={cash:0,rides:0,stars:0};try{const s=JSON.parse(localStorage.getItem('taxiImperium1'));if(s&&typeof s.cash==='number')save=s;}catch(e){}
+function stats(){$('cash').textContent=eur(save.cash);$('rides').textContent=save.rides+' Fahrten · '+(save.rides?(save.stars/save.rides).toFixed(1).replace('.',',')+' ★':'–');
+ const g=250;$('goalB').style.width=Math.min(100,save.cash/g*100)+'%';$('goalT').textContent=save.cash>=g?'Zweites Taxi bezahlbar! Kommt in Stufe 2':'Ziel: zweites Taxi (250 €)';
+ try{localStorage.setItem('taxiImperium1',JSON.stringify(save));}catch(e){}}
+stats();
+let faceKey='';
+function drawFace(){const t=P?P.t:null,m=P?P.mood:0,k=(t?t.id:'-')+(P?Math.min(4,Math.floor(m/20.01)):'');if(k!==faceKey){faceKey=k;$('pname').textContent=t?t.name:'Rückbank frei';$('mword').textContent=t?(m>80?'begeistert':m>60?'zufrieden':m>40?'geht so':m>20?'genervt':'sauer'):'';}
+ const b=$('moodB');b.style.width=(P?m:0)+'%';b.style.background=m>66?'#5ccf5c':m>33?'#ffd23f':'#e94f37';}
+
+
+/* ---------- Spieler und Physik ---------- */
+const car={x:-142.5,z:-100,h:0,vx:0,vz:0,steer:0,vF:0,vS:0};
+const keys={},tch={};
+let cock=false,running=false,time=0,shake=0,aF=0,crashT=-9;
+addEventListener('keydown',e=>{if(!running)return;keys[e.code]=true;if(e.repeat)return;
+ if(e.code==='KeyR')setStation(stI+1);if(e.code==='KeyH')horn();if(/^Digit[123]$/.test(e.code))talk(+e.code[5]-1);
+ if(e.code.startsWith('Arrow')||e.code==='Space')e.preventDefault();});
+addEventListener('keyup',e=>{keys[e.code]=false;});
+addEventListener('blur',()=>{for(const k in keys)keys[k]=false;for(const k in tch)tch[k]=false;car.ana=0;});
+document.querySelectorAll('#tc .tb').forEach(b=>{const k=b.dataset.k,on=e=>{e.preventDefault();tch[k]=true;try{b.setPointerCapture(e.pointerId);}catch(x){}},off=()=>{tch[k]=false;};
+ b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.addEventListener('lostpointercapture',off);});
+{const pad=$('sPad'),kn=$('sKnob');let pid=null,x0=0;const W=()=>pad.clientWidth/2-30;
+ const mv=e=>{if(e.pointerId!==pid)return;const d=clamp(e.clientX-x0,-W(),W());kn.style.transform=`translateX(${d}px)`;const v=d/W();car.ana=-Math.sign(v)*Math.pow(Math.abs(v),1.4);};
+ const up=e=>{if(e.pointerId!==pid)return;pid=null;car.ana=0;pad.classList.remove('act');kn.style.transform='';};
+ pad.addEventListener('pointerdown',e=>{e.preventDefault();pid=e.pointerId;const r=pad.getBoundingClientRect();x0=r.left+r.width/2;pad.classList.add('act');try{pad.setPointerCapture(pid);}catch(x){}mv(e);});
+ pad.addEventListener('pointermove',mv);pad.addEventListener('pointerup',up);pad.addEventListener('pointercancel',up);pad.addEventListener('lostpointercapture',up);}
+function toggleCam(){cock=!cock;document.body.classList.toggle('cock',cock);document.body.classList.toggle('chase',!cock);}
+$('bCam').onclick=toggleCam;$('bVoice').onclick=()=>{voiceOn=!voiceOn;$('bVoice').setAttribute('aria-pressed',voiceOn);if(!voiceOn){if(window.speechSynthesis)speechSynthesis.cancel();vEl.pause();radioEl.volume=radVol;}};
+$('rPrev').onclick=()=>setStation(stI-1);$('rNext').onclick=()=>setStation(stI+1);
+document.querySelectorAll('#talk button').forEach(b=>b.onclick=()=>talk(+b.dataset.t));
+let hornT=0;function horn(){sfx('horn');hornT=time;if(P&&P.t.id==='kev')P.mood=Math.min(100,P.mood+2);}
+
+const CR=1.5;
+function impact(v){if(v<3.5)return;shake=Math.min(1,v/14);sfx('crash');crashT=time;cab.crash=time;if(P)shock('crash');}
+function pushBox(cx,cz,hx,hz){const px=clamp(car.x,cx-hx,cx+hx),pz=clamp(car.z,cz-hz,cz+hz);let dx=car.x-px,dz=car.z-pz;const d2=dx*dx+dz*dz;if(d2>=CR*CR)return;
+ let nx,nz;const d=Math.sqrt(d2);
+ if(d<1e-4){const ox=hx-Math.abs(car.x-cx),oz=hz-Math.abs(car.z-cz);if(ox<oz){nx=Math.sign(car.x-cx)||1;nz=0;car.x=cx+nx*(hx+CR);}else{nz=Math.sign(car.z-cz)||1;nx=0;car.z=cz+nz*(hz+CR);}}
+ else{nx=dx/d;nz=dz/d;car.x=px+nx*CR;car.z=pz+nz*CR;}
+ resolve(nx,nz);}
+function resolve(nx,nz){const vn=car.vx*nx+car.vz*nz;if(vn<0){car.vx-=1.35*vn*nx;car.vz-=1.35*vn*nz;car.vx*=.9;car.vz*=.9;impact(-vn);}}
+function collide(){const s=car.x<0?-1:1,kc=Math.floor(Math.abs(car.x)/PITCH),jc=Math.floor(car.z/PITCH);
+ for(let k=kc-1;k<=kc+1;k++)for(let j=jc-1;j<=jc+1;j++)if(k>=1&&k<=NK&&j>=J0&&j<=J1)pushBox(s*(PITCH*k+35),PITCH*j+35,BLK,BLK);
+ pushBox(0,-(BZ+5+3000)/2,WATER,(3000-BZ-5)/2);pushBox(0,0,WATER,BZ-5);pushBox(0,(BZ+5+3000)/2,WATER,(3000-BZ-5)/2);
+ if(Math.abs(car.x)>WORLDX){car.x=Math.sign(car.x)*WORLDX;resolve(-Math.sign(car.x),0);}if(Math.abs(car.z)>WORLDZ){car.z=Math.sign(car.z)*WORLDZ;resolve(0,-Math.sign(car.z));}
+ for(const A of ais){const dx=car.x-A.x,dz=car.z-A.z,d=Math.hypot(dx,dz);if(d<3.6&&d>.01){const nx=dx/d,nz=dz/d;car.x=A.x+nx*3.6;car.z=A.z+nz*3.6;resolve(nx,nz);}}}
+
+/* Fahrphysik: Einspurmodell mit Haftgrenze, tempoabhängiger Lenkung und Gewichtsverlagerung */
+const VMAX=26,WB=2.75;car.yr=0;car.brk=0;car.ana=0;
+function physics(dt){
+ const thr=keys.KeyW||keys.ArrowUp||tch.G,brk=keys.KeyS||keys.ArrowDown||tch.B,hb=keys.Space||tch.H;
+ const fx=Math.sin(car.h),fz=Math.cos(car.h),rx=-fz,rz=fx;let vF=car.vx*fx+car.vz*fz,vS=car.vx*rx+car.vz*rz;const pvF=vF,sp=Math.abs(vF);
+ /* Lenkeingabe: Tastatur digital, Touch analog; Lenkwinkel nimmt mit dem Tempo ab */
+ const kb=((keys.KeyA||keys.ArrowLeft)?1:0)-((keys.KeyD||keys.ArrowRight)?1:0);
+ const raw=kb||car.ana||0,lim=1/(1+sp*sp/260);
+ const tgt=clamp(raw,-1,1)*Math.max(.28,lim),back=Math.abs(tgt)<Math.abs(car.steer)||tgt*car.steer<0;
+ const rate=kb?(back?5.5:2.6):(back?9:7);
+ car.steer+=clamp(tgt-car.steer,-rate*dt,rate*dt);
+ /* Antrieb und Bremse */
+ car.brk=brk?Math.min(1,car.brk+dt*2.2):0;
+ if(thr){if(vF<-.5)vF+=12*dt;else vF+=5.8*Math.max(0,1-Math.pow(Math.max(vF,0)/VMAX,2))*dt;}
+ if(brk){if(vF>.6)vF=Math.max(0,vF-(6+8*car.brk)*dt);else vF=Math.max(vF-5*dt,-7);}
+ if(!thr&&!brk)vF-=Math.sign(vF)*Math.min(Math.abs(vF),(.7+Math.abs(vF)*.035)*dt);
+ if(hb)vF-=Math.sign(vF)*Math.min(Math.abs(vF),5*dt);
+ /* Gierrate aus Lenkwinkel, begrenzt durch Haftung */
+ const delta=car.steer*.62,grip=hb?4.5:9.5;
+ let yr=vF*Math.tan(delta)/WB;const aLat=Math.abs(yr*vF);if(aLat>grip&&sp>.5)yr*=grip/aLat;
+ if(hb&&sp>4)yr+=car.steer*1.1;
+ car.yr+=(yr-car.yr)*Math.min(1,dt*(hb?4:9));car.h+=car.yr*dt;
+ /* Querrutschen: normal schnell abgebaut, mit Handbremse oder über der Haftgrenze langsam */
+ const over=aLat>grip*.95;vS+=(over?-car.yr*vF*.18:0)*dt;vS*=Math.exp(-(hb?1.2:over?3:9)*dt);
+ const nfx=Math.sin(car.h),nfz=Math.cos(car.h);car.vx=nfx*vF+(-nfz)*vS;car.vz=nfz*vF+nfx*vS;
+ car.x+=car.vx*dt;car.z+=car.vz*dt;collide();
+ car.vF=car.vx*Math.sin(car.h)+car.vz*Math.cos(car.h);car.vS=car.vx*-Math.cos(car.h)+car.vz*Math.sin(car.h);
+ aF+=((car.vF-pvF)/dt-aF)*Math.min(1,dt*10);
+ if(AC){const s2=Math.abs(car.vF),gear=s2<7?s2/7:s2<14?(s2-7)/7:s2<20?(s2-14)/6:(s2-20)/9,rpm=900+gear*2600+(thr?400:0);
+  engO.frequency.value=rpm/30;engO2.frequency.value=rpm/60*1.003;engG.gain.value=.02+(thr?.028:0)+s2*.0006;engF.frequency.value=260+rpm*.12;}}
+
+/* ---------- Spielablauf ---------- */
+let state='free',P=null,wait=null,dest=null,lastType=null,spawnT=1.5;
+function line(kind,force){if(!P)return;const cd=({slow:16,fast:10,happy:22,muse:20,like:12,hate:12})[kind]||7;if(!force&&time-(P.lc[kind]||-99)<cd)return;if(!force&&time-P.last<2.6&&!['hi','bye','bad'].includes(kind))return;
+ const arr=P.t.L[kind];if(!arr)return;P.lc[kind]=time;P.last=time;const[id,tx]=draw(P.t.id+kind,arr);speak(P.t,kind==='hi'?tx+' ('+P.dest.name+')':tx,id);}
+function shock(kind){if(!P||time-(P.sh[kind]||-99)<2.5)return;P.sh[kind]=time;P.mood=clamp(P.mood+P.t[kind],0,100);if(P.t[kind]<0)P.bad=time;line(kind);}
+function spawnFare(){let t;do{t=pick(TYPES);}while(t===lastType);lastType=t;const sp=spot(car.x,car.z,110,360)||spot(car.x,car.z,40,900);if(!sp)return;
+ const m=personMesh(t);m.position.set(sp.x,0.07,sp.z);m.rotation.y=Math.atan2(sp.rx-sp.x,sp.rz-sp.z);scene.add(m);const b=beam('#3ddc84');b.position.set(sp.x,0,sp.z);scene.add(b);
+ wait={t,sp,m,b};state='pickup';{const[id,tx]=draw('zen'+sp.dk,LINES.zen['dispatch_'+DIST[sp.dk].name]);speak(null,tx,id);}}
+function board(){const t=wait.t;scene.remove(wait.m,wait.b);seatPassenger(wait.m);const sp=spot(wait.sp.x,wait.sp.z,350,1100)||spot(wait.sp.x,wait.sp.z,150,1400);
+ const name=pick(POI[sp.dk]);dest={...sp,name};const b=beam('#ffd23f');b.position.set(sp.x,0,sp.z);const r=new THREE.Mesh(ringGeo,toon({color:lin('#ffd23f'),emissive:0xffb000,emissiveIntensity:.6}));r.rotation.x=Math.PI/2;r.position.set(sp.rx,0.3,sp.rz);scene.add(b,r);dest.b=b;dest.r=r;
+ P={t,dest,mood:62,dist:0,wait:0,el:0,exp:Math.hypot(sp.x-car.x,sp.z-car.z)*1.45/9+22,lc:{},sh:{},last:-9,bad:time,chat:[0,0,0],fare:4.5};
+ wait=null;state='ride';sfx('ding');$('lamp').textContent='BESETZT';$('lamp').classList.add('busy');
+ document.querySelectorAll('#talk button').forEach(b=>b.disabled=false);$('talk').classList.add('on');line('hi',true);}
+function arrive(){const fare=P.fare,m=P.mood,tip=m<25?0:fare*clamp((m-45)/110,0,.35),stars=clamp(1+Math.round(m/25),1,5);
+ save.cash+=fare+tip;save.rides++;save.stars+=stars;stats();sfx('coin');line(m<25?'bad':'bye',true);
+ toast(`<b>+ ${eur(fare+tip)}</b>Fahrpreis ${eur(fare)} · Trinkgeld ${eur(tip)}<div class="stars">${'★'.repeat(stars)}${'☆'.repeat(5-stars)}</div>`);
+ scene.remove(dest.b,dest.r);if(cab.m){taxi.remove(cab.m);cab.m=null;}dest=null;P=null;state='free';spawnT=3;$('lamp').textContent='FREI';$('lamp').classList.remove('busy');$('talk').classList.remove('on');$('fare').textContent=eur(0);}
+function talk(i){if(!P||P.chat[i])return;P.chat[i]=1;document.querySelectorAll('#talk button')[i].disabled=true;P.mood=clamp(P.mood+P.t.talk,0,100);P.last=time;{const[id,tx]=draw(P.t.id+'chat'+i,P.t.chat[i]);speak(P.t,tx,id);}
+ if(i===1){const v=P.t.radio[ST[stI].id]||0;P.mood=clamp(P.mood+v*3,0,100);}}
+
+function game(dt){
+ const kmh=Math.abs(car.vF)*3.6,spd=Math.abs(car.vF);
+ if(state==='free'){spawnT-=dt;if(spawnT<=0)spawnFare();}
+ let tx,tz,col,label='';
+ if(state==='pickup'&&wait){const d=Math.hypot(wait.sp.x-car.x,wait.sp.z-car.z);tx=wait.sp.x;tz=wait.sp.z;col='#3ddc84';label=wait.t.name+' wartet';
+  pose(wait.m,time,'wave');wait.b.userData.cone.forEach(c=>c.position.y=3+Math.sin(time*3)*.3);
+  if(d<11&&spd<2.5)board();else setHint(d<40?(spd>=2.5?'Anhalten, damit '+wait.t.name+' einsteigt':'Näher ranfahren'):'');}
+ else if(state==='ride'&&P){const d=Math.hypot(dest.rx-car.x,dest.rz-car.z);tx=dest.rx;tz=dest.rz;col='#ffd23f';label=dest.name;
+  P.dist+=spd*dt;if(spd<1)P.wait+=dt;P.el+=dt;P.fare=4.5+P.dist*2.5/1000*2.4+P.wait*.06;$('fare').textContent=eur(P.fare);
+  const t=P.t;let dm=0;if(kmh>t.vmax){dm-=(kmh-t.vmax)*.06;if(kmh>t.vmax+8&&t.fan===0)line('fast');}
+  if(t.fan>0&&kmh>55){dm+=t.fan*.8;if(kmh>70)line('fast');}
+  dm+=(t.radio[ST[stI].id]||0)*.35;if(P.el>P.exp){dm-=t.pat*.5;line('slow');}
+  if(time-P.bad>8&&kmh<=t.vmax&&kmh>15)dm+=.5;
+  P.mood=clamp(P.mood+dm*dt,0,100);if(P.mood>86)line('happy');if(time-P.last>16&&Math.random()<dt*.12)line('muse');
+  if(Math.abs(aF)>11&&spd>2&&time-crashT>.6)shock('brake');
+  if(Math.abs(car.vS)>4.5&&spd>7)shock('drift');
+  dest.b.userData.cone.forEach(c=>c.position.y=3+Math.sin(time*3)*.3);
+  if(d<11&&spd<2.5)arrive();else setHint(d<45&&spd>=2.5?'Hier ist es. Anhalten!':'');}
+ else setHint('');
+ if(tx!==undefined){const dx=tx-car.x,dz=tz-car.z,fx=Math.sin(car.h),fz=Math.cos(car.h),a=dx*fx+dz*fz,b=dx*-fz+dz*fx;
+  $('arr').style.transform=`rotate(${Math.atan2(b,a)*180/Math.PI}deg)`;$('navT').textContent=label;$('navD').textContent=Math.round(Math.hypot(dx,dz))+' m';}
+ drawMap(tx,tz,col);drawFace();
+ const kv=Math.round(kmh);if($('spdV').textContent!==String(kv))$('spdV').textContent=kv;
+ $('wheel').style.transform=`rotate(${-car.steer*85}deg)`;
+ if(bubT>0){bubT-=dt;if(bubT<=0)$('bub').classList.remove('on');}
+ if(toastT>0){toastT-=dt;if(toastT<=0)$('toast').classList.remove('on');}}
+let hintS='';function setHint(s){if(s===hintS)return;hintS=s;$('hint').textContent=s;$('hint').classList.toggle('on',!!s);}
+
+
+
+const mm=$('mm').getContext('2d');
+function drawMap(tx,tz,col){const W=248,sc=2.2;mm.save();mm.clearRect(0,0,W,W);mm.beginPath();mm.arc(W/2,W/2,W/2,0,7);mm.clip();mm.fillStyle='#86c46e';mm.fillRect(0,0,W,W);
+ mm.translate(W/2,W/2);mm.rotate(-Math.PI/2-Math.atan2(Math.cos(car.h),Math.sin(car.h)));mm.scale(sc,sc);mm.drawImage(mapC,-MS(car.x),-MS(car.z));
+ if(tx!==undefined){let dx=(tx-car.x)/2,dz=(tz-car.z)/2;const d=Math.hypot(dx,dz),mx=52;if(d>mx){dx*=mx/d;dz*=mx/d;}mm.fillStyle=col;mm.strokeStyle='#111';mm.lineWidth=1.2;mm.beginPath();mm.arc(dx,dz,4.5,0,7);mm.fill();mm.stroke();}
+ mm.restore();mm.fillStyle='#ffd23f';mm.strokeStyle='#111';mm.lineWidth=3;mm.beginPath();mm.moveTo(W/2,W/2-14);mm.lineTo(W/2+10,W/2+11);mm.lineTo(W/2,W/2+5);mm.lineTo(W/2-10,W/2+11);mm.closePath();mm.fill();mm.stroke();}
+
+let camH=0;const look=new THREE.Vector3(),camP=new THREE.Vector3(-300,160,-420);
+const loc=(lx,ly,lz)=>{const c=Math.cos(car.h),s=Math.sin(car.h);return[car.x+lx*c+lz*s,ly,car.z-lx*s+lz*c];};
+function cam(dt){const fx=Math.sin(car.h),fz=Math.cos(car.h);
+ const wide=camera.aspect<1?16:0;if(cock){camera.fov=68+wide;camera.near=0.05;const p=loc(0,1.42,1.65);camera.position.set(p[0],p[1],p[2]);const l=loc(car.steer*2.5,1.0,22);look.set(l[0],l[1],l[2]);}
+ else{camera.fov=58+wide;camera.near=0.1;let dh=car.h-camH;dh=Math.atan2(Math.sin(dh),Math.cos(dh));camH+=dh*Math.min(1,dt*3.2);const sp=Math.abs(car.vF),cf=Math.sin(camH),cz=Math.cos(camH),dd=10.5+sp*.12;
+  const tp=new THREE.Vector3(car.x-cf*dd,GY+5.2+sp*.04,car.z-cz*dd);camP.lerp(tp,Math.min(1,dt*8));camera.position.copy(camP);look.set(car.x+fx*(3+sp*.25),GY+1.3,car.z+fz*(3+sp*.25));}
+ if(shake>0){camera.position.x+=(Math.random()-.5)*shake*.5;camera.position.y+=(Math.random()-.5)*shake*.3;shake=Math.max(0,shake-dt*2.5);}
+ camera.updateProjectionMatrix();camera.lookAt(look);}
+function sunFollow(x,z){sun.position.set(x+sunDir.x*200,sunDir.y*200,z+sunDir.z*200);sun.target.position.set(x,0,z);}
+let spin=0;const _qs=new THREE.Quaternion(),_ax=new THREE.Vector3();
+function taxiAnim(dt){spin+=car.vF*dt/0.36;
+ for(const n of['Wheel_fl','Wheel_fr','Wheel_rl','Wheel_rr']){const w=taxiParts[n];if(!w)continue;w.quaternion.copy(w.userData.q0);if(n.includes('_f')){_qs.setFromAxisAngle(_ax.set(0,0,1),-car.steer*0.45);w.quaternion.premultiply(_qs);}w.rotateX(spin);}
+ const sw=taxiParts.wheel;if(sw){sw.quaternion.copy(sw.userData.q0);sw.rotateZ(car.steer*2.2);}}
+
+let last=performance.now(),orbit=0,ready=false;
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(ready){
+  if(running){time+=dt;physics(dt);updAI(dt);taxi.position.set(car.x,GY,car.z);taxi.rotation.y=car.h;taxiAnim(dt);game(dt);cam(dt);sunFollow(car.x,car.z);}
+  else{orbit+=dt*.04;updAI(dt);camera.fov=50;camera.position.set(-140+Math.sin(orbit)*170,70,-150+Math.cos(orbit)*170);camera.updateProjectionMatrix();camera.lookAt(-140,8,-150);sunFollow(-140,-150);}
+  if(window.__cam){const v=window.__cam;camera.fov=v[6]||55;camera.near=.1;camera.position.set(v[0],v[1],v[2]);camera.updateProjectionMatrix();camera.lookAt(v[3],v[4],v[5]);}
+  camera.updateMatrixWorld();updPeople(dt);cabinPose(dt);cullChunks();render();}
+ requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+$('go').disabled=true;
+$('bGfx').onclick=()=>{HQ=!HQ;renderer.shadowMap.enabled=HQ;scene.traverse(o=>{if(o.material&&!Array.isArray(o.material))o.material.needsUpdate=true;});$('bGfx').setAttribute('aria-pressed',HQ);toast(`<b style="font-size:20px;color:#fff">Grafik ${HQ?'hoch':'schnell'}</b>`);};
+$('bTime').onclick=()=>{tod=(tod+1)%TOD.length;applyTOD();toast(`<b style="font-size:20px;color:#fff">${TOD[tod].name}</b>`);};
+function applyStyle(){
+ if(STIL==='comic'){
+  const grad=new THREE.DataTexture(new Uint8Array([90,90,90,255,165,165,165,255,255,255,255,255]),3,1,THREE.RGBAFormat);grad.minFilter=grad.magFilter=THREE.NearestFilter;grad.generateMipmaps=false;grad.needsUpdate=true;
+  const mp=new Map();const cv=m=>{if(!m||!m.isMeshStandardMaterial||m.transparent)return m;if(mp.has(m))return mp.get(m);
+   const t=new THREE.MeshToonMaterial({map:m.map,color:m.color.clone(),emissive:m.emissive.clone(),emissiveMap:m.emissiveMap,emissiveIntensity:m.emissiveIntensity,gradientMap:grad,skinning:m.skinning,side:m.side});
+   t.name=m.name;t.userData=m.userData;if(m.hasOwnProperty('onBeforeCompile'))t.onBeforeCompile=m.onBeforeCompile;mp.set(m,t);return t;};
+  scene.traverse(o=>{if(o.material&&!Array.isArray(o.material))o.material=cv(o.material);});
+  for(const k in MAT)MAT[k]=cv(MAT[k]);for(let i=0;i<emMats.length;i++)emMats[i]=cv(emMats[i]);chrMat=cv(chrMat);
+  MAT.glass.opacity=.8;MAT.glass.color.set(0x2a4a6a);MAT.glass.envMapIntensity=.6;
+  Object.assign(TOD[0],{top:'#1b6fe0',mid:'#7fc4f5',bot:'#d6efff',fog:'#bfe0f7',fn:200,ff:700,hi:1.1});
+  Object.assign(TOD[1],{hi:.9});
+  styleTOD=()=>{hemi.intensity*=1.35;sun.intensity*=1.15;bloom.strength*=.6;Object.assign(grade.uniforms,{});grade.uniforms.sat.value=1.32;grade.uniforms.con.value=1.12;grade.uniforms.ht.value=5*PR;grade.uniforms.vig.value=.2;};
+ }else if(STIL==='mini'){
+  MAT.car.roughness=.45;MAT.city.roughness=.95;
+  Object.assign(TOD[0],{sun:'#fff0dc',si:1.35,el:.62,top:'#86bdf0',mid:'#d4e8f7',bot:'#f3eadf',fog:'#e9eef2',fn:160,ff:520,hs:'#d8e6ff',hg:'#a89a88',hi:1.15,warm:[1.04,1.0,.96]});
+  sun.shadow.bias=-0.0015;sun.shadow.normalBias=.08;
+  styleTOD=()=>{grade.uniforms.tilt.value=10*PR;grade.uniforms.lift.value=.03;grade.uniforms.sat.value=1.08;grade.uniforms.con.value=.97;grade.uniforms.vig.value=.25;bloom.strength=.2;};
+ }else if(STIL==='neon'){
+  const es=new THREE.Scene();es.background=new THREE.Color(0x030106);
+  [0xff2a8a,0x22e0ff,0xffa02a,0x8a4bff,0xff2a8a,0x22e0ff,0xffffff,0x8a4bff].forEach((c,i)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(1.2,.5+i%3*.4,.2),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(3)}));const a=i/8*Math.PI*2;m.position.set(Math.cos(a)*5,.3+(i%3)*.6,Math.sin(a)*5);m.lookAt(0,1,0);es.add(m);});
+  const nEnv=pmrem.fromScene(es,0.02).texture;
+  Object.assign(MAT.road,{roughness:.3,metalness:.6,envMap:nEnv,envMapIntensity:.55});MAT.road.color.setScalar(.38);MAT.road.needsUpdate=true;
+  water.material.envMap=nEnv;water.material.envMapIntensity=2;
+  MAT.bill.userData.emk=1.4;for(const m of glowMats)m.userData.go=(m.userData.go||1)*.55;
+  Object.assign(TOD[2],{sun:'#9a7cff',si:.3,hs:'#5a3a9a',hg:'#1a1020',hi:.45,top:'#04020c',mid:'#2a0f45',bot:'#4a1a5c',fog:'#22103a',fn:50,ff:330,em:1.7,exp:1.2,sunC:'#ff4fb0',glow:.35,warm:[1.0,.96,1.08]});
+  tod=2;
+  styleTOD=()=>{if(tod===2){bloom.strength=.9;bloom.threshold=.8;bloom.radius=.7;grade.uniforms.neon.value=.7;grade.uniforms.sat.value=1.3;}else{bloom.threshold=.92;bloom.radius=.6;grade.uniforms.neon.value=0;}};
+ }}
+loadAll((d,t)=>{$('go').textContent='Lade Stadt… '+Math.round(d/t*100)+' %';}).then(()=>{
+ baseMats();buildCity();buildCars();buildPeople();applyStyle();applyTOD();drawMapBase();updAI(0.016,true);taxi.position.set(car.x,GY,car.z);
+ ready=true;window.__car=car;window.__dbg={MIR,ARM,SIT,cab,seatPassenger,get car(){return car},physics,keys,tch,playVoice,VBUF,get taxi(){return taxi},makeChar,pose,renderer,scene,rotB};$('go').disabled=false;$('go').textContent='Schicht starten';
+}).catch(e=>{$('go').textContent='Laden fehlgeschlagen';console.error(e);});
+$('go').onclick=()=>{if(!ready)return;$('start').style.display='none';try{initAudio();loadVoices();}catch(e){}running=true;setStation(0);camP.set(car.x,6,car.z-12);camH=car.h;};
+
+}
+</script>
+</body>
+</html>
