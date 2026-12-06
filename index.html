@@ -2,7 +2,15 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
+<script>/* Zoomen verhindern: iOS ignoriert user-scalable, daher zusätzlich per Script */
+(function(){const no=e=>{if(e.cancelable)e.preventDefault();};
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,no,{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1||(e.scale&&e.scale!==1))no(e);},{passive:false});
+let last=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-last<320&&e.touches.length===0&&!(e.target.closest&&e.target.closest('button')))no(e);last=n;},{passive:false});
+document.addEventListener('dblclick',no,{passive:false});
+addEventListener('wheel',e=>{if(e.ctrlKey)no(e);},{passive:false});
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','-','=','0'].includes(e.key))no(e);});})();</script>
 <title>Taxi Imperium</title>
 <meta name="description" content="Taxi Imperium – Taxispiel in 3D: Fahrgäste durch die Doppelstadt Brückstadt fahren, Taximeter, Radio und Fahrgäste mit Laune.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +23,7 @@
    TYPE Bangers für Titel, Nunito für Text, VT323 für Anzeigen */
 :root{--ink:#111;--yel:#ffd23f;--red:#e94f37;--sky:#8fd3ff;--dash:#3a2f5b}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--sky);font:16px/1.35 Nunito,system-ui,sans-serif;color:var(--ink);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;background:var(--sky);font:16px/1.35 Nunito,system-ui,sans-serif;color:var(--ink);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block}
 .ui{position:fixed;z-index:3}
 .pn{background:#fff;border:3px solid var(--ink);border-radius:10px;box-shadow:4px 4px 0 var(--ink)}
@@ -24,6 +32,7 @@ button{font:800 15px Nunito,sans-serif;cursor:pointer;border:3px solid var(--ink
 button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button,#sPad{touch-action:none}
 </style>
 </head>
 <body class="chase">
