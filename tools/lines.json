@@ -492,6 +492,78 @@
   "en": false
  },
  {
+  "id": "oma_hitped_01",
+  "voice": "oma",
+  "text": "Um Gottes willen, da lag doch ein Mensch!",
+  "en": false
+ },
+ {
+  "id": "oma_hitped_02",
+  "voice": "oma",
+  "text": "Sie haben jemanden angefahren! Halten Sie doch an!",
+  "en": false
+ },
+ {
+  "id": "oma_hitped_03",
+  "voice": "oma",
+  "text": "Ich zittere am ganzen Körper.",
+  "en": false
+ },
+ {
+  "id": "oma_cops_01",
+  "voice": "oma",
+  "text": "Die Polizei! Was haben Sie nur angestellt?",
+  "en": false
+ },
+ {
+  "id": "oma_cops_02",
+  "voice": "oma",
+  "text": "Ach du lieber Gott, Blaulicht! Ich war noch nie in so etwas verwickelt.",
+  "en": false
+ },
+ {
+  "id": "oma_cops_03",
+  "voice": "oma",
+  "text": "Ich will nicht ins Gefängnis, ich hab Rheuma!",
+  "en": false
+ },
+ {
+  "id": "oma_nostop_01",
+  "voice": "oma",
+  "text": "Hier steige ich nicht aus, da ist ja die Polizei!",
+  "en": false
+ },
+ {
+  "id": "oma_nostop_02",
+  "voice": "oma",
+  "text": "Fahren Sie weiter, mein Lieber, die stecken mich sonst gleich mit ein.",
+  "en": false
+ },
+ {
+  "id": "oma_nostop_03",
+  "voice": "oma",
+  "text": "Nicht anhalten! Erst müssen die weg sein.",
+  "en": false
+ },
+ {
+  "id": "oma_escaped_01",
+  "voice": "oma",
+  "text": "Puh, sind sie weg? Mein Herz rast.",
+  "en": false
+ },
+ {
+  "id": "oma_escaped_02",
+  "voice": "oma",
+  "text": "Gott sei Dank, die sind weg.",
+  "en": false
+ },
+ {
+  "id": "oma_escaped_03",
+  "voice": "oma",
+  "text": "Das erzähle ich keinem. Nicht mal meiner Schwester.",
+  "en": false
+ },
+ {
   "id": "boss_hi_01",
   "voice": "boss",
   "text": "Zur Adresse hier. Ich habe in zwölf Minuten ein Meeting. Los!",
@@ -981,6 +1053,78 @@
   "id": "boss_chat2_04",
   "voice": "boss",
   "text": "Das Restaurant im Rathaus ist überbewertet. Sagen Sie es nicht weiter.",
+  "en": false
+ },
+ {
+  "id": "boss_hitped_01",
+  "voice": "boss",
+  "text": "Sind Sie wahnsinnig? Das war ein Mensch!",
+  "en": false
+ },
+ {
+  "id": "boss_hitped_02",
+  "voice": "boss",
+  "text": "Ich war nie hier, verstanden?",
+  "en": false
+ },
+ {
+  "id": "boss_hitped_03",
+  "voice": "boss",
+  "text": "Das gibt Ärger. Großen Ärger.",
+  "en": false
+ },
+ {
+  "id": "boss_cops_01",
+  "voice": "boss",
+  "text": "Polizei? Ich habe keine Zeit für so etwas!",
+  "en": false
+ },
+ {
+  "id": "boss_cops_02",
+  "voice": "boss",
+  "text": "Wenn das in die Zeitung kommt, sind Sie erledigt.",
+  "en": false
+ },
+ {
+  "id": "boss_cops_03",
+  "voice": "boss",
+  "text": "Hängen Sie die ab. Sofort.",
+  "en": false
+ },
+ {
+  "id": "boss_nostop_01",
+  "voice": "boss",
+  "text": "Ich steige doch nicht vor der Polizei aus! Weiterfahren!",
+  "en": false
+ },
+ {
+  "id": "boss_nostop_02",
+  "voice": "boss",
+  "text": "Glauben Sie, ich will mit aufs Revier? Fahren Sie!",
+  "en": false
+ },
+ {
+  "id": "boss_nostop_03",
+  "voice": "boss",
+  "text": "Erst die Polizei loswerden, dann zahle ich.",
+  "en": false
+ },
+ {
+  "id": "boss_escaped_01",
+  "voice": "boss",
+  "text": "Gut. Das bleibt unter uns.",
+  "en": false
+ },
+ {
+  "id": "boss_escaped_02",
+  "voice": "boss",
+  "text": "Effizient gelöst. Jetzt aber zum Ziel.",
+  "en": false
+ },
+ {
+  "id": "boss_escaped_03",
+  "voice": "boss",
+  "text": "Endlich. Ich habe einen Ruf zu verlieren.",
   "en": false
  },
  {
@@ -1476,6 +1620,78 @@
   "en": false
  },
  {
+  "id": "kev_hitped_01",
+  "voice": "kev",
+  "text": "Alter! Der ist geflogen! Ey, das war nicht cool.",
+  "en": false
+ },
+ {
+  "id": "kev_hitped_02",
+  "voice": "kev",
+  "text": "Bruder, der hat sich gerade so gedreht!",
+  "en": false
+ },
+ {
+  "id": "kev_hitped_03",
+  "voice": "kev",
+  "text": "Oh nein, oh nein, der steht doch wieder auf, oder?",
+  "en": false
+ },
+ {
+  "id": "kev_cops_01",
+  "voice": "kev",
+  "text": "Bullen! Gib Gas, Bruder, gib Gas!",
+  "en": false
+ },
+ {
+  "id": "kev_cops_02",
+  "voice": "kev",
+  "text": "Ey, Verfolgungsjagd! Wie im Film!",
+  "en": false
+ },
+ {
+  "id": "kev_cops_03",
+  "voice": "kev",
+  "text": "Blaulicht, Alter! Jetzt wird es lustig!",
+  "en": false
+ },
+ {
+  "id": "kev_nostop_01",
+  "voice": "kev",
+  "text": "Bist du verrückt? Doch nicht vor den Bullen!",
+  "en": false
+ },
+ {
+  "id": "kev_nostop_02",
+  "voice": "kev",
+  "text": "Weiter, weiter! Ich steig erst aus, wenn die weg sind.",
+  "en": false
+ },
+ {
+  "id": "kev_nostop_03",
+  "voice": "kev",
+  "text": "Bruder, die warten doch nur auf mich!",
+  "en": false
+ },
+ {
+  "id": "kev_escaped_01",
+  "voice": "kev",
+  "text": "Abgehängt! Du bist eine Legende!",
+  "en": false
+ },
+ {
+  "id": "kev_escaped_02",
+  "voice": "kev",
+  "text": "Ehrenmann! Die haben keine Chance!",
+  "en": false
+ },
+ {
+  "id": "kev_escaped_03",
+  "voice": "kev",
+  "text": "Haha, ciao, Polizei!",
+  "en": false
+ },
+ {
   "id": "tour_hi_01",
   "voice": "tour",
   "text": "Hello! To this address, please! Äh, bitte!",
@@ -1968,6 +2184,78 @@
   "en": true
  },
  {
+  "id": "tour_hitped_01",
+  "voice": "tour",
+  "text": "Oh my god, you hit someone!",
+  "en": true
+ },
+ {
+  "id": "tour_hitped_02",
+  "voice": "tour",
+  "text": "Is he alright? Please tell me he is alright!",
+  "en": true
+ },
+ {
+  "id": "tour_hitped_03",
+  "voice": "tour",
+  "text": "This is not what the travel guide said!",
+  "en": true
+ },
+ {
+  "id": "tour_cops_01",
+  "voice": "tour",
+  "text": "The police? Oh no, oh no, oh no!",
+  "en": true
+ },
+ {
+  "id": "tour_cops_02",
+  "voice": "tour",
+  "text": "Is this a normal German taxi ride?",
+  "en": true
+ },
+ {
+  "id": "tour_cops_03",
+  "voice": "tour",
+  "text": "My wife is going to kill me!",
+  "en": true
+ },
+ {
+  "id": "tour_nostop_01",
+  "voice": "tour",
+  "text": "I am not getting out with the police right there!",
+  "en": true
+ },
+ {
+  "id": "tour_nostop_02",
+  "voice": "tour",
+  "text": "Please, keep driving! I have a flight on Tuesday!",
+  "en": true
+ },
+ {
+  "id": "tour_nostop_03",
+  "voice": "tour",
+  "text": "Not here! Lose them first!",
+  "en": true
+ },
+ {
+  "id": "tour_escaped_01",
+  "voice": "tour",
+  "text": "Brilliant! I think we lost them!",
+  "en": true
+ },
+ {
+  "id": "tour_escaped_02",
+  "voice": "tour",
+  "text": "What a story for the pub at home!",
+  "en": true
+ },
+ {
+  "id": "tour_escaped_03",
+  "voice": "tour",
+  "text": "Phew. Is it always like this here?",
+  "en": true
+ },
+ {
   "id": "hip_hi_01",
   "voice": "hip",
   "text": "Hey. Da hin, bitte. Hätte auch Rad fahren können, aber egal.",
@@ -2457,6 +2745,78 @@
   "id": "hip_chat2_04",
   "voice": "hip",
   "text": "Der Flohmarkt am Sonntag beim Fischmarkt ist ein Geheimtipp.",
+  "en": false
+ },
+ {
+  "id": "hip_hitped_01",
+  "voice": "hip",
+  "text": "Alter, das war ein Mensch! Halt an!",
+  "en": false
+ },
+ {
+  "id": "hip_hitped_02",
+  "voice": "hip",
+  "text": "Okay, das ist richtig schlechtes Karma.",
+  "en": false
+ },
+ {
+  "id": "hip_hitped_03",
+  "voice": "hip",
+  "text": "Ich glaub, mir wird schlecht.",
+  "en": false
+ },
+ {
+  "id": "hip_cops_01",
+  "voice": "hip",
+  "text": "Polizei? Ich hab meinen Ausweis gar nicht dabei!",
+  "en": false
+ },
+ {
+  "id": "hip_cops_02",
+  "voice": "hip",
+  "text": "Bro, das ist gerade zu viel Energie.",
+  "en": false
+ },
+ {
+  "id": "hip_cops_03",
+  "voice": "hip",
+  "text": "Ich will das nicht auf meinem Instagram haben.",
+  "en": false
+ },
+ {
+  "id": "hip_nostop_01",
+  "voice": "hip",
+  "text": "Hier aussteigen? Mit Blaulicht? Nein danke.",
+  "en": false
+ },
+ {
+  "id": "hip_nostop_02",
+  "voice": "hip",
+  "text": "Lass mal weiterfahren, bis die weg sind.",
+  "en": false
+ },
+ {
+  "id": "hip_nostop_03",
+  "voice": "hip",
+  "text": "Ich steig da jetzt nicht aus, sorry.",
+  "en": false
+ },
+ {
+  "id": "hip_escaped_01",
+  "voice": "hip",
+  "text": "Okay. Atmen. Wir sind sicher.",
+  "en": false
+ },
+ {
+  "id": "hip_escaped_02",
+  "voice": "hip",
+  "text": "Respekt. Das war wild.",
+  "en": false
+ },
+ {
+  "id": "hip_escaped_03",
+  "voice": "hip",
+  "text": "Puh. Ich brauch einen Tee.",
   "en": false
  },
  {

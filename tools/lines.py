@@ -188,6 +188,37 @@ L['hip'] = {
            'Geh mal abends an die Palmenpromenade. Sonnenuntergang dort ist magisch.', 'Der Flohmarkt am Sonntag beim Fischmarkt ist ein Geheimtipp.'],
 }
 
+L['oma'].update({
+ 'hitped': ['Um Gottes willen, da lag doch ein Mensch!', 'Sie haben jemanden angefahren! Halten Sie doch an!', 'Ich zittere am ganzen Körper.'],
+ 'cops': ['Die Polizei! Was haben Sie nur angestellt?', 'Ach du lieber Gott, Blaulicht! Ich war noch nie in so etwas verwickelt.', 'Ich will nicht ins Gefängnis, ich hab Rheuma!'],
+ 'nostop': ['Hier steige ich nicht aus, da ist ja die Polizei!', 'Fahren Sie weiter, mein Lieber, die stecken mich sonst gleich mit ein.', 'Nicht anhalten! Erst müssen die weg sein.'],
+ 'escaped': ['Puh, sind sie weg? Mein Herz rast.', 'Gott sei Dank, die sind weg.', 'Das erzähle ich keinem. Nicht mal meiner Schwester.'],
+})
+L['boss'].update({
+ 'hitped': ['Sind Sie wahnsinnig? Das war ein Mensch!', 'Ich war nie hier, verstanden?', 'Das gibt Ärger. Großen Ärger.'],
+ 'cops': ['Polizei? Ich habe keine Zeit für so etwas!', 'Wenn das in die Zeitung kommt, sind Sie erledigt.', 'Hängen Sie die ab. Sofort.'],
+ 'nostop': ['Ich steige doch nicht vor der Polizei aus! Weiterfahren!', 'Glauben Sie, ich will mit aufs Revier? Fahren Sie!', 'Erst die Polizei loswerden, dann zahle ich.'],
+ 'escaped': ['Gut. Das bleibt unter uns.', 'Effizient gelöst. Jetzt aber zum Ziel.', 'Endlich. Ich habe einen Ruf zu verlieren.'],
+})
+L['kev'].update({
+ 'hitped': ['Alter! Der ist geflogen! Ey, das war nicht cool.', 'Bruder, der hat sich gerade so gedreht!', 'Oh nein, oh nein, der steht doch wieder auf, oder?'],
+ 'cops': ['Bullen! Gib Gas, Bruder, gib Gas!', 'Ey, Verfolgungsjagd! Wie im Film!', 'Blaulicht, Alter! Jetzt wird es lustig!'],
+ 'nostop': ['Bist du verrückt? Doch nicht vor den Bullen!', 'Weiter, weiter! Ich steig erst aus, wenn die weg sind.', 'Bruder, die warten doch nur auf mich!'],
+ 'escaped': ['Abgehängt! Du bist eine Legende!', 'Ehrenmann! Die haben keine Chance!', 'Haha, ciao, Polizei!'],
+})
+L['tour'].update({
+ 'hitped': ['Oh my god, you hit someone!', 'Is he alright? Please tell me he is alright!', 'This is not what the travel guide said!'],
+ 'cops': ['The police? Oh no, oh no, oh no!', 'Is this a normal German taxi ride?', 'My wife is going to kill me!'],
+ 'nostop': ['I am not getting out with the police right there!', 'Please, keep driving! I have a flight on Tuesday!', 'Not here! Lose them first!'],
+ 'escaped': ['Brilliant! I think we lost them!', 'What a story for the pub at home!', 'Phew. Is it always like this here?'],
+})
+L['hip'].update({
+ 'hitped': ['Alter, das war ein Mensch! Halt an!', 'Okay, das ist richtig schlechtes Karma.', 'Ich glaub, mir wird schlecht.'],
+ 'cops': ['Polizei? Ich hab meinen Ausweis gar nicht dabei!', 'Bro, das ist gerade zu viel Energie.', 'Ich will das nicht auf meinem Instagram haben.'],
+ 'nostop': ['Hier aussteigen? Mit Blaulicht? Nein danke.', 'Lass mal weiterfahren, bis die weg sind.', 'Ich steig da jetzt nicht aus, sorry.'],
+ 'escaped': ['Okay. Atmen. Wir sind sicher.', 'Respekt. Das war wild.', 'Puh. Ich brauch einen Tee.'],
+})
+
 ZENTRALE = {
  'Altstadt': ['Zentrale an Taxi eins: Kundschaft in der Altstadt. Bitte abholen.', 'Taxi eins, bitte kommen. Fahrgast wartet in der Altstadt.',
               'Neuer Auftrag in der Altstadt. Der Kunde steht schon bereit.'],
