@@ -146,6 +146,7 @@ body.touch #tc{display:block}
 .tb{position:fixed;z-index:4;width:70px;height:70px;border-radius:50%;font:800 15px Nunito,sans-serif;display:flex;align-items:center;justify-content:center;padding:0;background:rgba(18,18,28,.6);color:#fff;border:2px solid rgba(255,255,255,.35);box-shadow:none}
 #sPad{position:fixed;z-index:4;left:14px;bottom:16px;width:170px;height:70px;border-radius:35px;background:rgba(18,18,28,.6);border:2px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:rgba(255,255,255,.55);font:800 26px Nunito,sans-serif;touch-action:none}
 #sKnob{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#ffd23f;border:3px solid #111;box-shadow:0 2px 0 #111;transition:transform .12s ease-out}#sPad.act #sKnob{transition:none}
+#wGrab{display:none;position:fixed;z-index:3;border-radius:50%;touch-action:none}body.touch.cock #wGrab{display:block}body.touch.cock #sPad{display:none}
 #tG{right:14px;bottom:16px;width:80px;height:80px;background:rgba(40,160,80,.75)}
 #tB{right:104px;bottom:16px;background:rgba(200,60,60,.7)}
 #tH{right:22px;bottom:108px;width:56px;height:56px;font-size:13px}
@@ -153,6 +154,7 @@ body.touch #tc{display:block}
 @media (max-width:700px){body.touch #hudB{bottom:104px}#radN{min-width:0;max-width:92px;font-size:16px}#rad button{width:26px}#cl{gap:6px}#tH{left:170px;right:auto;bottom:30px;width:46px;height:46px;font-size:12px}#sPad{left:10px;width:152px;padding:0 10px}#tB{right:98px}#tG{right:10px}}
 @media (max-width:700px) and (orientation:portrait){#hudTC{left:max(10px,env(safe-area-inset-left));transform:none;width:calc(100vw - 86px)}#hudTL{top:calc(max(10px,env(safe-area-inset-top)) + (100vw - 86px)/2.5 + 112px)}#mirV{border-width:5px}}
 @media (max-width:700px) and (orientation:portrait){body.cock #hudTL{top:max(10px,env(safe-area-inset-top))}#feed{width:min(230px,calc(100vw - 86px))}}
+@media (max-width:700px){body.cock #tH{left:auto;right:22px;bottom:108px;width:52px;height:52px}}
 @media (max-height:480px){#hudTL{width:92px}#mm{width:92px;height:92px}#goalW,#goalT{display:none}#tH{bottom:100px}}
 @media (max-height:480px) and (min-width:701px){#hudTC{width:min(260px,calc(100vw - 2*150px))}}
 </style>
@@ -186,7 +188,7 @@ body.touch #tc{display:block}
  </div>
 </div>
 <div id="lcol"><div id="feed" role="status" aria-live="polite"></div></div>
-<div id="tc"><div id="sPad" aria-label="Lenken: nach links oder rechts wischen"><span class="ar">‹</span><i id="sKnob"></i><span class="ar">›</span></div><button class="tb" id="tB" data-k="B" aria-label="Bremsen">Bremse</button><button class="tb" id="tG" data-k="G" aria-label="Gas geben">Gas</button><button class="tb" id="tH" data-k="H" aria-label="Handbremse">HB</button></div>
+<div id="tc"><div id="wGrab" aria-label="Lenkrad: mit dem Finger drehen"></div><div id="sPad" aria-label="Lenken: nach links oder rechts wischen"><span class="ar">‹</span><i id="sKnob"></i><span class="ar">›</span></div><button class="tb" id="tB" data-k="B" aria-label="Bremsen">Bremse</button><button class="tb" id="tG" data-k="G" aria-label="Gas geben">Gas</button><button class="tb" id="tH" data-k="H" aria-label="Handbremse">HB</button></div>
 
 <style>
 #start{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(17,17,17,.25)}
@@ -811,6 +813,15 @@ document.querySelectorAll('#tc .tb').forEach(b=>{const k=b.dataset.k,on=e=>{e.pr
  const up=e=>{if(e.pointerId!==pid)return;pid=null;car.ana=0;pad.classList.remove('act');kn.style.transform='';};
  pad.addEventListener('pointerdown',e=>{e.preventDefault();pid=e.pointerId;const r=pad.getBoundingClientRect();x0=r.left+r.width/2;pad.classList.add('act');try{pad.setPointerCapture(pid);}catch(x){}mv(e);});
  pad.addEventListener('pointermove',mv);pad.addEventListener('pointerup',up);pad.addEventListener('pointercancel',up);pad.addEventListener('lostpointercapture',up);}
+/* Lenkrad direkt mit dem Finger drehen */
+let wGrabA=null;
+{const g=$('wGrab');let pid=null,a0=0,cx=0,cy=0;const MAXA=150;
+ const ang=e=>Math.atan2(e.clientY-cy,e.clientX-cx)*180/Math.PI;
+ const mv=e=>{if(e.pointerId!==pid)return;if(Math.hypot(e.clientX-cx,e.clientY-cy)<14)return;const a=ang(e);let d=a-a0;if(d>180)d-=360;if(d<-180)d+=360;a0=a;
+  wGrabA=clamp(wGrabA+d,-MAXA,MAXA);const v=wGrabA/MAXA;car.ana=-Math.sign(v)*Math.pow(Math.abs(v),1.25);};
+ const up=e=>{if(e.pointerId!==pid)return;pid=null;wGrabA=null;car.ana=0;};
+ g.addEventListener('pointerdown',e=>{e.preventDefault();const r=g.getBoundingClientRect();cx=r.left+r.width/2;cy=r.top+r.height/2;pid=e.pointerId;wGrabA=0;a0=ang(e);try{g.setPointerCapture(pid);}catch(x){}});
+ g.addEventListener('pointermove',mv);g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up);g.addEventListener('lostpointercapture',up);}
 function placeHud(){const nav=$('nav'),hint=$('hint'),ms=$('mirS'),wd=$('wanted');
  if(cock){$('ckNav').appendChild(nav);nav.appendChild(hint);$('ckMirS').appendChild(ms);$('lcol').insertBefore(wd,$('feed'));}
  else{const tc=$('hudTC');$('mir').appendChild(ms);tc.appendChild(nav);tc.appendChild(hint);tc.appendChild(wd);}}
@@ -987,7 +998,7 @@ function game(dt){
  let tx,tz,col,label='';
  if(state==='pickup'&&wait){const d=Math.hypot(wait.sp.x-car.x,wait.sp.z-car.z);tx=wait.sp.x;tz=wait.sp.z;col='#3ddc84';label=wait.t.name+' wartet';
   pose(wait.m,time,'wave');wait.b.userData.cone.forEach(c=>c.position.y=3+Math.sin(time*3)*.3);
-  if(d<11&&spd<2.5){if(POL.lvl)setHint('Mit Polizei im Nacken steigt keiner ein');else board();}else setHint(POL.lvl?'Polizei abhängen!':d<40?(spd>=2.5?'Anhalten, damit '+wait.t.name+' einsteigt':'Näher ranfahren'):'');}
+  if(d<11&&spd<2.5){board();if(POL.lvl&&P){P.mood=clamp(P.mood-12,0,100);setTimeout(()=>{if(P)line('cops',true);},1800);}}else setHint(d<40?(spd>=2.5?'Anhalten, damit '+wait.t.name+' einsteigt':'Näher ranfahren'):'');}
  else if(state==='ride'&&P){const d=Math.hypot(dest.rx-car.x,dest.rz-car.z);tx=dest.rx;tz=dest.rz;col='#ffd23f';label=dest.name;
   P.dist+=spd*dt;if(spd<1)P.wait+=dt;P.el+=dt;P.fare=4.5+P.dist*2.5/1000*2.4+P.wait*.06;$('fare').textContent=eur(P.fare);
   const t=P.t;let dm=0;if(kmh>t.vmax){dm-=(kmh-t.vmax)*.06;if(kmh>t.vmax+8&&t.fan===0)line('fast');}
@@ -1036,7 +1047,8 @@ function ckUpdate(dt){if(!cock)return;const L=ckLayout();L.bob+=(clamp(-aF*.9,-8
   else{const st=$('st').getBoundingClientRect(),tp=Math.round(st.bottom+8);if(ckPrev.sb!=='p'+tp){ckPrev.sb='p'+tp;hb.style.bottom='auto';hb.style.top=tp+'px';hb.style.left='';hb.style.width='';}
    const fb=$('bub').classList.contains('on')?Math.round(hb.getBoundingClientRect().bottom+6):tp;if(ckPrev.fb!==fb){ckPrev.fb=fb;$('lcol').style.top=fb+'px';}}}
  $('ckIn').style.transform=`translate(${(L.ox+sh).toFixed(1)}px,${(L.oy+L.bob*L.s+sh).toFixed(1)}px) scale(${L.s.toFixed(5)})`;
- $('ckWheel').style.transform=`scaleY(.93) rotate(${(-car.steer*52).toFixed(1)}deg)`;
+ $('ckWheel').style.transform=`scaleY(.93) rotate(${(wGrabA!==null?wGrabA:-car.steer*52).toFixed(1)}deg)`;
+ {const r=Math.round(370*L.s),x=Math.round(L.ox+782*L.s-r),y=Math.round(L.oy+L.bob*L.s+1150*L.s-r),k=x+','+y+','+r;if(ckPrev.wg!==k){ckPrev.wg=k;const g=$('wGrab').style;g.left=x+'px';g.top=y+'px';g.width=g.height=2*r+'px';}}
  const v=String(Math.round(Math.abs(car.vF)*3.6));if(ckPrev.v!==v){ckPrev.v=v;$('ckSpd').textContent=v;}
  const f=P?P.fare.toFixed(2):'0.00';if(ckPrev.f!==f){ckPrev.f=f;$('ckFare').textContent=f;}
  const lm=P?'FAHRT':'FREI';if(ckPrev.l!==lm){ckPrev.l=lm;$('ckLamp').textContent=lm;$('ckLamp').classList.toggle('busy',!!P);}
