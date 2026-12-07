@@ -68,13 +68,14 @@ button,#sPad{touch-action:none}
 #ckIn{position:absolute;left:0;top:0;width:2576px;height:1610px;transform-origin:0 0}
 #ckBase{position:absolute;left:0;top:0;width:2576px;height:1610px}
 #ckWheel{position:absolute;left:397px;top:763px;width:700px;height:700px;transform-origin:350px 350px}
-#ckMir{position:absolute;left:1150px;top:302px;width:482px;height:108px}
-#ckLed{position:absolute;left:1152px;top:808px;width:342px;height:76px;border-radius:7px;background:radial-gradient(120% 140% at 50% 40%,#2a0d0a,#120605);box-shadow:inset 0 0 14px rgba(0,0,0,.8);display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:0 18px;font:700 52px/1 'DSEG7-Classic',monospace;color:#ff4a24;text-shadow:0 0 8px rgba(255,70,30,.85),0 0 22px rgba(255,60,20,.45)}
+#ckMir{position:absolute;left:1068px;top:262px;width:520px;height:130px}
+#ckLed{position:absolute;left:1152px;top:766px;width:356px;height:122px;border-radius:10px;background:radial-gradient(120% 140% at 50% 40%,#2a0d0a,#120605);box-shadow:inset 0 0 14px rgba(0,0,0,.8);display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:22px 24px 0;font:700 66px/1 'DSEG7-Classic',monospace;color:#ff4a24;text-shadow:0 0 8px rgba(255,70,30,.85),0 0 22px rgba(255,60,20,.45)}
 #ckLed i{font:800 44px/1 Nunito,sans-serif;font-style:normal;order:-1;margin-right:auto;color:#ff4a24}
-#ckLamp{position:absolute;left:1418px;top:776px;width:84px;height:28px;border-radius:4px;background:#1b1d22;display:flex;align-items:center;justify-content:center;font:800 19px/1 Nunito,sans-serif;letter-spacing:.06em;color:#7dff8a;text-shadow:0 0 6px rgba(80,255,110,.7)}#ckLamp.busy{color:#ff6a3d;text-shadow:0 0 6px rgba(255,90,50,.8)}
-#ckSpd{position:absolute;left:781px;top:930px;width:68px;height:62px;border-radius:6px;background:#141a1c;display:flex;align-items:center;justify-content:center;font:700 34px/1 'DSEG7-Classic',monospace;color:#e9f5f2;text-shadow:0 0 6px rgba(200,255,240,.5)}
-#ckRad{position:absolute;left:1222px;top:1146px;width:218px;height:56px;border-radius:5px;background:#170807;display:flex;align-items:center;justify-content:center;font:800 26px/1 Nunito,sans-serif;letter-spacing:.06em;color:#ff4a24;text-shadow:0 0 6px rgba(255,70,30,.8);white-space:nowrap;overflow:hidden}
-#ckRP,#ckRN{position:absolute;top:1120px;width:170px;height:170px;background:transparent;border:0;pointer-events:auto;cursor:pointer}#ckRP{left:1160px}#ckRN{left:1330px}
+#ckLamp{position:absolute;left:1414px;top:776px;width:84px;height:26px;border-radius:4px;background:transparent;display:flex;align-items:center;justify-content:center;font:800 19px/1 Nunito,sans-serif;letter-spacing:.06em;color:#7dff8a;text-shadow:0 0 6px rgba(80,255,110,.7)}#ckLamp.busy{color:#ff6a3d;text-shadow:0 0 6px rgba(255,90,50,.8)}
+#ckSign{position:absolute;left:1268px;top:727px;width:116px;height:30px;border-radius:5px 5px 0 0;background:#1e1a18;display:flex;align-items:center;justify-content:center;font:800 15px/1 Nunito,sans-serif;letter-spacing:.08em;color:#ffb347}
+#ckSpd{position:absolute;left:779px;top:920px;width:70px;height:86px;border-radius:6px;background:#141a1c;display:flex;align-items:center;justify-content:center;font:700 34px/1 'DSEG7-Classic',monospace;color:#e9f5f2;text-shadow:0 0 6px rgba(200,255,240,.5)}
+#ckRad{position:absolute;left:1176px;top:1144px;width:310px;height:80px;border-radius:6px;background:#170807;display:flex;align-items:center;justify-content:center;font:800 34px/1 Nunito,sans-serif;letter-spacing:.06em;color:#ff4a24;text-shadow:0 0 6px rgba(255,70,30,.8);white-space:nowrap;overflow:hidden}
+#ckRP,#ckRN{position:absolute;top:1100px;width:200px;height:190px;background:transparent!important;border:0!important;box-shadow:none!important;outline:none;padding:0;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;pointer-events:auto;cursor:pointer}#ckRP{left:1130px}#ckRN{left:1330px}
 body.cock #mirV,body.cock #mir::before{display:none}body.cock #cl{display:none}body.cock #mir{margin-top:0}
 #mword{font-weight:700;color:#cfd3dc;white-space:nowrap}
 #moodW{width:56px;height:6px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden;flex:none}
@@ -129,7 +130,7 @@ body.touch #tc{display:block}
 </style>
 <div id="pl"></div><div id="pr"></div><div id="tf"></div><svg id="dashS"></svg><svg id="wheel"></svg>
 <div id="ck" aria-hidden="true"><div id="ckRoof"></div><div id="ckIn"><img id="ckBase" src="assets/cockpit.webp" alt=""><img id="ckWheel" src="assets/wheel.webp" alt=""><div id="ckMir"></div>
- <div id="ckLed"><span id="ckFare">0.00</span><i>€</i></div><div id="ckLamp">FREI</div><div id="ckSpd">0</div><div id="ckRad">ROCK FM</div>
+ <div id="ckLed"><span id="ckFare">0.00</span><i>€</i></div><div id="ckLamp">FREI</div><div id="ckSign">TAXAMETER</div><div id="ckSpd">0</div><div id="ckRad">ROCK FM</div>
  <button id="ckRP" aria-label="Vorheriger Sender"></button><button id="ckRN" aria-label="Nächster Sender"></button></div></div>
 <div class="hud" id="hudTL">
  <canvas id="mm" width="248" height="248" aria-label="Minikarte"></canvas>
