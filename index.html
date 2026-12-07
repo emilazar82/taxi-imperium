@@ -128,7 +128,30 @@ body.cock #bub b{display:inline;font-size:13px;margin-right:6px}
 body.cock #bub b::after{content:':'}
 body.cock #bub.on{animation:subIn .2s ease-out}
 @keyframes subIn{from{opacity:0}to{opacity:1}}
-body.cock #talk button{min-height:30px;padding:0 10px;font-size:12px;background:rgba(18,18,28,.72);color:#fff;border:1px solid rgba(255,255,255,.25);box-shadow:none}
+body.cock #talk,body.cock #wanted{display:none!important}
+#ckPol{display:none;position:absolute;inset:0;padding:8px 14px 0 100px;flex-direction:column;justify-content:center;gap:4px;background:linear-gradient(#10161a,#0a0e11)}
+#ckNav.p #ckPol{display:flex}
+#ckPolS{font:800 30px/1 Nunito,sans-serif;color:#ffd23f;letter-spacing:4px}#ckPolS::before{content:'POLIZEI  ';letter-spacing:1px;color:#fff;font-size:24px}
+#ckPolT{font:800 24px/1.1 Nunito,sans-serif;color:#ff8a7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ckPolB{position:absolute;left:0;bottom:0;height:9px;width:0;background:linear-gradient(90deg,#3ddc84,#ffd23f)}
+#ckNav.p::before{content:'';position:absolute;left:14px;top:22px;width:62px;height:62px;border-radius:50%;z-index:1;animation:polL .5s steps(1) infinite}
+@keyframes polL{0%{background:#ff2a3a;box-shadow:0 0 18px #ff2a3a}50%{background:#2a6bff;box-shadow:0 0 18px #2a6bff}}
+#ckSir{position:absolute;inset:0;display:none;pointer-events:none;animation:sirV .5s steps(1) infinite}
+body.pol #ckSir{display:block}
+@keyframes sirV{0%{box-shadow:inset 26px 0 40px -20px rgba(255,42,58,.75)}50%{box-shadow:inset -26px 0 40px -20px rgba(42,107,255,.75)}}
+@media (prefers-reduced-motion:reduce){#ckSir,#ckNav.p::before{animation:none}}
+#ckTalk{position:absolute;left:1020px;top:218px;width:520px;height:134px;background:transparent!important;border:0!important;box-shadow:none!important;padding:0;pointer-events:auto;-webkit-tap-highlight-color:transparent;display:none;cursor:pointer}
+#ckMirS.t+#ckTalk{display:block}
+#ckMirS.t #mirS::after{content:'💬';margin-left:2px}
+@media (orientation:portrait){
+ body.cock #hudTL{flex-direction:row;align-items:flex-start;width:auto;gap:6px}
+ body.cock #mm{width:84px;height:84px}
+ body.cock #st{padding:5px 9px}body.cock #st b{font-size:17px}body.cock #rides,body.cock #goalW,body.cock #goalT{display:none}
+ body.cock #hudTR{flex-direction:row;gap:6px}
+ body.cock #hudTR .ib{width:38px;height:38px;min-height:38px;border-radius:10px}
+ body.cock #hudTR .ib svg{width:19px;height:19px}
+ body.cock #bub{font-size:13px;padding:4px 10px}
+}
 #cl{display:flex;gap:8px;align-items:stretch}
 .ins{padding:6px 10px;text-align:center;display:flex;flex-direction:column;justify-content:center}
 #spd b{font:900 30px/1 Nunito,sans-serif;color:#fff;display:block;min-width:52px}
@@ -159,8 +182,8 @@ body.touch #tc{display:block}
 @media (max-height:480px) and (min-width:701px){#hudTC{width:min(260px,calc(100vw - 2*150px))}}
 </style>
 <div id="pl"></div><div id="pr"></div><div id="tf"></div><svg id="dashS"></svg><svg id="wheel"></svg>
-<div id="ck" aria-hidden="true"><div id="ckRoof"></div><div id="ckIn"><img id="ckBase" src="assets/cockpit.webp" alt=""><div id="ckMir"></div><img id="ckMirF" src="assets/mirror.svg" alt=""><img id="ckWheel" src="assets/wheel.svg" alt="">
- <div id="ckLed"><span id="ckFare">0.00</span><i>€</i></div><div id="ckLamp">FREI</div><div id="ckSpd">0</div><div id="ckPay"></div><div id="ckNav"></div><div id="ckMirS"></div><div id="ckRad">ROCK FM</div>
+<div id="ck" aria-hidden="true"><div id="ckRoof"></div><div id="ckSir"></div><div id="ckIn"><img id="ckBase" src="assets/cockpit.webp" alt=""><div id="ckMir"></div><img id="ckMirF" src="assets/mirror.svg" alt=""><img id="ckWheel" src="assets/wheel.svg" alt="">
+ <div id="ckLed"><span id="ckFare">0.00</span><i>€</i></div><div id="ckLamp">FREI</div><div id="ckSpd">0</div><div id="ckPay"></div><div id="ckNav"><div id="ckPol"><b id="ckPolS"></b><span id="ckPolT"></span><i id="ckPolB"></i></div></div><div id="ckMirS"></div><button id="ckTalk" aria-label="Fahrgast ansprechen"></button><div id="ckRad">ROCK FM</div>
  <button id="ckRP" aria-label="Vorheriger Sender"></button><button id="ckRN" aria-label="Nächster Sender"></button></div></div>
 <div class="hud" id="hudTL">
  <canvas id="mm" width="248" height="248" aria-label="Minikarte"></canvas>
@@ -823,7 +846,7 @@ let wGrabA=null;
  g.addEventListener('pointerdown',e=>{e.preventDefault();const r=g.getBoundingClientRect();cx=r.left+r.width/2;cy=r.top+r.height/2;pid=e.pointerId;wGrabA=0;a0=ang(e);try{g.setPointerCapture(pid);}catch(x){}});
  g.addEventListener('pointermove',mv);g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up);g.addEventListener('lostpointercapture',up);}
 function placeHud(){const nav=$('nav'),hint=$('hint'),ms=$('mirS'),wd=$('wanted');
- if(cock){$('ckNav').appendChild(nav);nav.appendChild(hint);$('ckMirS').appendChild(ms);$('lcol').insertBefore(wd,$('feed'));}
+ if(cock){$('ckNav').appendChild(nav);nav.appendChild(hint);$('ckMirS').appendChild(ms);}
  else{const tc=$('hudTC');$('mir').appendChild(ms);tc.appendChild(nav);tc.appendChild(hint);tc.appendChild(wd);}}
 function toggleCam(){cock=!cock;if(!cock){$('hudTC').style.top='';$('hudB').style.bottom='';$('hudB').style.top='';$('hudB').style.left='';$('hudB').style.width='';ckPrev.tc=null;ckPrev.sb=null;}document.body.classList.toggle('cock',cock);placeHud();document.body.classList.toggle('chase',!cock);}
 $('bCam').onclick=toggleCam;$('bVoice').onclick=()=>{voiceOn=!voiceOn;applyMute();};
@@ -835,6 +858,7 @@ function applyMute(){const m=!voiceOn;$('bVoice').setAttribute('aria-pressed',vo
 try{if(localStorage.getItem('ti_mute'))voiceOn=false;}catch(e){}applyMute();placeHud();
 $('rPrev').onclick=()=>setStation(stI-1);$('rNext').onclick=()=>setStation(stI+1);
 document.querySelectorAll('#talk button').forEach(b=>b.onclick=()=>talk(+b.dataset.t));
+$('ckTalk').onclick=()=>{if(!P)return;const i=[0,1,2].find(k=>!P.chat[k]);if(i!==undefined)talk(i);};
 let hornT=0;function horn(){sfx('horn');hornT=time;if(P&&P.t.id==='kev')P.mood=Math.min(100,P.mood+2);}
 
 const CR=1.5;
@@ -879,7 +903,7 @@ function updKO(w,dt){const k=w.ko;k.t+=dt;
 /* ---------- Polizei: Fahndung, Verfolgung, Abhängen ---------- */
 const POL={lvl:0,lost:0,bust:0,cops:[],seen:false};
 function crime(n,why){const before=POL.lvl;POL.lvl=Math.min(3,POL.lvl+n);POL.lost=0;
- if(POL.lvl>before){toast('🚨','Polizei alarmiert',why,'cop');while(POL.cops.filter(c=>!c.leave).length<POL.lvl)spawnCop();if(P&&before===0)setTimeout(()=>line('cops',true),2200);}}
+ if(POL.lvl>before){if(!cock)toast('🚨','Polizei alarmiert',why,'cop');while(POL.cops.filter(c=>!c.leave).length<POL.lvl)spawnCop();if(P&&before===0)setTimeout(()=>line('cops',true),2200);}}
 function spawnCop(){const M=MOD['SM_Veh_Car_Police_01'];if(!M)return;let best=null;
  for(let t=0;t<200;t++){const i=(Math.random()<.5?-1:1)*(1+Math.floor(Math.random()*NI)),j=NJ0+Math.floor(Math.random()*(NJ1-NJ0+1)),x=i*PITCH,z=j*PITCH,d=Math.hypot(x-car.x,z-car.z);
   const behind=((x-car.x)*Math.sin(car.h)+(z-car.z)*Math.cos(car.h))<0;if(d>85&&d<190&&(behind||t>120)){best=[i,j];break;}}
@@ -986,7 +1010,7 @@ function board(){const t=wait.t;scene.remove(wait.m,wait.b);seatPassenger(wait.m
  document.querySelectorAll('#talk button').forEach(b=>b.disabled=false);$('talk').classList.add('on');line('hi',true);}
 function arrive(){const fare=P.fare,m=P.mood,tip=m<25?0:fare*clamp((m-45)/110,0,.35),stars=clamp(1+Math.round(m/25),1,5);
  save.cash+=fare+tip;save.rides++;save.stars+=stars;stats();sfx('coin');line(m<25?'bad':'bye',true);
- toast('💶','+ '+eur(fare+tip),`Fahrpreis ${eur(fare)} · Trinkgeld ${eur(tip)} · ${'★'.repeat(stars)}${'☆'.repeat(5-stars)}`,'ok',4.5);
+ if(!cock)toast('💶','+ '+eur(fare+tip),`Fahrpreis ${eur(fare)} · Trinkgeld ${eur(tip)} · ${'★'.repeat(stars)}${'☆'.repeat(5-stars)}`,'ok',4.5);
  {const cp=$('ckPay');cp.innerHTML=`${(fare+tip).toFixed(2)}<small>${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(5-stars)}</span></small>`;cp.classList.remove('on');void cp.offsetWidth;cp.classList.add('on');payT=3.2;}
  scene.remove(dest.b,dest.r);if(cab.m){taxi.remove(cab.m);cab.m=null;}dest=null;P=null;state='free';spawnT=3;$('lamp').textContent='FREI';$('lamp').classList.remove('busy');$('talk').classList.remove('on');$('fare').textContent=eur(0);}
 function talk(i){if(!P||P.chat[i])return;P.chat[i]=1;document.querySelectorAll('#talk button')[i].disabled=true;P.mood=clamp(P.mood+P.t.talk,0,100);P.last=time;{const[id,tx]=draw(P.t.id+'chat'+i,P.t.chat[i]);speak(P.t,tx,id);}
@@ -1044,9 +1068,12 @@ function ckUpdate(dt){if(!cock)return;const L=ckLayout();L.bob+=(clamp(-aF*.9,-8
   const hb=$('hudB'),port=innerWidth<innerHeight;
   if(!port){const W=innerWidth,w=Math.round(clamp(760*L.s,260,560)),cx=Math.round(Math.min(W-w/2-8,L.ox+1900*L.s)),tp=Math.round(L.oy+905*L.s),k=w+','+cx+','+tp;
    if(ckPrev.sb!==k){ckPrev.sb=k;hb.style.bottom='auto';hb.style.top=tp+'px';hb.style.left=cx+'px';hb.style.width=w+'px';}feedPos();}
-  else{const st=$('st').getBoundingClientRect(),tp=Math.round(st.bottom+8);if(ckPrev.sb!=='p'+tp){ckPrev.sb='p'+tp;hb.style.bottom='auto';hb.style.top=tp+'px';hb.style.left='';hb.style.width='';}
+  else{const st=$('hudTL').getBoundingClientRect(),tp=Math.round(Math.max(st.bottom,$('hudTR').getBoundingClientRect().bottom)+8);if(ckPrev.sb!=='p'+tp){ckPrev.sb='p'+tp;hb.style.bottom='auto';hb.style.top=tp+'px';hb.style.left='';hb.style.width='';}
    const fb=$('bub').classList.contains('on')?Math.round(hb.getBoundingClientRect().bottom+6):tp;if(ckPrev.fb!==fb){ckPrev.fb=fb;$('lcol').style.top=fb+'px';}}}
  $('ckIn').style.transform=`translate(${(L.ox+sh).toFixed(1)}px,${(L.oy+L.bob*L.s+sh).toFixed(1)}px) scale(${L.s.toFixed(5)})`;
+ {const pl=!!POL.lvl;if(ckPrev.pl!==pl){ckPrev.pl=pl;document.body.classList.toggle('pol',pl);$('ckNav').classList.toggle('p',pl);}
+  if(pl){const a=$('wStars').textContent,b=$('wTxt').textContent,c=$('wFill').style.width;if(ckPrev.pa!==a+b+c){ckPrev.pa=a+b+c;$('ckPolS').textContent=a;$('ckPolT').textContent=b;$('ckPolB').style.width=c;}}
+  const tk=!!(P&&[0,1,2].some(k=>!P.chat[k]));if(ckPrev.tk!==tk){ckPrev.tk=tk;$('ckMirS').classList.toggle('t',tk);}}
  $('ckWheel').style.transform=`scaleY(.93) rotate(${(wGrabA!==null?wGrabA:-car.steer*52).toFixed(1)}deg)`;
  {const r=Math.round(370*L.s),x=Math.round(L.ox+782*L.s-r),y=Math.round(L.oy+L.bob*L.s+1150*L.s-r),k=x+','+y+','+r;if(ckPrev.wg!==k){ckPrev.wg=k;const g=$('wGrab').style;g.left=x+'px';g.top=y+'px';g.width=g.height=2*r+'px';}}
  const v=String(Math.round(Math.abs(car.vF)*3.6));if(ckPrev.v!==v){ckPrev.v=v;$('ckSpd').textContent=v;}
