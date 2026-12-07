@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 700" width="700" height="700">
+  <defs>
+    <radialGradient id="rim" cx="45%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#4a4c55"/>
+      <stop offset=".55" stop-color="#34363e"/>
+      <stop offset="1" stop-color="#23242a"/>
+    </radialGradient>
+    <linearGradient id="pad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#454750"/>
+      <stop offset="1" stop-color="#2c2d34"/>
+    </linearGradient>
+    <linearGradient id="spoke" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#40424b"/>
+      <stop offset="1" stop-color="#2a2b31"/>
+    </linearGradient>
+    <pattern id="chk" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#f4c430"/>
+      <rect width="6" height="6" fill="#1c1a18"/>
+      <rect x="6" y="6" width="6" height="6" fill="#1c1a18"/>
+    </pattern>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000" flood-opacity=".35"/>
+    </filter>
+  </defs>
+  <g filter="url(#sh)" stroke="#191214" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Kranz -->
+    <path fill="url(#rim)" stroke-width="9" fill-rule="evenodd"
+      d="M350 20a330 330 0 1 0 .1 0Z M350 86a264 264 0 1 1-.1 0Z"/>
+    <!-- Speichen links, rechts, unten -->
+    <path fill="url(#spoke)" stroke-width="8" d="M92 318 L232 300 Q250 350 236 392 L96 386 Q86 352 92 318Z"/>
+    <path fill="url(#spoke)" stroke-width="8" d="M608 318 L468 300 Q450 350 464 392 L604 386 Q614 352 608 318Z"/>
+    <path fill="url(#spoke)" stroke-width="8" d="M300 450 L400 450 L386 612 Q350 622 314 612Z"/>
+    <path fill="#1c1d22" stroke-width="5" d="M330 510 L370 510 L364 586 L336 586Z"/>
+    <!-- Prallplatte -->
+    <path fill="url(#pad)" stroke-width="9" d="M226 300 Q232 250 288 240 Q350 232 412 240 Q468 250 474 300 L470 402 Q462 470 400 482 Q350 490 300 482 Q238 470 230 402Z"/>
+    <path fill="none" stroke="#5a5d68" stroke-width="3" opacity=".7" d="M250 300 Q256 262 296 256 Q350 250 404 256 Q444 262 450 300"/>
+    <!-- Tasten auf den Speichen -->
+    <rect x="124" y="330" width="34" height="22" rx="6" fill="#55585f" stroke-width="4"/>
+    <rect x="168" y="330" width="34" height="22" rx="6" fill="#55585f" stroke-width="4"/>
+    <rect x="498" y="330" width="34" height="22" rx="6" fill="#55585f" stroke-width="4"/>
+    <rect x="542" y="330" width="34" height="22" rx="6" fill="#55585f" stroke-width="4"/>
+    <!-- Taxi-Emblem -->
+    <circle cx="350" cy="360" r="44" fill="#d9a520" stroke-width="7"/>
+    <circle cx="350" cy="360" r="33" fill="url(#chk)" stroke="#8a6512" stroke-width="3"/>
+  </g>
+  <!-- Ziernaht und Glanz auf dem Kranz -->
+  <circle cx="350" cy="350" r="297" fill="none" stroke="#7d808b" stroke-width="2.5" stroke-dasharray="7 9" opacity=".55"/>
+  <path fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" opacity=".13" d="M118 230 A296 296 0 0 1 300 60"/>
+  <path fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity=".18" d="M130 240 A282 282 0 0 1 290 84"/>
+</svg>

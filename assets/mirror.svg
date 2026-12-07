@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" width="560" height="260">
+  <defs>
+    <linearGradient id="fr" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#43454d"/>
+      <stop offset="1" stop-color="#24252b"/>
+    </linearGradient>
+    <linearGradient id="glare" x1="0" y1="0" x2="1" y2=".6">
+      <stop offset="0" stop-color="#fff" stop-opacity=".22"/>
+      <stop offset=".3" stop-color="#fff" stop-opacity=".04"/>
+      <stop offset=".46" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".7" stop-color="#fff" stop-opacity=".08"/>
+      <stop offset=".85" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="gl"><rect x="20" y="98" width="520" height="134" rx="48"/></clipPath>
+    <filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000" flood-opacity=".35"/></filter>
+  </defs>
+  <g stroke="#191214" stroke-linejoin="round" filter="url(#sh)">
+    <!-- Halterung zum Dach -->
+    <path d="M262 0 L298 0 L304 70 Q304 84 290 86 L270 86 Q256 84 256 70Z" fill="url(#fr)" stroke-width="6"/>
+    <!-- Rahmen mit Loch für das Glas -->
+    <path fill="url(#fr)" stroke-width="7" fill-rule="evenodd"
+      d="M60 80 H500 Q552 80 552 132 V200 Q552 250 500 250 H60 Q8 250 8 200 V132 Q8 80 60 80Z
+         M68 98 H492 Q540 98 540 146 V186 Q540 232 492 232 H68 Q20 232 20 186 V146 Q20 98 68 98Z"/>
+    <!-- kleine Lichtschalter unten -->
+    <rect x="252" y="250" width="56" height="10" rx="4" fill="#2b2c32" stroke-width="4"/>
+  </g>
+  <rect x="20" y="98" width="520" height="134" rx="48" fill="url(#glare)" clip-path="url(#gl)"/>
+  <path d="M26 132 Q30 104 64 102" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>
+</svg>
