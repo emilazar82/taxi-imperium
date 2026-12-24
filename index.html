@@ -221,6 +221,7 @@ body.touch #tc{display:block}
 #sp ul{margin:8px 0 14px;padding-left:18px;font-size:14px}
 #go{font:28px Bangers,cursive;letter-spacing:1px;width:100%;min-height:56px}
 #sp small{display:block;margin-top:10px;color:#555;font-size:13px}
+@media (max-height:480px){#start{padding:10px}#sp{max-width:560px;padding:12px 20px 12px}#sp h1{font-size:38px;-webkit-text-stroke-width:2px;text-shadow:3px 3px 0 var(--ink)}#sp p{margin:4px 0;font-size:15px;line-height:1.3}#sp ul{margin:5px 0 10px}#sp small,body.touch #sp li:last-child{display:none}#go{min-height:52px}body.touch #tH{width:48px;height:48px;bottom:100px}}
 </style>
 <div id="start"><div class="pn" id="sp">
  <h1>Taxi Imperium</h1>
@@ -270,7 +271,7 @@ scene.fog=new THREE.Fog(0xe9a98a,140,520);
 const camera=new THREE.PerspectiveCamera(72,1,0.1,2400);
 const hemi=new THREE.HemisphereLight(0x9db8ff,0x5a4a40,0.6);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xffb070,1.7);sun.castShadow=true;
-sun.shadow.mapSize.set(TOUCH?2048:4096,TOUCH?2048:4096);Object.assign(sun.shadow.camera,{left:-75,right:75,top:75,bottom:-75,near:1,far:500});sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.04;sun.shadow.radius=3;
+sun.shadow.mapSize.set(TOUCH?1024:4096,TOUCH?1024:4096);Object.assign(sun.shadow.camera,{left:-75,right:75,top:75,bottom:-75,near:1,far:500});sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.04;sun.shadow.radius=3;
 scene.add(sun,sun.target);
 const sunDir=new THREE.Vector3(-0.6,0.35,0.7).normalize();
 const toon=o=>new THREE.MeshStandardMaterial(Object.assign({roughness:.92,metalness:0},o));
@@ -1116,6 +1117,11 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
 requestAnimationFrame(loop);
 $('go').disabled=true;
 $('bGfx').onclick=()=>{HQ=!HQ;renderer.shadowMap.enabled=HQ;scene.traverse(o=>{if(o.material&&!Array.isArray(o.material))o.material.needsUpdate=true;});$('bGfx').setAttribute('aria-pressed',HQ);toast('✨','Grafik '+(HQ?'hoch':'schnell'));};
+// Handy: läuft es zäh, erst weniger Bildpunkte, dann die schnelle Grafik
+if(TOUCH){let l=0,n=0,s=0;requestAnimationFrame(function mess(t){const d=(t-l)/1000;l=t;requestAnimationFrame(mess);
+ if(document.hidden||d>1.5||$('start').getBoundingClientRect().width){n=s=0;return;}
+ n++;s+=d;if(s<3)return;const fps=n/s;n=s=0;if(fps>=26)return;
+ if(PR>1){PR=Math.max(1,PR-.3);renderer.setPixelRatio(PR);resize();}else if(HQ&&fps<20)$('bGfx').click();});}
 $('bTime').onclick=()=>{tod=(tod+1)%TOD.length;applyTOD();toast('🕑',TOD[tod].name);};
 function applyStyle(){
  if(TOON){
