@@ -11,7 +11,11 @@ let last=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-last
 document.addEventListener('dblclick',no,{passive:false});
 addEventListener('wheel',e=>{if(e.ctrlKey)no(e);},{passive:false});
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','-','=','0'].includes(e.key))no(e);});})();</script>
-<title>Taxi Imperium</title>
+<title>Taxi Imperium: 3D-Taxispiel kostenlos im Browser</title>
+<link rel="canonical" href="https://emilazar82.github.io/taxi-imperium/">
+<meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:title" content="Taxi Imperium"><meta property="og:description" content="Fahrgäste mit eigener Laune, echtes Radio und ein Fuhrpark, der bis zum Taxi-Imperium wächst."><meta property="og:url" content="https://emilazar82.github.io/taxi-imperium/"><meta property="og:image" content="https://emilazar82.github.io/taxi-imperium/vorschau.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ffd23f">
+<link rel="manifest" href="app.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="symbol-192.png"><link rel="apple-touch-icon" href="symbol-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Taxi Imperium"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>#bTime,#bGfx{display:none!important}#fp .kl{display:flex;gap:8px;margin-bottom:12px}#fp .kl button{flex:1;align-items:center;min-height:40px;box-shadow:none;border-color:var(--ink)!important;color:var(--ink)!important;cursor:pointer!important;font-size:14px}#bPau.ruft{background:var(--yel)!important;color:#111!important}</style>
 <meta name="description" content="Taxi Imperium – Taxispiel in 3D: Fahrgäste durch die Doppelstadt Brückstadt fahren, Taximeter, Radio und Fahrgäste mit Laune.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://cdn.jsdelivr.net/npm/dseg@0.46.0/css/dseg.css" rel="stylesheet">
@@ -196,6 +200,7 @@ body.touch #tc{display:block}
  <div id="wanted" role="status"><b>POLIZEI</b><span id="wStars"></span><span id="wTxt"></span><div id="wBar"><i id="wFill"></i></div></div>
 </div>
 <div class="hud" id="hudTR">
+ <button class="ib" id="bPau" aria-label="Pause und Fuhrpark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8 5v14M16 5v14"/></svg></button>
  <button class="ib" id="bCam" aria-label="Kamera wechseln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="4"/></svg></button>
  <button class="ib" id="bVoice" aria-label="Stimmen an oder aus" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></button>
  <button class="ib" id="bTime" aria-label="Tageszeit wechseln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -220,19 +225,24 @@ body.touch #tc{display:block}
 #sp p{margin:6px 0}
 #sp ul{margin:8px 0 14px;padding-left:18px;font-size:14px}
 #go{font:28px Bangers,cursive;letter-spacing:1px;width:100%;min-height:56px}
+#sp.fuhr{max-width:640px;max-height:calc(100dvh - 24px);overflow:auto;touch-action:pan-y;transform:none}#sp.fuhr p,#sp.fuhr ul{display:none}#sp.fuhr h1{font-size:clamp(34px,8vw,50px)}
+#fp .kz{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:800;font-size:17px;margin:4px 0 8px}#fp .kz b{font-size:22px}
+#fp .rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:12px}#fp button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 11px;text-align:left;background:#fff;touch-action:manipulation}#fp button b{font-size:16px}#fp button span{font-weight:400;font-size:13px;line-height:1.25}#fp button i{font-style:normal;font-weight:800;margin-top:auto}#fp button.kauf{background:var(--yel)}#fp button:not(.kauf){box-shadow:none;border-color:#9a9a9a;color:#5b5b5b;cursor:default}
+#fp .fl{display:flex;gap:3px}#fp .fl u{width:26px;height:13px;border:2px solid var(--ink);border-radius:4px;background:#ddd}#fp .fl u.an{background:var(--yel)}
 #sp small{display:block;margin-top:10px;color:#555;font-size:13px}
-@media (max-height:480px){#start{padding:10px}#sp{max-width:560px;padding:12px 20px 12px}#sp h1{font-size:38px;-webkit-text-stroke-width:2px;text-shadow:3px 3px 0 var(--ink)}#sp p{margin:4px 0;font-size:15px;line-height:1.3}#sp ul{margin:5px 0 10px}#sp small,body.touch #sp li:last-child{display:none}#go{min-height:52px}body.touch #tH{width:48px;height:48px;bottom:100px}}
+@media (max-height:480px){#sp.fuhr h1{font-size:30px}#sp.fuhr .kz{margin:0 0 5px}#fp .rg{margin-bottom:8px}#start{padding:10px}#sp{max-width:560px;padding:12px 20px 12px}#sp h1{font-size:38px;-webkit-text-stroke-width:2px;text-shadow:3px 3px 0 var(--ink)}#sp p{margin:4px 0;font-size:15px;line-height:1.3}#sp ul{margin:5px 0 10px}#sp small,body.touch #sp li:last-child{display:none}#go{min-height:52px}body.touch #tH{width:48px;height:48px;bottom:100px}}
 </style>
 <div id="start"><div class="pn" id="sp">
  <h1>Taxi Imperium</h1>
  <p><b>Schicht 1 in Brückstadt.</b> Altstadt und Kiez im Westen, Downtown und Hafen im Osten, dazwischen die Bucht mit zwei Brücken.</p>
+ <div id="fp" hidden></div>
  <ul>
   <li>Fahrgäste mit grüner Säule abholen: ranfahren und anhalten.</li>
   <li>Zum gelben Ziel fahren. Fahrweise und Radio bestimmen das Trinkgeld.</li>
-  <li>Tastatur: WASD oder Pfeile, Leertaste Handbremse, C Kamera, R Radio, H Hupe, 1–3 reden.</li>
+  <li>Tastatur: WASD oder Pfeile, Leertaste Handbremse, C Kamera, R Radio, H Hupe, P Pause, 1–3 reden.</li>
  </ul>
  <button id="go">Lade Stadt…</button>
- <small>Prototyp Stufe 1 · 3D-Modelle: Synty POLYGON City · Stimmen über die Sprachausgabe deines Browsers</small>
+ <small>3D-Modelle: Synty POLYGON City · Radio: Livesender aus dem Netz</small>
 </div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -812,8 +822,20 @@ function toast(ic,t,sub,cls,dur){const f=$('feed');feedPos();while(f.children.le
  setTimeout(()=>{e.classList.add('out');setTimeout(()=>e.remove(),420);},(dur||3.6)*1000);}
 function feedPos(){if(cock&&innerWidth<innerHeight)return;const st=$('st').getBoundingClientRect();$('lcol').style.top=Math.round(st.bottom+8)+'px';}
 let save={cash:0,rides:0,stars:0};try{const s=JSON.parse(localStorage.getItem('taxiImperium1'));if(s&&typeof s.cash==='number')save=s;}catch(e){}
+/* ---------- Fuhrpark: eigene Taxis fahren mit und bringen Geld, bis das Imperium steht ---------- */
+const PREIS=[60,120,200,320,480,700,1000],AUSB={funk:['Funkzentrale','Fahrpreis +10 %',[80,200,450]],sitze:['Ledersitze','Gäste sind geduldiger',[60,160,380]]},PROMIN=3;
+save.taxis=clamp(save.taxis|0||1,1,8);save.funk=save.funk|0;save.sitze=save.sitze|0;let flT=0,flS=0;
+function flotte(dt){if(save.taxis<2)return;const e=(save.taxis-1)*PROMIN*dt/60;save.cash+=e;flS+=e;flT+=dt;if(flT>=60){flT=0;toast('🚕',(save.taxis>2?'Deine '+(save.taxis-1)+' Fahrer':'Dein Fahrer')+': + '+eur(flS),'','ok');flS=0;stats();}}
+function fuhrpark(){const f=$('fp');f.hidden=false;$('sp').classList.add('fuhr');f.textContent='';const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+ const k=E('div','kz');k.append(E('span','',save.taxis>=8?'Das Imperium steht: 8 Taxis':save.taxis+(save.taxis>1?' Taxis':' Taxi')+' von 8'),E('b','',eur(save.cash)));const l=E('div','fl');for(let i=0;i<8;i++)l.append(E('u',i<save.taxis?'an':''));
+ const g=E('div','rg');const kn=(n,t,p,fn)=>{const ok=p&&save.cash>=p,b=E('button',ok?'kauf':'');b.type='button';b.append(E('b','',n),E('span','',t),E('i','',p?p+' €':'fertig'));b.onclick=()=>{if(!ok)return;save.cash-=p;fn();try{initAudio();sfx('coin');}catch(e){}stats();fuhrpark();};g.append(b);};
+ const n=save.taxis;kn(n<8?(n+1)+'. Taxi mit Fahrer':'Fuhrpark komplett',n<8?'Bringt '+PROMIN+' € je Minute, solange du fährst':'Alle Straßen gehören dir',PREIS[n-1]||0,()=>{save.taxis++;if(save.taxis===8)toast('👑','Taxi-Imperium!','Acht Taxis, eine Stadt.','ok',7);});
+ for(const id in AUSB){const[a,t,p]=AUSB[id],s_=save[id];kn(a+(s_?' '+'I'.repeat(s_):''),t,p[s_]||0,()=>{save[id]++;});}
+ const z=E('div','kl'),zb=(t,id)=>{const b=E('button','',t());b.type='button';b.onclick=()=>{$(id).click();b.textContent=t();};z.append(b);};zb(()=>'Tageszeit: '+TOD[tod].name,'bTime');zb(()=>'Grafik: '+(HQ?'hoch':'schnell'),'bGfx');f.append(k,l,g,z);l.style.marginBottom='9px';}
+function pauseAn(){if(!running)return;running=false;for(const k in keys)keys[k]=false;for(const k in tch)tch[k]=false;car.ana=0;try{radioEl.pause();vEl.pause();if(AC)AC.suspend();if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}stats();fuhrpark();$('go').textContent='Weiterfahren';$('start').style.display='';document.body.classList.add('pau');}
+$('bPau').onclick=pauseAn;document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAn();});addEventListener('keydown',e=>{if(e.code==='KeyP'||e.code==='Escape')pauseAn();});
 function stats(){$('cash').textContent=eur(save.cash);$('rides').textContent=save.rides+' Fahrten · '+(save.rides?(save.stars/save.rides).toFixed(1).replace('.',',')+' ★':'–');
- const g=250;$('goalB').style.width=Math.min(100,save.cash/g*100)+'%';$('goalT').textContent=save.cash>=g?'Zweites Taxi bezahlbar! Kommt in Stufe 2':'Ziel: zweites Taxi (250 €)';
+ const n=save.taxis||1,g=n<8?PREIS[n-1]:0;$('goalB').style.width=(g?Math.min(100,save.cash/g*100):100)+'%';$('goalT').textContent=!g?'Taxi-Imperium: 8 Taxis':save.cash>=g?(n+1)+'. Taxi kaufen: Pause antippen':'Ziel: '+(n+1)+'. Taxi ('+g+' €)';$('bPau').classList.toggle('ruft',!!g&&save.cash>=g);
  try{localStorage.setItem('taxiImperium1',JSON.stringify(save));}catch(e){}}
 stats();
 let faceKey='';
@@ -1012,7 +1034,7 @@ function spawnFare(){let t;do{t=pick(TYPES);}while(t===lastType);lastType=t;cons
  wait={t,sp,m,b};state='pickup';{const[id,tx]=draw('zen'+sp.dk,LINES.zen['dispatch_'+DIST[sp.dk].name]);speak(null,tx,id);}}
 function board(){const t=wait.t;scene.remove(wait.m,wait.b);seatPassenger(wait.m);const sp=spot(wait.sp.x,wait.sp.z,350,1100)||spot(wait.sp.x,wait.sp.z,150,1400);
  const name=pick(POI[sp.dk]);dest={...sp,name};const b=beam('#ffd23f');b.position.set(sp.x,0,sp.z);const r=new THREE.Mesh(ringGeo,toon({color:lin('#ffd23f'),emissive:0xffb000,emissiveIntensity:.6}));r.rotation.x=Math.PI/2;r.position.set(sp.rx,0.3,sp.rz);scene.add(b,r);dest.b=b;dest.r=r;
- P={t,dest,mood:62,dist:0,wait:0,el:0,exp:Math.hypot(sp.x-car.x,sp.z-car.z)*1.45/9+22,lc:{},sh:{},last:-9,bad:time,chat:[0,0,0],fare:4.5};
+ P={t,dest,mood:62+save.sitze*7,dist:0,wait:0,el:0,exp:Math.hypot(sp.x-car.x,sp.z-car.z)*1.45/9+22,lc:{},sh:{},last:-9,bad:time,chat:[0,0,0],fare:4.5};
  wait=null;state='ride';sfx('ding');$('lamp').textContent='BESETZT';$('lamp').classList.add('busy');
  document.querySelectorAll('#talk button').forEach(b=>b.disabled=false);$('talk').classList.add('on');line('hi',true);}
 function arrive(){const fare=P.fare,m=P.mood,tip=m<25?0:fare*clamp((m-45)/110,0,.35),stars=clamp(1+Math.round(m/25),1,5);
@@ -1023,7 +1045,7 @@ function arrive(){const fare=P.fare,m=P.mood,tip=m<25?0:fare*clamp((m-45)/110,0,
 function talk(i){if(!P||P.chat[i])return;P.chat[i]=1;document.querySelectorAll('#talk button')[i].disabled=true;P.mood=clamp(P.mood+P.t.talk,0,100);P.last=time;{const[id,tx]=draw(P.t.id+'chat'+i,P.t.chat[i]);speak(P.t,tx,id);}
  if(i===1){const v=P.t.radio[ST[stI].id]||0;P.mood=clamp(P.mood+v*3,0,100);}}
 
-function game(dt){
+function game(dt){flotte(dt);
  const kmh=Math.abs(car.vF)*3.6,spd=Math.abs(car.vF);
  if(state==='free'){spawnT-=dt;if(spawnT<=0)spawnFare();}
  let tx,tz,col,label='';
@@ -1031,10 +1053,10 @@ function game(dt){
   pose(wait.m,time,'wave');wait.b.userData.cone.forEach(c=>c.position.y=3+Math.sin(time*3)*.3);
   if(d<11&&spd<2.5){board();if(POL.lvl&&P){P.mood=clamp(P.mood-12,0,100);setTimeout(()=>{if(P)line('cops',true);},1800);}}else setHint(d<40?(spd>=2.5?'Anhalten, damit '+wait.t.name+' einsteigt':'Näher ranfahren'):'');}
  else if(state==='ride'&&P){const d=Math.hypot(dest.rx-car.x,dest.rz-car.z);tx=dest.rx;tz=dest.rz;col='#ffd23f';label=dest.name;
-  P.dist+=spd*dt;if(spd<1)P.wait+=dt;P.el+=dt;P.fare=4.5+P.dist*2.5/1000*2.4+P.wait*.06;$('fare').textContent=eur(P.fare);
+  P.dist+=spd*dt;if(spd<1)P.wait+=dt;P.el+=dt;P.fare=(4.5+P.dist*2.5/1000*2.4+P.wait*.06)*(1+.1*save.funk);$('fare').textContent=eur(P.fare);
   const t=P.t;let dm=0;if(kmh>t.vmax){dm-=(kmh-t.vmax)*.06;if(kmh>t.vmax+8&&t.fan===0)line('fast');}
   if(t.fan>0&&kmh>55){dm+=t.fan*.8;if(kmh>70)line('fast');}
-  dm+=(t.radio[ST[stI].id]||0)*.35;if(P.el>P.exp){dm-=t.pat*.5;line('slow');}
+  dm+=(t.radio[ST[stI].id]||0)*.35;if(P.el>P.exp){dm-=t.pat*.5*(1-.2*save.sitze);line('slow');}
   if(time-P.bad>8&&kmh<=t.vmax&&kmh>15)dm+=.5;
   P.mood=clamp(P.mood+dm*dt,0,100);if(P.mood>86)line('happy');if(time-P.last>16&&Math.random()<dt*.12)line('muse');
   if(Math.abs(aF)>11&&spd>2&&time-crashT>.6)shock('brake');
@@ -1155,9 +1177,9 @@ function applyStyle(){
  }}
 loadAll((d,t)=>{$('go').textContent='Lade Stadt… '+Math.round(d/t*100)+' %';}).then(()=>{
  baseMats();buildCity();lampGrid();buildCars();buildPeople();applyStyle();applyTOD();drawMapBase();updAI(0.016,true);taxi.position.set(car.x,GY,car.z);
- ready=true;window.__car=car;window.__dbg={step(n){for(let i=0;i<n;i++)stepGame(.05);},get running(){return running},camera,get look(){return look},POL,crime,LAMPO,walkers,MIR,ARM,SIT,cab,seatPassenger,get car(){return car},physics,keys,tch,playVoice,VBUF,get taxi(){return taxi},makeChar,pose,renderer,scene,rotB};$('go').disabled=false;$('go').textContent='Schicht starten';
+ ready=true;window.__car=car;window.__dbg={step(n){for(let i=0;i<n;i++)stepGame(.05);},get running(){return running},camera,get look(){return look},POL,crime,LAMPO,walkers,MIR,ARM,SIT,cab,seatPassenger,get car(){return car},physics,keys,tch,playVoice,VBUF,get taxi(){return taxi},makeChar,pose,renderer,scene,rotB};$('go').disabled=false;$('go').textContent='Schicht starten';if(save.rides)fuhrpark();
 }).catch(e=>{$('go').textContent='Laden fehlgeschlagen';console.error(e);});
-$('go').onclick=()=>{if(!ready)return;$('start').style.display='none';try{initAudio();loadVoices();}catch(e){}running=true;setStation(0);camP.set(car.x,6,car.z-12);camH=car.h;};
+$('go').onclick=()=>{if(!ready)return;$('start').style.display='none';if(document.body.classList.contains('pau')){document.body.classList.remove('pau');running=true;try{if(voiceOn&&AC)AC.resume();radioEl.play().catch(()=>{});}catch(e){}return;}try{initAudio();loadVoices();}catch(e){}running=true;setStation(0);camP.set(car.x,6,car.z-12);camH=car.h;};
 
 }
 </script>
