@@ -71,7 +71,8 @@ button,#sPad{touch-action:none}
 #ckRoof{position:absolute;left:0;right:0;top:0;height:0;background:linear-gradient(rgba(60,56,52,.55),rgba(60,56,52,0) 70%,rgba(110,104,98,.9));pointer-events:none}
 #ckIn{position:absolute;left:0;top:0;width:2576px;height:1610px;transform-origin:0 0}
 #ckBase{position:absolute;left:0;top:0;width:2576px;height:1610px}
-#ckWheel{position:absolute;left:432px;top:800px;width:700px;height:700px;transform-origin:350px 350px;filter:drop-shadow(0 10px 10px rgba(0,0,0,.25))}
+#ckWheel{position:absolute;left:432px;top:800px;width:700px;height:700px;transform-origin:350px 350px;will-change:transform}
+body.touch .glass,body.touch .fc,body.touch #mirS{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(18,18,28,.85)}
 #ckMirF{position:absolute;left:1000px;top:120px;width:560px;height:260px;z-index:2}
 #ckMir{position:absolute;left:1020px;top:218px;width:520px;height:134px;z-index:1}
 #ckLed{position:absolute;left:1166px;top:740px;width:304px;height:130px;border-radius:10px;background:radial-gradient(120% 140% at 50% 40%,#2a0d0a,#120605);box-shadow:inset 0 0 14px rgba(0,0,0,.8);display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:22px 24px 0;font:700 66px/1 'DSEG7-Classic',monospace;color:#ff4a24;text-shadow:0 0 8px rgba(255,70,30,.85),0 0 22px rgba(255,60,20,.45)}
@@ -186,7 +187,7 @@ body.touch #tc{display:block}
 @media (max-height:480px) and (min-width:701px){#hudTC{width:min(260px,calc(100vw - 2*150px))}}
 </style>
 <div id="pl"></div><div id="pr"></div><div id="tf"></div><svg id="dashS"></svg><svg id="wheel"></svg>
-<div id="ck" aria-hidden="true"><div id="ckRoof"></div><div id="ckSir"></div><div id="ckIn"><img id="ckBase" src="assets/cockpit.webp" alt=""><div id="ckMir"></div><img id="ckMirF" src="assets/mirror.svg" alt=""><img id="ckWheel" src="assets/wheel.svg" alt="">
+<div id="ck" aria-hidden="true"><div id="ckRoof"></div><div id="ckSir"></div><div id="ckIn"><img id="ckBase" alt=""><div id="ckMir"></div><img id="ckMirF" src="assets/mirror.webp" alt=""><img id="ckWheel" src="assets/wheel.webp" alt="">
  <div id="ckLed"><span id="ckFare">0.00</span><i>€</i></div><div id="ckLamp">FREI</div><div id="ckSpd">0</div><div id="ckPay"></div><div id="ckNav"><div id="ckPol"><b id="ckPolS"></b><span id="ckPolT"></span><i id="ckPolB"></i></div></div><div id="ckMirS"></div><button id="ckTalk" aria-label="Fahrgast ansprechen"></button><div id="ckRad">ROCK FM</div>
  <button id="ckRP" aria-label="Vorheriger Sender"></button><button id="ckRN" aria-label="Nächster Sender"></button></div></div>
 <div class="hud" id="hudTL">
@@ -270,10 +271,13 @@ const pickR=a=>a[Math.floor(R()*a.length)];
 const lin=h=>new THREE.Color(h).convertSRGBToLinear();
 if('ontouchstart' in window||navigator.maxTouchPoints>0)document.body.classList.add('touch');
 const TOUCH=document.body.classList.contains('touch');
+/* Handy: kleineres Cockpitbild (spart Grafikspeicher, sonst verschwinden auf älteren iPhones Bildteile) */
+$('ckBase').src=TOUCH?'assets/cockpit_m.webp':'assets/cockpit.webp';
+const LOWEND=TOUCH&&(Math.max(screen.width,screen.height)<=740||(navigator.hardwareConcurrency||4)<=2||(navigator.deviceMemory||4)<=2);
 
 /* ---------- Renderer, Licht, Himmel ---------- */
 const renderer=new THREE.WebGLRenderer({canvas:$('gl'),antialias:false,powerPreference:'high-performance'});
-let PR=Math.min(devicePixelRatio,TOUCH?1.5:1.75);renderer.setPixelRatio(PR);
+let PR=Math.min(devicePixelRatio,LOWEND?1:TOUCH?1.5:1.75);renderer.setPixelRatio(PR);
 renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();
@@ -303,7 +307,7 @@ const isGL2=renderer.capabilities.isWebGL2;
 const crt=new THREE.WebGLRenderTarget(4,4,{type:isGL2?THREE.HalfFloatType:THREE.UnsignedByteType});crt.depthTexture=new THREE.DepthTexture();crt.depthTexture.type=THREE.UnsignedIntType;
 const composer=new THREE.EffectComposer(renderer,crt);composer.renderTarget2.depthTexture=new THREE.DepthTexture();composer.renderTarget2.depthTexture.type=THREE.UnsignedIntType;
 composer.addPass(new THREE.RenderPass(scene,camera));
-const bloom=new THREE.UnrealBloomPass(new THREE.Vector2(256,256),0.55,0.6,0.92);composer.addPass(bloom);
+const bloom=new THREE.UnrealBloomPass(new THREE.Vector2(256,256),0.55,0.6,0.92);composer.addPass(bloom);if(LOWEND)bloom.enabled=false;
 const grade=new THREE.ShaderPass({uniforms:{tDiffuse:{value:null},warm:{value:new THREE.Vector3(1.04,1.0,.95)},sat:{value:1.12},vig:{value:.35},con:{value:1.06},lift:{value:0},tilt:{value:0},fy:{value:.42},ht:{value:0},neon:{value:0},res:{value:new THREE.Vector2(1,1)}},
  vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
  fragmentShader:`uniform sampler2D tDiffuse;uniform vec3 warm;uniform float sat,vig,con,lift,tilt,fy,ht,neon;uniform vec2 res;varying vec2 vUv;
@@ -1143,7 +1147,8 @@ $('bGfx').onclick=()=>{HQ=!HQ;renderer.shadowMap.enabled=HQ;scene.traverse(o=>{i
 if(TOUCH){let l=0,n=0,s=0;requestAnimationFrame(function mess(t){const d=(t-l)/1000;l=t;requestAnimationFrame(mess);
  if(document.hidden||d>1.5||$('start').getBoundingClientRect().width){n=s=0;return;}
  n++;s+=d;if(s<3)return;const fps=n/s;n=s=0;if(fps>=26)return;
- if(PR>1){PR=Math.max(1,PR-.3);renderer.setPixelRatio(PR);resize();}else if(HQ&&fps<20)$('bGfx').click();});}
+ if(PR>1){PR=Math.max(1,PR-.3);renderer.setPixelRatio(PR);resize();}else if(HQ&&fps<22)$('bGfx').click();else if(bloom.enabled)bloom.enabled=false;else if(PR>.75&&fps<20){PR=.75;renderer.setPixelRatio(PR);resize();}});}
+if(LOWEND&&HQ){HQ=false;renderer.shadowMap.enabled=false;scene.traverse(o=>{if(o.material&&!Array.isArray(o.material))o.material.needsUpdate=true;});$('bGfx').setAttribute('aria-pressed',false);}
 $('bTime').onclick=()=>{tod=(tod+1)%TOD.length;applyTOD();toast('🕑',TOD[tod].name);};
 function applyStyle(){
  if(TOON){
