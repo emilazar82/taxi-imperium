@@ -640,7 +640,7 @@ const tlKey=(i,j)=>i+','+j;
 function tlState(i,j,ax){const off=(((i*5+j*3)%4)+4)%4*5,t=(time+off)%28;
  return ax==='z'?(t<10?'g':t<12.5?'y':'r'):(t<14?'r':t<24?'g':t<26.5?'y':'r');}
 function buildTL(){
- for(let i=-NI;i<=NI;i++){if(!i)continue;for(let j=NJ0;j<=NJ1;j++){const nb=nbrs(i,j);if(nb.length<3)continue;TLN.add(tlKey(i,j));
+ for(let i=-NI;i<=NI;i++){if(!i)continue;for(let j=NJ0;j<=NJ1;j++){const nb=nbrs(i,j);if(nb.length<4||Math.abs(i)%2||((j%2)+2)%2)continue;TLN.add(tlKey(i,j));
   for(const q of nb){let fx=i-q[0],fz=j-q[1];const l=Math.hypot(fx,fz);fx/=l;fz/=l;const rx=-fz,rz=fx;
    TLA.push({i,j,ax:Math.abs(fx)>Math.abs(fz)?'x':'z',x:i*PITCH+fx*7.6+rx*7.6,z:j*PITCH+fz*7.6+rz*7.6,th:Math.atan2(-fx,-fz),st:''});}}}
  const N=TLA.length,dark=toon({color:lin('#24262c')});
